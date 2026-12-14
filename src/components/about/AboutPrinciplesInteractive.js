@@ -1,0 +1,270 @@
+"use client";
+
+import { useState, useRef } from "react";
+import { motion } from "framer-motion";
+import {
+  ChevronRight,
+  FileText,
+  HeartHandshake,
+  Ruler,
+  ShieldCheck,
+  Stethoscope,
+} from "lucide-react";
+import { ABOUT_US_CONTENT } from "@/data/aboutUsData";
+import { Eyebrow, RedLine } from "@/components/motion/Reveal";
+import { EASE } from "@/lib/motion";
+
+const PRINCIPLE_META = {
+  "doctor-led-assessment": {
+    icon: Stethoscope,
+    tag: "Clinical Accountability",
+  },
+  "hairline-design": {
+    icon: Ruler,
+    tag: "Proportional Planning",
+  },
+  "donor-preservation": {
+    icon: ShieldCheck,
+    tag: "Safe Harvesting",
+  },
+  "transparent-costs": {
+    icon: FileText,
+    tag: "Written Clarity",
+  },
+  "recovery-follow-up": {
+    icon: HeartHandshake,
+    tag: "Ongoing Support",
+  },
+};
+
+export default function AboutPrinciplesInteractive() {
+  const { principles } = ABOUT_US_CONTENT;
+  const [activeIndex, setActiveIndex] = useState(0);
+  const btnRefs = useRef([]);
+  const activeItem = principles.items[activeIndex] || principles.items[0];
+  const activeMeta = PRINCIPLE_META[activeItem.id] || {
+    icon: Stethoscope,
+    tag: "Brand Principle",
+  };
+  const ActiveIcon = activeMeta.icon;
+
+  function handleKeyDown(e, idx) {
+    const count = principles.items.length;
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      const next = (idx + 1) % count;
+      setActiveIndex(next);
+      btnRefs.current[next]?.focus();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      const prev = (idx - 1 + count) % count;
+      setActiveIndex(prev);
+      btnRefs.current[prev]?.focus();
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      setActiveIndex(0);
+      btnRefs.current[0]?.focus();
+    } else if (e.key === "End") {
+      e.preventDefault();
+      setActiveIndex(count - 1);
+      btnRefs.current[count - 1]?.focus();
+    }
+  }
+
+  return (
+    <section
+      aria-labelledby="about-principles-heading"
+      className="relative overflow-hidden border-b border-[#EAEAEA] bg-[#FFF8F5] py-16 text-[#171717] md:py-24"
+    >
+      <div className="rc-container relative">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
+          {/* Left Column: Intro Heading + Five Selectable Principles */}
+          <div className="lg:col-span-6">
+            <Eyebrow>Brand Philosophy</Eyebrow>
+            <h2
+              id="about-principles-heading"
+              className="mt-3 font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-[#171717] sm:text-4xl"
+            >
+              {principles.h2}
+            </h2>
+            <RedLine delay={0.12} className="mt-5 w-16" />
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#525252] sm:text-[17px]">
+              {principles.intro}
+            </p>
+
+            {/* Interactive accessible list (all 5 H3s & bodies always mounted in SSR HTML) */}
+            <div className="mt-9 divide-y divide-[#EAEAEA] border-y border-[#EAEAEA]">
+              {principles.items.map((item, idx) => {
+                const isActive = activeIndex === idx;
+                const btnId = `principle-btn-${item.id}`;
+                const panelId = `principle-panel-${item.id}`;
+
+                return (
+                  <div key={item.id} className="py-1.5">
+                    <h3>
+                      <button
+                        ref={(el) => {
+                          btnRefs.current[idx] = el;
+                        }}
+                        id={btnId}
+                        type="button"
+                        aria-expanded={isActive}
+                        aria-controls={panelId}
+                        onClick={() => setActiveIndex(idx)}
+                        onKeyDown={(e) => handleKeyDown(e, idx)}
+                        className={`group relative flex w-full items-center justify-between gap-4 overflow-hidden rounded-2xl px-4 py-4 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF8F5] ${
+                          isActive
+                            ? "bg-white text-[#171717] shadow-[0_12px_30px_-20px_rgba(23,23,23,0.22)] ring-1 ring-[#EAEAEA]"
+                            : "text-[#525252] hover:bg-white/70 hover:text-[#171717]"
+                        }`}
+                      >
+                        {isActive && (
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-y-2.5 left-0 w-1 rounded-r-full bg-[#E30A17]"
+                          />
+                        )}
+                        <span className="flex items-baseline gap-4 pl-1">
+                          <span
+                            className={`font-display text-sm font-extrabold tracking-widest transition-colors ${
+                              isActive
+                                ? "text-[#E30A17]"
+                                : "text-[#171717]/35 group-hover:text-[#E30A17]/70"
+                            }`}
+                          >
+                            0{idx + 1}
+                          </span>
+                          <span className="text-base font-bold leading-snug sm:text-[17px]">
+                            {item.h3}
+                          </span>
+                        </span>
+                        <ChevronRight
+                          aria-hidden="true"
+                          className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
+                            isActive
+                              ? "rotate-90 text-[#E30A17] lg:rotate-0"
+                              : "text-[#171717]/35 group-hover:translate-x-0.5 group-hover:text-[#171717]"
+                          }`}
+                        />
+                      </button>
+                    </h3>
+
+                    {/* Mobile expandable accordion body */}
+                    <motion.div
+                      id={panelId}
+                      role="region"
+                      aria-labelledby={btnId}
+                      aria-hidden={!isActive}
+                      initial={false}
+                      animate={{
+                        height: isActive ? "auto" : 0,
+                        opacity: isActive ? 1 : 0,
+                      }}
+                      transition={{ duration: 0.25, ease: EASE }}
+                      className="overflow-hidden lg:hidden"
+                    >
+                      <p className="px-5 pb-4 pt-2 pl-14 text-sm leading-relaxed text-[#525252]">
+                        {item.body}
+                      </p>
+                    </motion.div>
+
+                    {/* Screen-reader / desktop full-text parity for unselected items */}
+                    <p className="sr-only hidden lg:block">{item.body}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Right Column: Prominent Light-Background Editorial Detail Panel (Desktop) */}
+          <div className="hidden lg:sticky lg:top-28 lg:col-span-6 lg:block">
+            <motion.div
+              key={activeItem.id}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, ease: EASE }}
+              className="relative overflow-hidden rounded-3xl border border-[#EAEAEA] bg-white p-9 shadow-[0_28px_70px_-42px_rgba(23,23,23,0.2)] xl:p-11"
+            >
+              {/* Top crimson hairline */}
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-1 bg-[#E30A17]"
+              />
+
+              {/* Restrained architectural dot-grid corner detail */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute right-0 top-0 h-44 w-44 opacity-[0.35]"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(#E30A17 1px, transparent 1px)",
+                  backgroundSize: "14px 14px",
+                  maskImage:
+                    "radial-gradient(circle at top right, black 10%, transparent 72%)",
+                  WebkitMaskImage:
+                    "radial-gradient(circle at top right, black 10%, transparent 72%)",
+                }}
+              />
+
+              {/* Header Row: Medallion Icon + Large Number */}
+              <div className="relative flex items-start justify-between gap-6">
+                <div className="flex items-center gap-3.5">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#E30A17]/15 bg-[#FFF8F5] text-[#E30A17]">
+                    <ActiveIcon aria-hidden="true" className="h-6 w-6" />
+                  </span>
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#E30A17]">
+                      Principle 0{activeIndex + 1} of 05
+                    </p>
+                    <p className="mt-0.5 text-xs font-semibold text-[#686868]">
+                      {activeMeta.tag}
+                    </p>
+                  </div>
+                </div>
+
+                <span
+                  aria-hidden="true"
+                  className="font-display text-6xl font-extrabold leading-none tracking-tight text-[#171717]/[0.08]"
+                >
+                  0{activeIndex + 1}
+                </span>
+              </div>
+
+              {/* Approved Principle Title & Body */}
+              <div className="relative mt-8 border-t border-[#EAEAEA] pt-7">
+                <p className="font-display text-2xl font-extrabold leading-snug text-[#171717] xl:text-[28px]">
+                  {activeItem.h3}
+                </p>
+                <p className="mt-4 text-base leading-[1.75] text-[#525252] xl:text-[17px]">
+                  {activeItem.body}
+                </p>
+              </div>
+
+              {/* Progress Indicator Footer */}
+              <div
+                aria-hidden="true"
+                className="relative mt-9 flex items-center justify-between border-t border-[#EAEAEA] pt-6"
+              >
+                <div className="flex items-center gap-2">
+                  {principles.items.map((dot, idx) => (
+                    <span
+                      key={dot.id}
+                      className={`h-1.5 rounded-full transition-all duration-300 ${
+                        idx === activeIndex
+                          ? "w-9 bg-[#E30A17]"
+                          : "w-2 bg-[#171717]/15"
+                      }`}
+                    />
+                  ))}
+                </div>
+                <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#686868]">
+                  0{activeIndex + 1} / 05
+                </span>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

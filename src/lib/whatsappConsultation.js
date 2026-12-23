@@ -88,34 +88,20 @@ export function validateConsultationForm(values) {
   };
 }
 
-export function buildConsultationWhatsAppMessage(values) {
-  const fullName = String(values.fullName || "").trim();
-  const phone = String(values.phone || "").trim();
-  const email = String(values.email || "").trim();
-  const consultationType =
-    String(values.consultationType || "").trim() || "Hair Loss Consultation";
-  const message = String(values.message || "").trim();
-
-  const lines = [
-    "Hi, I just submitted a consultation request on clinicryan.com.",
-    `Name: ${fullName}`,
-    `Phone: ${phone}`,
-  ];
-
-  if (email) {
-    lines.push(`Email: ${email}`);
+/**
+ * Privacy-safe WhatsApp message builder.
+ * Never embeds private patient PII (name, phone, email, or medical remarks)
+ * inside WhatsApp URL query parameters.
+ */
+export function buildConsultationWhatsAppMessage(values = {}) {
+  const consultationType = String(values?.consultationType || "").trim();
+  if (consultationType && consultationType !== "Other") {
+    return `Hi, I just submitted a consultation request for ${consultationType} on ryanclinic.com.`;
   }
-
-  lines.push(`Consultation Type: ${consultationType}`);
-
-  if (message) {
-    lines.push(`Message: ${message}`);
-  }
-
-  return lines.join("\n");
+  return "Hi, I just submitted a consultation request on ryanclinic.com.";
 }
 
-export function buildConsultationWhatsAppUrl(values) {
+export function buildConsultationWhatsAppUrl(values = {}) {
   const text = buildConsultationWhatsAppMessage(values);
   const params = new URLSearchParams({
     phone: WHATSAPP_CONSULTATION_PHONE,
@@ -124,8 +110,10 @@ export function buildConsultationWhatsAppUrl(values) {
   return `${WHATSAPP_API_BASE}?${params.toString()}`;
 }
 
-export function openConsultationPopup() {
+export function openConsultationPopup(context = null) {
   if (typeof window !== "undefined") {
-    window.dispatchEvent(new CustomEvent(OPEN_CONSULTATION_POPUP_EVENT));
+    window.dispatchEvent(
+      new CustomEvent(OPEN_CONSULTATION_POPUP_EVENT, { detail: context })
+    );
   }
 }

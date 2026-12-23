@@ -12,6 +12,8 @@ import {
   Phone,
 } from "lucide-react";
 import { SITE_CONTACT } from "@/data/siteConfig";
+import { openConsultationPopup } from "@/lib/whatsappConsultation";
+import { trackCta } from "@/lib/ctaTracker";
 import {
   PATIENT_GALLERY_ITEMS,
   isApprovedBeforeAfterCase,
@@ -92,15 +94,30 @@ export default function GalleryClient() {
               </div>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Link
-                  href="/contact-us"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#E30A17] px-6 py-3.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#B90812] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17] focus-visible:ring-offset-2"
+                <button
+                  type="button"
+                  onClick={() =>
+                    openConsultationPopup({
+                      source: "gallery-consultation",
+                      redirectVariant: "gallery",
+                      service: "Hair Loss Consultation",
+                    })
+                  }
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#E30A17] px-6 py-3.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#B90812] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17] focus-visible:ring-offset-2"
                 >
                   Book Scalp Consultation
                   <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                </Link>
+                </button>
                 <a
                   href={SITE_CONTACT.phoneHref}
+                  data-cta-tracked="1"
+                  onClick={() =>
+                    trackCta({
+                      type: "call",
+                      ctaName: "Gallery Call Now",
+                      buttonLocation: "Gallery Spotlight",
+                    })
+                  }
                   className="inline-flex items-center gap-2 rounded-full border border-[#171717]/20 bg-white px-6 py-3.5 text-sm font-bold text-[#171717] transition-colors hover:border-[#E30A17] hover:text-[#E30A17] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17]"
                 >
                   <Phone aria-hidden="true" className="h-4 w-4 text-[#E30A17]" />

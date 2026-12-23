@@ -21,6 +21,8 @@ import {
   buildWhatsAppUrl,
 } from "@/data/siteConfig";
 import { submitLead } from "@/lib/leadSubmission";
+import { trackCta } from "@/lib/ctaTracker";
+import { isValidEmail, isValidPhoneNumber } from "@/lib/whatsappConsultation";
 
 const QUICK_LINKS = FOOTER_QUICK_LINKS;
 const SERVICE_LINKS = FOOTER_SERVICE_ITEMS;
@@ -47,15 +49,32 @@ export default function NationalFooter() {
     if (status.type === "submitting") return;
 
     const trimmedName = form.name.trim();
-    const cleanedPhone = form.phone.replace(/[\s-]/g, "");
-    if (!trimmedName) {
-      setStatus({ type: "error", message: "Please enter your name.", waUrl: "" });
-      return;
-    }
-    if (!/^\+?\d{10,15}$/.test(cleanedPhone)) {
+    const trimmedEmail = form.email.trim();
+    const cleanedPhone = form.phone.replace(/[\s\-().]/g, "");
+    if (trimmedName.length < 2) {
       setStatus({
         type: "error",
-        message: "Please enter a valid 10-digit phone number.",
+        deliveryStatus: "validation_error",
+        message: "Please enter your full name (at least 2 characters).",
+        waUrl: "",
+      });
+      return;
+    }
+    if (trimmedEmail && !isValidEmail(trimmedEmail)) {
+      setStatus({
+        type: "error",
+        deliveryStatus: "validation_error",
+        message: "Please enter a valid email address.",
+        waUrl: "",
+      });
+      return;
+    }
+    if (!isValidPhoneNumber(form.phone)) {
+      setStatus({
+        type: "error",
+        deliveryStatus: "validation_error",
+        message:
+          "Please enter a valid 10-digit Indian mobile number or international number with country code.",
         waUrl: "",
       });
       return;
@@ -63,43 +82,46 @@ export default function NationalFooter() {
 
     setStatus({
       type: "submitting",
+      deliveryStatus: "",
       message: "Submitting your consultation request…",
       waUrl: "",
     });
 
     const result = await submitLead({
       name: trimmedName,
-      email: form.email.trim(),
+      email: trimmedEmail,
       phone: cleanedPhone,
       branch: form.branch,
       website: form.website,
       source: "footer-callback",
     });
 
-    if (!result.ok) {
+    if (!result.ok || !result.persisted) {
       setStatus({
-        type: "error",
+        type: result.deliveryStatus === "unknown_delivery" ? "unknown" : "error",
+        deliveryStatus: result.deliveryStatus || "confirmed_failure",
         message:
           result.error ||
-          "Unable to process request right now. Please call or message us directly.",
+          "Unable to process request right now. Please call +91-9911111247 or message us on WhatsApp.",
         waUrl: result.whatsappUrl || "",
       });
       return;
     }
 
+    trackCta({
+      type: "form",
+      ctaName: "Footer Callback Form Submission",
+      buttonLocation: "Footer Callback Form",
+    });
+
     setStatus({
       type: "success",
-      persisted: result.persisted,
+      persisted: true,
+      deliveryStatus: result.deliveryStatus || "complete_success",
       message:
         result.message ||
-        (result.persisted
-          ? "Your callback request has been received by Ryan Clinic."
-          : "Details validated. Continue via WhatsApp or call us directly to confirm your appointment."),
-      waUrl:
-        result.whatsappUrl ||
-        buildWhatsAppUrl(
-          `Hi Ryan Clinic, I would like a consultation callback for ${form.branch}. Name: ${trimmedName}, Phone: ${cleanedPhone}`
-        ),
+        "Your callback request has been received by Ryan Clinic. Our team will reach out shortly.",
+      waUrl: result.whatsappUrl || "",
     });
     setForm({ name: "", email: "", phone: "", branch: form.branch, website: "" });
   }
@@ -314,24 +336,46 @@ export default function NationalFooter() {
 
                   {status.message && (
                     <div
-                      role="status"
+                      role={
+                        status.type === "error" || status.type === "unknown"
+                          ? "alert"
+                          : "status"
+                      }
                       className={`rounded-xl border px-3.5 py-2.5 text-xs ${
                         status.type === "error"
                           ? "border-[#E30A17]/40 bg-[#E30A17]/10 text-[#FF9EA3]"
-                          : "border-emerald-500/30 bg-emerald-500/10 text-emerald-200"
+                          : status.type === "unknown"
+                            ? "border-amber-400/40 bg-amber-500/10 text-amber-200"
+                            : "border-emerald-500/30 bg-emerald-500/10 text-emerald-200"
                       }`}
                     >
                       <p>{status.message}</p>
-                      {status.waUrl && (
-                        <a
-                          href={status.waUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="mt-1.5 inline-flex items-center gap-1 font-bold text-white underline"
-                        >
-                          Continue on WhatsApp
-                          <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
-                        </a>
+                      {(status.waUrl || status.type === "unknown") && (
+                        <div className="mt-1.5 flex flex-wrap items-center gap-3">
+                          {status.waUrl && (
+                            <a
+                              href={status.waUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 font-bold text-white underline"
+                            >
+                              Continue on WhatsApp
+                              <ArrowRight
+                                aria-hidden="true"
+                                className="h-3.5 w-3.5"
+                              />
+                            </a>
+                          )}
+                          {(status.type === "error" ||
+                            status.type === "unknown") && (
+                            <a
+                              href={SITE_CONTACT.phoneHref}
+                              className="inline-flex items-center gap-1 font-bold text-white underline"
+                            >
+                              Call {SITE_CONTACT.phoneDisplay}
+                            </a>
+                          )}
+                        </div>
                       )}
                     </div>
                   )}

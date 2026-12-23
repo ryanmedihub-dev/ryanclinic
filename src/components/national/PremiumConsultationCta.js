@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { EASE, VIEWPORT } from "@/lib/motion";
+import { trackCta } from "@/lib/ctaTracker";
 
 const DIRECT_CONSULTATION_WHATSAPP_URL =
   "https://api.whatsapp.com/send?phone=+919217958539&text=Hi,%20I%20visited%20your%20website.%20I%20want%20a%20free%20consultation.";
@@ -143,6 +144,14 @@ export default function PremiumConsultationCta({
                 href={DIRECT_CONSULTATION_WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-cta-tracked="1"
+                onClick={() =>
+                  trackCta({
+                    type: "whatsapp",
+                    ctaName: ctaLabel || "Book a Consultation",
+                    buttonLocation: "Bottom Consultation CTA",
+                  })
+                }
                 className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-[#E30A17] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_14px_34px_-10px_rgba(227,10,23,0.75)] transition-colors duration-200 hover:bg-[#B90812] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#111113] sm:px-8 sm:py-4"
               >
                 <span>{ctaLabel}</span>

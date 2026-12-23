@@ -15,6 +15,5 @@ export default function robots() {
       },
     ],
     sitemap: `${SITE_BASE_URL}/sitemap.xml`,
-    host: SITE_BASE_URL,
   };
 }

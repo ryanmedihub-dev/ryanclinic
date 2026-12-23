@@ -23,10 +23,10 @@ export const SITE_META = {
   language: "en-IN",
   defaultOgImage: {
     url: "/images/clinic/og-hair-transplant.jpg",
-    width: 1200,
-    height: 630,
+    width: 1417,
+    height: 2200,
     type: "image/jpeg",
-    alt: "Ryan Clinic hair restoration",
+    alt: "Ryan Clinic hair restoration consultation",
   },
 };
 

@@ -18,9 +18,22 @@ import {
   validateConsultationForm,
 } from "@/lib/whatsappConsultation";
 import { submitLead } from "@/lib/leadSubmission";
+import { trackCta } from "@/lib/ctaTracker";
 
-const SESSION_DISMISS_KEY = "ryanclinic_consultation_popup_dismissed";
-const FIRST_VISIT_DELAY_MS = 14000;
+const FIRST_VISIT_DELAY_MS = 3000;
+const EXCLUDED_ROUTE_PREFIXES = [
+  "/admin",
+  "/interview-form",
+  "/book-consult",
+  "/prp-form",
+  "/contact-us",
+];
+
+function isExcludedRoute(pathname) {
+  return EXCLUDED_ROUTE_PREFIXES.some((prefix) =>
+    pathname.startsWith(prefix)
+  );
+}
 
 const INITIAL_VALUES = {
   fullName: "",
@@ -36,13 +49,18 @@ export default function ConsultationPopupModal() {
   const prefersReducedMotion = useReducedMotion();
 
   const [isOpen, setIsOpen] = useState(false);
+  const [triggerMode, setTriggerMode] = useState("auto");
+  const [triggerContext, setTriggerContext] = useState(null);
   const [values, setValues] = useState(INITIAL_VALUES);
   const [errors, setErrors] = useState({});
   const [submitError, setSubmitError] = useState("");
+  const [submitStatus, setSubmitStatus] = useState("");
   const [fallbackWhatsappUrl, setFallbackWhatsappUrl] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedResult, setSubmittedResult] = useState(null);
-  const [popupBlocked, setPopupBlocked] = useState(false);
+  const redirectTimerRef = useRef(null);
+  const isOpenRef = useRef(false);
+  const isSubmittingRef = useRef(false);
 
   const titleId = useId();
   const descId = useId();
@@ -50,44 +68,53 @@ export default function ConsultationPopupModal() {
   const closeButtonRef = useRef(null);
   const previousFocusRef = useRef(null);
 
-  const markDismissedForSession = useCallback(() => {
-    try {
-      window.sessionStorage.setItem(SESSION_DISMISS_KEY, "1");
-    } catch {
-      // Ignore storage access errors in restricted browsing modes
-    }
-  }, []);
+  useEffect(() => {
+    isOpenRef.current = isOpen;
+  }, [isOpen]);
 
-  const handleOpen = useCallback(() => {
+  useEffect(() => {
+    isSubmittingRef.current = isSubmitting;
+  }, [isSubmitting]);
+
+  const handleOpen = useCallback((mode = "auto", context = null) => {
     previousFocusRef.current = document.activeElement;
+    setTriggerMode(mode);
+    setTriggerContext(context || null);
+    if (context?.service && CONSULTATION_TYPE_OPTIONS.includes(context.service)) {
+      setValues((prev) => ({ ...prev, consultationType: context.service }));
+    }
     setIsOpen(true);
   }, []);
 
   const handleClose = useCallback(() => {
-    markDismissedForSession();
+    if (redirectTimerRef.current) {
+      window.clearTimeout(redirectTimerRef.current);
+      redirectTimerRef.current = null;
+    }
     setIsOpen(false);
-  }, [markDismissedForSession]);
+  }, []);
 
-  // Delayed first-visit trigger (once per session, skipped on /admin and /contact-us)
+  // Pathname-driven 3000ms auto-trigger on each eligible page visit / client navigation
   useEffect(() => {
-    if (pathname.startsWith("/admin") || pathname.startsWith("/contact-us")) {
+    if (isExcludedRoute(pathname)) {
       return;
     }
 
-    try {
-      if (window.sessionStorage.getItem(SESSION_DISMISS_KEY) === "1") {
-        return;
-      }
-    } catch {
-      // Proceed if sessionStorage is unavailable
-    }
-
     const timer = window.setTimeout(() => {
-      // Do not interrupt if another dialog is already open
-      if (document.querySelector('[role="dialog"]')) {
+      // Never interrupt an active modal, form submission, or another dialog
+      if (
+        isOpenRef.current ||
+        isSubmittingRef.current ||
+        document.querySelector('[role="dialog"]')
+      ) {
         return;
       }
-      handleOpen();
+      setSubmittedResult(null);
+      setSubmitError("");
+      setSubmitStatus("");
+      setFallbackWhatsappUrl("");
+      setErrors({});
+      handleOpen("auto", null);
     }, FIRST_VISIT_DELAY_MS);
 
     return () => window.clearTimeout(timer);
@@ -95,13 +122,17 @@ export default function ConsultationPopupModal() {
 
   // Listen for explicit CTA open events
   useEffect(() => {
-    const onOpenEvent = () => {
+    const onOpenEvent = (event) => {
+      if (redirectTimerRef.current) {
+        window.clearTimeout(redirectTimerRef.current);
+        redirectTimerRef.current = null;
+      }
       setSubmittedResult(null);
       setSubmitError("");
+      setSubmitStatus("");
       setFallbackWhatsappUrl("");
-      setPopupBlocked(false);
       setErrors({});
-      handleOpen();
+      handleOpen("manual", event?.detail || null);
     };
     window.addEventListener(OPEN_CONSULTATION_POPUP_EVENT, onOpenEvent);
     return () =>
@@ -149,7 +180,10 @@ export default function ConsultationPopupModal() {
 
   function handleChange(field, value) {
     setValues((prev) => ({ ...prev, [field]: value }));
-    if (submitError) setSubmitError("");
+    if (submitError) {
+      setSubmitError("");
+      setSubmitStatus("");
+    }
     if (errors[field]) {
       setErrors((prev) => {
         const next = { ...prev };
@@ -171,56 +205,82 @@ export default function ConsultationPopupModal() {
 
     setIsSubmitting(true);
     setSubmitError("");
+    setSubmitStatus("");
     setFallbackWhatsappUrl("");
+
+    const isGalleryContext =
+      triggerContext?.redirectVariant === "gallery" ||
+      String(triggerContext?.source || "").includes("gallery");
 
     const result = await submitLead({
       name: values.fullName.trim(),
       phone: values.phone.trim(),
       email: values.email.trim(),
+      branch: triggerContext?.branch || "",
+      doctor: triggerContext?.doctor || "",
       consultationType: values.consultationType,
       message: values.message.trim(),
       website: values.website,
-      source: "consultation-popup",
+      source:
+        triggerContext?.source ||
+        (triggerMode === "auto" ? "website-popup" : "manual-popup"),
+      redirectVariant: isGalleryContext ? "gallery" : "",
     });
 
     setIsSubmitting(false);
 
-    if (!result.ok) {
+    if (!result.ok || !result.persisted) {
       if (result.fieldErrors && Object.keys(result.fieldErrors).length > 0) {
         setErrors(result.fieldErrors);
       }
-      setSubmitError(result.error);
+      setSubmitStatus(result.deliveryStatus || "confirmed_failure");
+      setSubmitError(
+        result.error ||
+          "We could not confirm whether your request was saved. Please contact our desk on WhatsApp or +91-9911111247."
+      );
       setFallbackWhatsappUrl(result.whatsappUrl || "");
       return;
     }
 
-    let openedWindow = null;
-    if (result.whatsappUrl && !result.persisted) {
-      try {
-        openedWindow = window.open(
-          result.whatsappUrl,
-          "_blank",
-          "noopener,noreferrer"
-        );
-      } catch {
-        openedWindow = null;
-      }
-      setPopupBlocked(!openedWindow);
-    } else {
-      setPopupBlocked(false);
-    }
+    trackCta({
+      type: "form",
+      ctaName: isGalleryContext
+        ? "Gallery Lead Form Submission"
+        : triggerMode === "auto"
+          ? "Website Popup Submission"
+          : "Manual Consultation Popup Submission",
+      buttonLocation: isGalleryContext
+        ? "Gallery Consultation Modal"
+        : triggerMode === "auto"
+          ? "Website Popup"
+          : "Manual Consultation Modal",
+    });
 
-    markDismissedForSession();
     setSubmittedResult(result);
-    if (result.persisted) {
-      setValues(INITIAL_VALUES);
+    setValues(INITIAL_VALUES);
+
+    // Redirect to privacy-safe WhatsApp destination ONLY after confirmed
+    // lead capture for auto-popup and gallery booking flows.
+    if ((triggerMode === "auto" || isGalleryContext) && result.whatsappUrl) {
+      redirectTimerRef.current = window.setTimeout(() => {
+        trackCta({
+          type: "whatsapp",
+          ctaName: isGalleryContext
+            ? "Gallery Post-Capture WhatsApp Redirect"
+            : "Popup Post-Capture WhatsApp Redirect",
+          buttonLocation: isGalleryContext
+            ? "Gallery Consultation Modal"
+            : "Website Popup",
+        });
+        setIsOpen(false);
+        window.open(result.whatsappUrl, "_blank", "noopener,noreferrer");
+      }, 800);
     }
   }
 
   function handleResetToEdit() {
     setSubmittedResult(null);
     setSubmitError("");
-    setPopupBlocked(false);
   }
 
   const backdropTransition = prefersReducedMotion
@@ -300,9 +360,8 @@ export default function ConsultationPopupModal() {
                 id={descId}
                 className="mt-2 text-sm leading-relaxed text-[#525252]"
               >
-                Share your contact details and preferred consultation area. Your
-                request will open in WhatsApp so you can send it directly to our
-                patient care desk.
+                Share your contact details and preferred consultation area. Our
+                patient care desk will review your request and follow up promptly.
               </p>
             </div>
 
@@ -317,19 +376,13 @@ export default function ConsultationPopupModal() {
                     />
                     <div className="space-y-1">
                       <p className="text-sm font-bold text-[#171717]">
-                        {submittedResult.persisted
-                          ? "Consultation Request Received"
-                          : popupBlocked
-                            ? "Your browser blocked the WhatsApp window"
-                            : "WhatsApp opened in a new tab"}
+                        Consultation Request Received
                       </p>
                       <p className="text-xs leading-relaxed text-[#525252]">
-                        {submittedResult.persisted
-                          ? submittedResult.message ||
-                            "Your consultation request has been received by Ryan Clinic. You may also chat with our care desk on WhatsApp below."
-                          : popupBlocked
-                            ? "Use the button below to open WhatsApp with your pre-filled consultation details. Please tap Send in WhatsApp to complete your request."
-                            : "Your consultation details are pre-filled. Please tap Send in WhatsApp to complete your request — your enquiry is not submitted until the WhatsApp message is sent."}
+                        {triggerMode === "auto"
+                          ? "Your consultation request has been received by Ryan Clinic. Connecting you to our WhatsApp consultation team..."
+                          : submittedResult.message ||
+                            "Your consultation request has been received by Ryan Clinic. You may also chat with our care desk on WhatsApp below."}
                       </p>
                     </div>
                   </div>
@@ -375,20 +428,32 @@ export default function ConsultationPopupModal() {
                   {submitError && (
                     <div
                       role="alert"
-                      className="rounded-xl border border-[#F5C2C7] bg-[#FFF2F3] p-3.5 text-xs font-medium text-[#B90812]"
+                      className={`rounded-xl border p-3.5 text-xs font-medium ${
+                        submitStatus === "unknown_delivery"
+                          ? "border-amber-300 bg-amber-50 text-amber-950"
+                          : "border-[#F5C2C7] bg-[#FFF2F3] text-[#B90812]"
+                      }`}
                     >
                       <p>{submitError}</p>
-                      {fallbackWhatsappUrl && (
+                      <div className="mt-2 flex flex-wrap items-center gap-3">
+                        {fallbackWhatsappUrl && (
+                          <a
+                            href={fallbackWhatsappUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 font-bold underline"
+                          >
+                            Continue on WhatsApp
+                            <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                          </a>
+                        )}
                         <a
-                          href={fallbackWhatsappUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="mt-2 inline-flex items-center gap-1.5 font-bold underline"
+                          href="tel:+919911111247"
+                          className="inline-flex items-center gap-1 font-bold underline"
                         >
-                          Continue on WhatsApp instead
-                          <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                          Call +91-9911111247
                         </a>
-                      )}
+                      </div>
                     </div>
                   )}
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -582,9 +647,9 @@ export default function ConsultationPopupModal() {
                       className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#E30A17]"
                     />
                     <span>
-                      Opens WhatsApp with your details pre-filled. You must send
-                      the message in WhatsApp to complete your consultation
-                      request.
+                      Your details are sent securely to Ryan Clinic&rsquo;s
+                      consultation desk. We never share private details in
+                      WhatsApp URLs.
                     </span>
                   </p>
                 </form>

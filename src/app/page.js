@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { connection } from "next/server";
 import Header from "@/components/Header";
 import OriginalHeroBanner from "@/components/OriginalHeroBanner";
 import Hero from "@/components/Hero";
@@ -19,6 +21,20 @@ import {
   NATIONAL_JSON_LD_SCHEMAS,
   NATIONAL_SECTIONS,
 } from "@/data/nationalHomeData";
+import { getPublishedArticles } from "@/lib/content/blogs/service";
+
+async function HomepageArticlesSection() {
+  await connection();
+  const { articles } = await getPublishedArticles();
+  const minimalArticles = articles.map((a) => ({
+    title: a.title,
+    date: a.date,
+    href: a.href,
+    image: a.image,
+    imageAlt: a.imageAlt,
+  }));
+  return <LatestArticles articles={minimalArticles} />;
+}
 
 export default function Home() {
   const { nextStep } = NATIONAL_SECTIONS;
@@ -46,7 +62,20 @@ export default function Home() {
           <NationalSafetyAndTravel />
           <HairRestorationJourneyTeaser />
           <DelhiClinicMap />
-          <LatestArticles />
+          <Suspense
+            fallback={
+              <section
+                aria-label="Latest articles loading"
+                className="border-b border-[#EAEAEA] bg-white py-12 md:py-16"
+              >
+                <div className="rc-container">
+                  <div className="h-72 rounded-2xl border border-[#EAEAEA] bg-[#FAF6F4]/60" />
+                </div>
+              </section>
+            }
+          >
+            <HomepageArticlesSection />
+          </Suspense>
           <NationalFaqsAndNextStep />
           <PremiumConsultationCta
             eyebrow="Ryan Clinic · Personal Consultation"

@@ -881,7 +881,12 @@ export default function EditorialBranchPage({ data, jsonLdSchemas }) {
                   <div className="mt-7 flex flex-wrap gap-3">
                     <button
                       type="button"
-                      onClick={() => openConsultationPopup()}
+                      onClick={() =>
+                      openConsultationPopup({
+                        branch: data.cityName,
+                        source: "branch-page-cta",
+                      })
+                    }
                       className="inline-flex items-center gap-2 rounded-full bg-[#E30A17] px-6 py-3 text-sm font-bold text-white shadow-[0_12px_28px_-12px_rgba(227,10,23,0.65)] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-[#B90812]"
                     >
                       Book Clinic Visit

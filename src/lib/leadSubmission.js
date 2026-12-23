@@ -1,89 +1,151 @@
 /**
- * Shared client-side lead submission service for all Ryan Clinic forms
- * (ConsultationPopupModal, ContactConsultationForm, NationalFooter).
- * Sends validated payloads to POST /api/leads and returns a consistent,
- * honest persistence result (never claiming saved unless server confirms).
+ * Shared client-side lead submission service for Ryan Clinic forms.
+ *
+ * Phase A Idempotency:
+ * - Generates a stable client `submissionId` per intentional submission
+ *   (retained across retries of the exact same form payload, regenerated when
+ *   fields change or after a confirmed submission completes).
+ * - Coordinated timeout: 24s client deadline > 15s server CRM timeout so the
+ *   browser receives the server's structured confirmation or failure status.
  */
 
-const REQUEST_TIMEOUT_MS = 12_000;
+const REQUEST_TIMEOUT_MS = 24_000;
+const activeSubmissionIds = new Map();
 
-function collectAttribution() {
-  if (typeof window === "undefined") {
-    return { pagePath: "/", utm: {} };
+export function createSubmissionId() {
+  if (
+    typeof globalThis !== "undefined" &&
+    globalThis.crypto &&
+    typeof globalThis.crypto.randomUUID === "function"
+  ) {
+    return globalThis.crypto.randomUUID();
   }
-
-  const pagePath = window.location.pathname || "/";
-  const params = new URLSearchParams(window.location.search || "");
-  const utm = {};
-
-  for (const key of [
-    "utm_source",
-    "utm_medium",
-    "utm_campaign",
-    "utm_term",
-    "utm_content",
-  ]) {
-    const val = params.get(key);
-    if (val) utm[key] = val.trim().slice(0, 150);
-  }
-
-  if (typeof document !== "undefined" && document.referrer) {
-    utm.referrer = document.referrer.slice(0, 150);
-  }
-
-  return { pagePath, utm };
+  return `sub_${Date.now()}_${Math.random().toString(36).slice(2, 12)}`;
 }
 
-export async function submitLead(payload) {
-  const { pagePath, utm } = collectAttribution();
+function buildPayloadAttemptKey(endpoint, payload, pagePath) {
+  const normalized = {};
+  for (const key of Object.keys(payload || {}).sort()) {
+    if (key === "submissionId") continue;
+    normalized[key] = payload[key];
+  }
+  normalized.pagePath = pagePath;
+  return `${endpoint}::${JSON.stringify(normalized)}`;
+}
+
+export async function submitLead(payload, { endpoint = "/api/leads" } = {}) {
+  const pagePath =
+    typeof window !== "undefined" ? window.location.pathname || "/" : "/";
+
+  const attemptKey = buildPayloadAttemptKey(endpoint, payload, pagePath);
+  const submissionId =
+    (typeof payload?.submissionId === "string" && payload.submissionId.trim()) ||
+    activeSubmissionIds.get(attemptKey) ||
+    createSubmissionId();
+
+  activeSubmissionIds.set(attemptKey, submissionId);
+
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
   try {
-    const res = await fetch("/api/leads", {
+    const res = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         ...payload,
+        submissionId,
         pagePath,
-        utm,
       }),
       signal: controller.signal,
     });
 
     const data = await res.json().catch(() => ({}));
 
-    if (!res.ok || data.ok === false) {
+    // Honeypot ignored response must never render as confirmed patient success
+    if (data.deliveryStatus === "ignored") {
+      activeSubmissionIds.delete(attemptKey);
       return {
         ok: false,
         persisted: false,
-        mode: data.mode || "error",
-        error:
-          data.error ||
-          "Unable to submit your request right now. Please try again or contact us on WhatsApp.",
+        saved: false,
+        sent: false,
+        deliveryStatus: "ignored",
+        error: "Unable to process this request. Please contact our clinic directly.",
+        fieldErrors: {},
+        whatsappUrl: "",
+      };
+    }
+
+    const persisted =
+      res.ok &&
+      data.ok === true &&
+      data.success === true &&
+      data.persisted === true &&
+      (data.saved === true || data.sent === true);
+
+    if (!persisted) {
+      const deliveryStatus =
+        data.deliveryStatus ||
+        (res.status === 400
+          ? "validation_error"
+          : res.status === 409
+            ? "idempotency_conflict"
+            : res.status === 429
+              ? "rate_limited"
+              : "unknown_delivery");
+
+      if (deliveryStatus === "idempotency_conflict") {
+        activeSubmissionIds.delete(attemptKey);
+      }
+
+      const defaultError =
+        deliveryStatus === "unknown_delivery"
+          ? "We could not confirm whether your request was received. Please avoid submitting repeatedly and contact our desk on WhatsApp or +91-9911111247."
+          : "We could not save your consultation request right now. Please try again or contact our desk on WhatsApp or +91-9911111247.";
+
+      return {
+        ok: false,
+        persisted: false,
+        saved: typeof data.saved === "boolean" ? data.saved : null,
+        sent: typeof data.sent === "boolean" ? data.sent : null,
+        deliveryStatus,
+        submissionId,
+        suppressedDuplicate: Boolean(data.suppressedDuplicate),
+        error: data.error || defaultError,
         fieldErrors: data.fieldErrors || {},
         whatsappUrl: data.whatsappUrl || "",
       };
     }
 
+    activeSubmissionIds.delete(attemptKey);
+
     return {
       ok: true,
-      persisted: Boolean(data.persisted),
+      persisted: true,
+      saved: Boolean(data.saved),
+      sent: Boolean(data.sent),
       duplicate: Boolean(data.duplicate),
-      mode: data.mode || (data.persisted ? "webhook_persisted" : "whatsapp_handoff"),
-      submissionId: data.submissionId || "",
+      deliveryStatus: data.deliveryStatus || "complete_success",
+      crmStatus: data.crmStatus || (data.sent ? "synced" : "pending"),
+      submissionId: data.submissionId || submissionId,
       whatsappUrl: data.whatsappUrl || "",
-      message: data.message || "",
+      message:
+        data.message ||
+        "Your consultation request has been received by Ryan Clinic. Our team will contact you shortly.",
     };
   } catch (err) {
-    const isTimeout = err && err.name === "AbortError";
+    const isTimeout = Boolean(err && err.name === "AbortError");
     return {
       ok: false,
       persisted: false,
-      mode: isTimeout ? "timeout" : "network_error",
+      saved: null,
+      sent: null,
+      deliveryStatus: "unknown_delivery",
+      submissionId,
       error: isTimeout
-        ? "The request timed out. Please try again or connect directly on WhatsApp."
-        : "Network error while sending your request. Please try again or call +91-9911111247.",
+        ? "The request timed out before confirmation was received. Your request may still have been received — please avoid submitting repeatedly and contact our desk on WhatsApp or +91-9911111247."
+        : "A network interruption occurred before confirmation was received. Your request may still have been received — please contact our desk on WhatsApp or +91-9911111247.",
       fieldErrors: {},
       whatsappUrl: "",
     };

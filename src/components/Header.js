@@ -25,6 +25,7 @@ import {
   SITE_CONTACT,
 } from "@/data/siteConfig";
 import { openConsultationPopup } from "@/lib/whatsappConsultation";
+import { trackCta } from "@/lib/ctaTracker";
 
 const BRANCH_DROPDOWN_ITEMS = HEADER_BRANCH_ITEMS;
 
@@ -402,7 +403,18 @@ export default function Header() {
 
           {/* Desktop CTA Buttons */}
           <div className="hidden shrink-0 items-center gap-2.5 xl:flex">
-            <a href={SITE_CONTACT.phoneHref} className={HEADER_CTA}>
+            <a
+              href={SITE_CONTACT.phoneHref}
+              data-cta-tracked="1"
+              onClick={() =>
+                trackCta({
+                  type: "call",
+                  ctaName: "Header Call Us",
+                  buttonLocation: "Desktop Header",
+                })
+              }
+              className={HEADER_CTA}
+            >
               <Phone aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[#171717]" />
               <span>Call us</span>
             </a>
@@ -684,7 +696,15 @@ export default function Header() {
               <div className="grid grid-cols-1 gap-2.5 border-t border-white/10 p-5">
                 <a
                   href={SITE_CONTACT.phoneHref}
-                  onClick={() => setMobileOpen(false)}
+                  data-cta-tracked="1"
+                  onClick={() => {
+                    trackCta({
+                      type: "call",
+                      ctaName: "Mobile Drawer Call Us",
+                      buttonLocation: "Mobile Drawer",
+                    });
+                    setMobileOpen(false);
+                  }}
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-bold text-[#171717] transition-colors hover:bg-[#FFF8F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
                   <Phone aria-hidden="true" className="h-4 w-4 shrink-0 text-[#171717]" />

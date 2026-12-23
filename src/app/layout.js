@@ -2,6 +2,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { NATIONAL_SITE } from "@/data/nationalHomeData";
 import ConsultationPopupModal from "@/components/shared/ConsultationPopupModal";
+import FloatingContactActions from "@/components/shared/FloatingContactActions";
 
 const plusJakartaSans = localFont({
   src: "./fonts/plus-jakarta-sans-latin.woff2",
@@ -11,6 +12,21 @@ const plusJakartaSans = localFont({
   display: "swap",
 });
 
+function buildVerificationMetadata() {
+  const google = String(process.env.GOOGLE_SITE_VERIFICATION || "").trim();
+  const bing = String(process.env.BING_SITE_VERIFICATION || "").trim();
+  const meta = String(process.env.META_DOMAIN_VERIFICATION || "").trim();
+
+  const verification = {};
+  if (google) verification.google = google;
+  const other = {};
+  if (bing) other["msvalidate.01"] = bing;
+  if (meta) other["facebook-domain-verification"] = meta;
+  if (Object.keys(other).length > 0) verification.other = other;
+
+  return Object.keys(verification).length > 0 ? verification : undefined;
+}
+
 export const metadata = {
   metadataBase: new URL(NATIONAL_SITE.canonicalUrl),
   title: NATIONAL_SITE.seo.title,
@@ -18,6 +34,7 @@ export const metadata = {
   alternates: {
     canonical: NATIONAL_SITE.canonicalUrl,
   },
+  verification: buildVerificationMetadata(),
   robots: {
     index: true,
     follow: true,
@@ -33,14 +50,14 @@ export const metadata = {
     locale: NATIONAL_SITE.locale,
     type: "website",
     title: NATIONAL_SITE.seo.title,
-    description: NATIONAL_SITE.seo.description,
+    description: NATIONAL_SITE.seo.ogDescription,
     url: NATIONAL_SITE.canonicalUrl,
     siteName: NATIONAL_SITE.brandName,
     images: [
       {
         url: NATIONAL_SITE.seo.ogImagePath,
-        width: 1200,
-        height: 630,
+        width: NATIONAL_SITE.seo.ogImageWidth,
+        height: NATIONAL_SITE.seo.ogImageHeight,
         type: "image/jpeg",
         alt: NATIONAL_SITE.seo.ogImageAlt,
       },
@@ -49,7 +66,7 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title: NATIONAL_SITE.seo.title,
-    description: NATIONAL_SITE.seo.description,
+    description: NATIONAL_SITE.seo.ogDescription,
     images: [
       {
         url: NATIONAL_SITE.seo.ogImagePath,
@@ -77,6 +94,7 @@ export default function RootLayout({ children }) {
       >
         {children}
         <ConsultationPopupModal />
+        <FloatingContactActions />
       </body>
     </html>
   );

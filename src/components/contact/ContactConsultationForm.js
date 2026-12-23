@@ -10,10 +10,10 @@ import {
 } from "lucide-react";
 import {
   CONSULTATION_TYPE_OPTIONS,
-  WHATSAPP_CONSULTATION_PHONE,
   validateConsultationForm,
 } from "@/lib/whatsappConsultation";
 import { submitLead } from "@/lib/leadSubmission";
+import { trackCta } from "@/lib/ctaTracker";
 
 const BRANCH_OPTIONS = [
   "Delhi Clinic",
@@ -38,6 +38,7 @@ export default function ContactConsultationForm() {
   const [values, setValues] = useState(INITIAL_VALUES);
   const [errors, setErrors] = useState({});
   const [submitError, setSubmitError] = useState("");
+  const [submitStatus, setSubmitStatus] = useState("");
   const [fallbackWhatsappUrl, setFallbackWhatsappUrl] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedResult, setSubmittedResult] = useState(null);
@@ -47,7 +48,10 @@ export default function ContactConsultationForm() {
     return (e) => {
       const nextValue = e.target.value;
       setValues((prev) => ({ ...prev, [field]: nextValue }));
-      if (submitError) setSubmitError("");
+      if (submitError) {
+        setSubmitError("");
+        setSubmitStatus("");
+      }
       if (errors[field]) {
         setErrors((prev) => {
           const updated = { ...prev };
@@ -78,6 +82,7 @@ export default function ContactConsultationForm() {
 
     setIsSubmitting(true);
     setSubmitError("");
+    setSubmitStatus("");
     setFallbackWhatsappUrl("");
 
     const result = await submitLead({
@@ -93,14 +98,24 @@ export default function ContactConsultationForm() {
 
     setIsSubmitting(false);
 
-    if (!result.ok) {
+    if (!result.ok || !result.persisted) {
       if (result.fieldErrors && Object.keys(result.fieldErrors).length > 0) {
         setErrors(result.fieldErrors);
       }
-      setSubmitError(result.error);
+      setSubmitStatus(result.deliveryStatus || "confirmed_failure");
+      setSubmitError(
+        result.error ||
+          "We could not confirm whether your request was saved. Please contact our desk on WhatsApp or +91-9911111247."
+      );
       setFallbackWhatsappUrl(result.whatsappUrl || "");
       return;
     }
+
+    trackCta({
+      type: "form",
+      ctaName: "Contact Page Form Submission",
+      buttonLocation: "Contact Page Form",
+    });
 
     setSubmittedResult({
       ...result,
@@ -112,22 +127,8 @@ export default function ContactConsultationForm() {
         service: validationTarget.consultationType,
       },
     });
-
-    if (result.whatsappUrl && !result.persisted) {
-      try {
-        const popup = window.open(
-          result.whatsappUrl,
-          "_blank",
-          "noopener,noreferrer"
-        );
-        setPopupBlocked(!popup);
-      } catch {
-        setPopupBlocked(true);
-      }
-    } else {
-      setPopupBlocked(false);
-      setValues(INITIAL_VALUES);
-    }
+    setPopupBlocked(false);
+    setValues(INITIAL_VALUES);
   }
 
   function handleReset() {
@@ -285,20 +286,32 @@ export default function ContactConsultationForm() {
             {submitError && (
               <div
                 role="alert"
-                className="rounded-xl border border-[#F5C2C7] bg-[#FFF2F3] p-3.5 text-xs font-medium text-[#B90812]"
+                className={`rounded-xl border p-3.5 text-xs font-medium ${
+                  submitStatus === "unknown_delivery"
+                    ? "border-amber-300 bg-amber-50 text-amber-950"
+                    : "border-[#F5C2C7] bg-[#FFF2F3] text-[#B90812]"
+                }`}
               >
                 <p>{submitError}</p>
-                {fallbackWhatsappUrl && (
+                <div className="mt-2 flex flex-wrap items-center gap-3">
+                  {fallbackWhatsappUrl && (
+                    <a
+                      href={fallbackWhatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-bold underline"
+                    >
+                      Continue on WhatsApp
+                      <ExternalLink aria-hidden="true" className="h-3 w-3" />
+                    </a>
+                  )}
                   <a
-                    href={fallbackWhatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-1.5 inline-flex items-center gap-1.5 font-bold underline"
+                    href="tel:+919911111247"
+                    className="inline-flex items-center gap-1 font-bold underline"
                   >
-                    Continue on WhatsApp instead
-                    <ExternalLink aria-hidden="true" className="h-3 w-3" />
+                    Call +91-9911111247
                   </a>
-                )}
+                </div>
               </div>
             )}
             {/* Row 1: Name + Email */}
@@ -495,8 +508,8 @@ export default function ContactConsultationForm() {
               </button>
 
               <p className="mt-2.5 text-center text-xs leading-relaxed text-[#686868]">
-                Opens WhatsApp ({WHATSAPP_CONSULTATION_PHONE}) with your details
-                prefilled · Send the message to complete your request.
+                Submitted securely to Ryan Clinic&rsquo;s consultation desk · Our
+                team will contact you shortly.
               </p>
             </div>
           </form>

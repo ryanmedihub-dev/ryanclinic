@@ -6,8 +6,11 @@ import Link from "next/link";
 import { ArrowRight, Calendar, ChevronLeft, ChevronRight } from "lucide-react";
 import { ARTICLES_DATA } from "@/data/homeData";
 
-export default function LatestArticles() {
-  const items = ARTICLES_DATA.items;
+export default function LatestArticles({ articles = null }) {
+  const items =
+    Array.isArray(articles) && articles.length > 0
+      ? articles
+      : ARTICLES_DATA.items;
   const [startIdx, setStartIdx] = useState(0);
 
   if (!items || items.length === 0) return null;
@@ -93,7 +96,7 @@ export default function LatestArticles() {
               >
                 <Image
                   src={featured.image}
-                  alt={featured.title}
+                  alt={featured.imageAlt || featured.title}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -104,10 +107,12 @@ export default function LatestArticles() {
               </Link>
               <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
                 <div>
-                  <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E30A17]">
-                    <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                    {featured.date}
-                  </p>
+                  {featured.date && (
+                    <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E30A17]">
+                      <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                      {featured.date}
+                    </p>
+                  )}
                   <h3 className="mt-2 font-display text-xl font-bold leading-snug text-[#171717] transition-colors group-hover:text-[#E30A17] sm:text-2xl">
                     <Link href={featured.href}>{featured.title}</Link>
                   </h3>
@@ -136,17 +141,19 @@ export default function LatestArticles() {
                 <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-xl border border-[#EAEAEA] bg-[#FAF6F4] sm:h-[86px] sm:w-[126px]">
                   <Image
                     src={article.image}
-                    alt={article.title}
+                    alt={article.imageAlt || article.title}
                     fill
                     sizes="126px"
                     className="object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#E30A17]">
-                    <Calendar className="h-3 w-3" aria-hidden="true" />
-                    {article.date}
-                  </p>
+                  {article.date && (
+                    <p className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#E30A17]">
+                      <Calendar className="h-3 w-3" aria-hidden="true" />
+                      {article.date}
+                    </p>
+                  )}
                   <h3 className="mt-1 line-clamp-2 font-display text-sm font-bold leading-snug text-[#171717] transition-colors group-hover:text-[#E30A17] sm:text-[15px]">
                     {article.title}
                   </h3>

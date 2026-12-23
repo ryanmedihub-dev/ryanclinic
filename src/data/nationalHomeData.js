@@ -11,10 +11,14 @@ export const NATIONAL_SITE = {
   seo: {
     title: "Ryan Clinic: Hair Transplant in India | Hair Transplant Cost in India",
     description:
-      "Explore hair transplant in India with Ryan Clinic. Understand hair transplant cost in India, FUE, Sapphire FUE, recovery and consultation options.",
-    ogImageAlt: "Ryan Clinic hair restoration",
-    // Using verified local image until final ryan-clinic-og.jpg (1200x630) is uploaded
+      "Explore hair transplant in India at Ryan Clinic. Compare FUE and Sapphire FUE, understand graft-based costs, recovery and book a clinical assessment.",
+    ogDescription:
+      "Explore FUE and Sapphire FUE, graft-based costs, recovery and clinical assessment at Ryan Clinic.",
+    ogImageAlt: "Ryan Clinic hair restoration consultation",
+    // Verified local asset (actual dimensions: 1417x2200; awaiting 1200x630 landscape OG asset)
     ogImagePath: "/images/clinic/og-hair-transplant.jpg",
+    ogImageWidth: 1417,
+    ogImageHeight: 2200,
   },
 };
 
@@ -331,6 +335,7 @@ export const NATIONAL_JSON_LD_SCHEMAS = [
         "@id": "https://www.ryanclinic.com/#organization",
         name: "Ryan Clinic",
         url: "https://www.ryanclinic.com/",
+        telephone: "+91-9911111247",
       },
       {
         "@type": "WebSite",
@@ -355,7 +360,7 @@ export const NATIONAL_JSON_LD_SCHEMAS = [
         url: "https://www.ryanclinic.com/",
         name: "Ryan Clinic: Hair Transplant in India | Hair Transplant Cost in India",
         description:
-          "Explore hair transplant in India with Ryan Clinic. Understand hair transplant cost in India, FUE, Sapphire FUE, recovery and consultation options.",
+          "Explore hair transplant in India at Ryan Clinic. Compare FUE and Sapphire FUE, understand graft-based costs, recovery and book a clinical assessment.",
         isPartOf: { "@id": "https://www.ryanclinic.com/#website" },
         publisher: { "@id": "https://www.ryanclinic.com/#organization" },
         about: { "@id": "https://www.ryanclinic.com/#hair-restoration" },

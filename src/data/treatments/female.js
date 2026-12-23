@@ -7,7 +7,7 @@ export const FEMALE_TREATMENT_DATA = {
     title: "Ryan Clinic: Female Hair Transplant in India",
     description:
       "Explore female hair transplant in India at Ryan Clinic. Learn about women’s hair loss, donor assessment, FUE, treatment costs and recovery. Book a consultation.",
-    canonicalUrl: "https://ryanclinic.com/female-hair-transplant",
+    canonicalUrl: "https://www.ryanclinic.com/female-hair-transplant",
     ogImageAlt: "Ryan Clinic female hair restoration guide",
   },
   schema: {

@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPin, ShieldCheck, UserCheck } from "lucide-react";
 import { DOCTOR_FILTER_CITIES } from "@/data/doctorsData";
+import { openConsultationPopup } from "@/lib/whatsappConsultation";
 
 export default function DoctorsDirectorySection({ approvedDoctors = [] }) {
   const [selectedCity, setSelectedCity] = useState("All Cities");
@@ -72,24 +73,30 @@ export default function DoctorsDirectorySection({ approvedDoctors = [] }) {
                 <p className="mt-2 text-sm text-[#525252]">
                   {doc.qualifications}
                 </p>
+                {doc.specialization && (
+                  <p className="mt-1 text-xs font-medium text-[#686868]">
+                    {doc.specialization}
+                  </p>
+                )}
                 <p className="mt-3 flex items-center gap-1.5 text-xs font-medium text-[#686868]">
                   <MapPin aria-hidden="true" className="h-3.5 w-3.5 text-[#E30A17]" />
                   {doc.cities.join(" · ")}
                 </p>
-                <div className="mt-6 flex flex-wrap gap-3 pt-4 border-t border-[#EAEAEA]">
+                <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#EAEAEA] pt-4">
                   <Link
                     href={`/doctors/${doc.slug}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-bold text-[#171717] hover:text-[#E30A17]"
+                    className="inline-flex items-center gap-1.5 text-sm font-bold text-[#171717] transition-colors hover:text-[#E30A17] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17]"
                   >
                     View Profile
                     <ArrowRight aria-hidden="true" className="h-4 w-4" />
                   </Link>
-                  <Link
-                    href="/contact-us"
-                    className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-[#E30A17] px-4 py-2 text-xs font-bold text-white hover:bg-[#B90812]"
+                  <button
+                    type="button"
+                    onClick={() => openConsultationPopup()}
+                    className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-[#E30A17] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#B90812] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17] focus-visible:ring-offset-2"
                   >
                     Book Consultation
-                  </Link>
+                  </button>
                 </div>
               </div>
             </article>
@@ -114,16 +121,23 @@ export default function DoctorsDirectorySection({ approvedDoctors = [] }) {
                 for your preferred city, please contact our team directly.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Link
-                  href="/contact-us"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#E30A17] px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-[#B90812]"
+                <button
+                  type="button"
+                  onClick={() => openConsultationPopup()}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#E30A17] px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-[#B90812] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17] focus-visible:ring-offset-2"
                 >
                   <UserCheck aria-hidden="true" className="h-4 w-4" />
+                  Request a Consultation
+                </button>
+                <Link
+                  href="/contact-us"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#171717]/20 bg-white px-6 py-3 text-sm font-bold text-[#171717] transition-colors hover:border-[#E30A17] hover:text-[#E30A17] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17]"
+                >
                   Confirm Clinician Availability
                 </Link>
                 <Link
-                  href="/services"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#171717]/20 bg-white px-6 py-3 text-sm font-bold text-[#171717] transition-colors hover:border-[#E30A17] hover:text-[#E30A17]"
+                  href="/fue-hair-transplant"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#171717]/20 bg-white px-6 py-3 text-sm font-bold text-[#171717] transition-colors hover:border-[#E30A17] hover:text-[#E30A17] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17]"
                 >
                   Explore Treatment Services
                 </Link>

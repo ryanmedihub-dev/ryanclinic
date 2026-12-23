@@ -12,8 +12,8 @@ export default function LatestArticles() {
 
   if (!items || items.length === 0) return null;
 
-  // Build a window of 4 articles: 1 featured on the left + 3 recent cards on the right
-  const visible = Array.from({ length: Math.min(4, items.length) }, (_, i) => {
+  // Build a window of 5 articles: 1 featured on the left + 4 recent cards on the right
+  const visible = Array.from({ length: Math.min(5, items.length) }, (_, i) => {
     return items[(startIdx + i) % items.length];
   });
   const [featured, ...supporting] = visible;
@@ -30,7 +30,7 @@ export default function LatestArticles() {
     <section
       id="latest-articles"
       aria-labelledby="articles-heading"
-      className="scroll-mt-24 border-b border-[#EAEAEA] bg-white py-16 md:py-24"
+      className="scroll-mt-24 border-b border-[#EAEAEA] bg-white py-12 md:py-16"
     >
       <div className="rc-container">
         {/* Header Row */}
@@ -41,14 +41,14 @@ export default function LatestArticles() {
             </span>
             <h2
               id="articles-heading"
-              className="mt-2.5 font-display text-3xl font-extrabold tracking-tight text-[#171717] sm:text-4xl"
+              className="mt-2 font-display text-2xl font-extrabold tracking-tight text-[#171717] sm:text-3xl lg:text-4xl"
             >
               {ARTICLES_DATA.heading}{" "}
               <span className="text-[#E30A17]">
                 {ARTICLES_DATA.headingAccent}
               </span>
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#686868] sm:text-base">
+            <p className="mt-2 text-sm leading-relaxed text-[#686868]">
               {ARTICLES_DATA.description}
             </p>
           </div>
@@ -83,13 +83,13 @@ export default function LatestArticles() {
           </div>
         </div>
 
-        {/* 1 Large Featured Article (left) + 3 Recent Article Cards (right) */}
-        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
+        {/* 1 Large Featured Article (left) + 4 Recent Article Cards (right) — Fits One Screen */}
+        <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
           {featured && (
-            <article className="group flex flex-col overflow-hidden rounded-3xl border border-[#EAEAEA] bg-[#FFF8F5] transition-shadow duration-300 hover:shadow-md lg:col-span-6">
+            <article className="group flex flex-col overflow-hidden rounded-2xl border border-[#EAEAEA] bg-[#FAF6F4] transition-shadow duration-300 hover:shadow-md lg:col-span-6">
               <Link
                 href={featured.href}
-                className="relative aspect-[16/10] w-full overflow-hidden bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E30A17]"
+                className="relative aspect-[16/9.5] w-full overflow-hidden bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E30A17]"
               >
                 <Image
                   src={featured.image}
@@ -98,21 +98,21 @@ export default function LatestArticles() {
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <span className="absolute left-4 top-4 rounded-full bg-[#E30A17] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+                <span className="absolute left-3.5 top-3.5 rounded-full bg-[#E30A17] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
                   Featured
                 </span>
               </Link>
-              <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+              <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
                 <div>
                   <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E30A17]">
                     <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                     {featured.date}
                   </p>
-                  <h3 className="mt-2.5 font-display text-xl font-bold leading-snug text-[#171717] transition-colors group-hover:text-[#E30A17] sm:text-2xl">
+                  <h3 className="mt-2 font-display text-xl font-bold leading-snug text-[#171717] transition-colors group-hover:text-[#E30A17] sm:text-2xl">
                     <Link href={featured.href}>{featured.title}</Link>
                   </h3>
                 </div>
-                <div className="mt-6 border-t border-[#EAEAEA] pt-4">
+                <div className="mt-4 border-t border-[#EAEAEA] pt-3.5">
                   <Link
                     href={featured.href}
                     className="inline-flex items-center gap-1.5 text-sm font-bold text-[#E30A17] hover:text-[#B90812] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17]"
@@ -125,32 +125,32 @@ export default function LatestArticles() {
             </article>
           )}
 
-          {/* 3 Recent Article Cards */}
-          <div className="flex flex-col justify-between gap-4 lg:col-span-6">
+          {/* 4 Recent Article Cards — Evenly Spaced, Zero Awkward Gaps */}
+          <div className="flex flex-col gap-3 lg:col-span-6">
             {supporting.map((article) => (
               <Link
                 key={article.href}
                 href={article.href}
-                className="group flex items-center gap-4 rounded-2xl border border-[#EAEAEA] bg-white p-4 transition-all duration-200 hover:border-[#E30A17]/40 hover:bg-[#FFF8F5]/60 hover:shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17]"
+                className="group flex flex-1 items-center gap-4 rounded-2xl border border-[#EAEAEA] bg-white p-3 transition-all duration-200 hover:border-[#E30A17]/40 hover:bg-[#FAF6F4] hover:shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17]"
               >
-                <div className="relative h-24 w-32 shrink-0 overflow-hidden rounded-xl border border-[#EAEAEA] bg-[#FFF8F5] sm:h-28 sm:w-36">
+                <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-xl border border-[#EAEAEA] bg-[#FAF6F4] sm:h-[86px] sm:w-[126px]">
                   <Image
                     src={article.image}
                     alt={article.title}
                     fill
-                    sizes="144px"
+                    sizes="126px"
                     className="object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#E30A17]">
+                  <p className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#E30A17]">
                     <Calendar className="h-3 w-3" aria-hidden="true" />
                     {article.date}
                   </p>
-                  <h3 className="mt-1.5 line-clamp-2 font-display text-sm font-bold leading-snug text-[#171717] transition-colors group-hover:text-[#E30A17] sm:text-base">
+                  <h3 className="mt-1 line-clamp-2 font-display text-sm font-bold leading-snug text-[#171717] transition-colors group-hover:text-[#E30A17] sm:text-[15px]">
                     {article.title}
                   </h3>
-                  <span className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#686868] group-hover:text-[#E30A17]">
+                  <span className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold text-[#686868] group-hover:text-[#E30A17]">
                     Read article
                     <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
                   </span>

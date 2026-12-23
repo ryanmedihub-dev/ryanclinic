@@ -7,7 +7,7 @@ export const MALE_TREATMENT_DATA = {
     title: "Ryan Clinic: Male Hair Transplant in India",
     description:
       "Explore male hair transplant in India at Ryan Clinic. Understand male pattern baldness, hairline restoration, FUE, graft costs and recovery. Book a consultation.",
-    canonicalUrl: "https://ryanclinic.com/male-hair-transplant",
+    canonicalUrl: "https://www.ryanclinic.com/male-hair-transplant",
     ogImageAlt: "Ryan Clinic male hair restoration guide",
   },
   schema: {
@@ -113,7 +113,7 @@ export const MALE_TREATMENT_DATA = {
         body: "Crown restoration considers the natural whorl and the larger area that may need coverage. The frontal scalp may take priority if donor supply is limited.",
       },
     ],
-    ctas: [{ label: "View All Services", href: "/services" }],
+    ctas: [{ label: "View All Services", href: "/fue-hair-transplant" }],
   },
   comparison: {
     eyebrow: "Surgical Techniques",

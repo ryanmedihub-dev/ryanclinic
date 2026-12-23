@@ -6,58 +6,20 @@ import NationalFooter from "@/components/national/NationalFooter";
 import PremiumConsultationCta from "@/components/national/PremiumConsultationCta";
 import HairRestorationJourneyClient from "@/components/journey/HairRestorationJourneyClient";
 import { MotionProvider, Eyebrow } from "@/components/motion/Reveal";
+import { buildPageMetadata } from "@/lib/seo";
 import {
   JOURNEY_SEO,
   JOURNEY_CONTENT,
   JOURNEY_JSON_LD,
 } from "@/data/journeyData";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: JOURNEY_SEO.title,
   description: JOURNEY_SEO.description,
-  alternates: {
-    canonical: JOURNEY_SEO.canonicalUrl,
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
-  },
-  openGraph: {
-    locale: JOURNEY_SEO.locale,
-    type: "website",
-    title: JOURNEY_SEO.title,
-    description: JOURNEY_SEO.description,
-    url: JOURNEY_SEO.canonicalUrl,
-    siteName: JOURNEY_SEO.siteName,
-    images: [
-      {
-        url: JOURNEY_SEO.ogImagePath,
-        width: 1200,
-        height: 630,
-        type: "image/jpeg",
-        alt: JOURNEY_SEO.ogImageAlt,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: JOURNEY_SEO.title,
-    description: JOURNEY_SEO.description,
-    images: [
-      {
-        url: JOURNEY_SEO.ogImagePath,
-        alt: JOURNEY_SEO.ogImageAlt,
-      },
-    ],
-  },
-};
+  canonicalPath: JOURNEY_SEO.canonicalUrl,
+  ogImagePath: JOURNEY_SEO.ogImagePath,
+  ogImageAlt: JOURNEY_SEO.ogImageAlt,
+});
 
 export default function HairRestorationJourneyPage() {
   return (
@@ -98,7 +60,7 @@ export default function HairRestorationJourneyPage() {
                 </div>
                 <div className="flex flex-wrap gap-3">
                   <Link
-                    href="/services"
+                    href="/fue-hair-transplant"
                     className="inline-flex items-center gap-2 rounded-full border border-[#171717]/20 bg-white px-6 py-3 text-sm font-semibold text-[#171717] transition-colors hover:border-[#E30A17] hover:text-[#E30A17] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17]"
                   >
                     Explore Services

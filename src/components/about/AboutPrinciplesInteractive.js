@@ -3,6 +3,7 @@
 import { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import {
+  CheckCircle2,
   ChevronRight,
   FileText,
   HeartHandshake,
@@ -18,24 +19,118 @@ const PRINCIPLE_META = {
   "doctor-led-assessment": {
     icon: Stethoscope,
     tag: "Clinical Accountability",
+    highlights: [
+      "Clinician identified for assessment & procedure",
+      "Medical history & hair-loss pattern review",
+      "Donor quality & realistic expectations",
+    ],
+    diagramLabel: "Clinical Evaluation Framework",
   },
   "hairline-design": {
     icon: Ruler,
     tag: "Proportional Planning",
+    highlights: [
+      "Aligned with age & facial proportions",
+      "Matches natural hair growth direction",
+      "Accounts for future thinning & donor limits",
+    ],
+    diagramLabel: "Long-Term Hairline Planning",
   },
   "donor-preservation": {
     icon: ShieldCheck,
     tag: "Safe Harvesting",
+    highlights: [
+      "Redistributes existing donor follicles safely",
+      "Respects safe harvesting & scarring limits",
+      "Preserves donor reserves for future needs",
+    ],
+    diagramLabel: "Donor Zone Conservation",
   },
   "transparent-costs": {
     icon: FileText,
     tag: "Written Clarity",
+    highlights: [
+      "Clear breakdown of quotation inclusions",
+      "Clarity on who performs the procedure",
+      "Risks explained before you decide",
+    ],
+    diagramLabel: "Transparent Quotation Checklist",
   },
   "recovery-follow-up": {
     icon: HeartHandshake,
     tag: "Ongoing Support",
+    highlights: [
+      "Individual post-procedure aftercare plan",
+      "Structured healing & growth follow-up",
+      "Direct access to your treating clinical team",
+    ],
+    diagramLabel: "Recovery & Follow-Up Pathway",
   },
 };
+
+function PrincipleGraphic({ id }) {
+  if (id === "hairline-design") {
+    return (
+      <svg aria-hidden="true" viewBox="0 0 240 76" fill="none" className="h-16 w-full max-w-[240px]">
+        <path d="M24 58 C65 18, 175 18, 216 58" stroke="#E30A17" strokeWidth="2" strokeDasharray="4 4" />
+        <path d="M36 62 C75 28, 165 28, 204 62" stroke="#171717" strokeWidth="1.5" strokeOpacity="0.25" />
+        <circle cx="120" cy="24" r="4" fill="#E30A17" />
+        <circle cx="62" cy="40" r="3" fill="#171717" fillOpacity="0.45" />
+        <circle cx="178" cy="40" r="3" fill="#171717" fillOpacity="0.45" />
+        <line x1="120" y1="24" x2="120" y2="66" stroke="#E30A17" strokeOpacity="0.3" strokeWidth="1" />
+      </svg>
+    );
+  }
+  if (id === "donor-preservation") {
+    return (
+      <svg aria-hidden="true" viewBox="0 0 240 76" fill="none" className="h-16 w-full max-w-[240px]">
+        <rect x="20" y="14" width="200" height="48" rx="12" stroke="#171717" strokeOpacity="0.16" strokeWidth="1.25" />
+        <rect x="44" y="24" width="152" height="28" rx="8" stroke="#E30A17" strokeWidth="1.5" strokeDasharray="4 3" fill="#E30A17" fillOpacity="0.06" />
+        {[64, 86, 108, 130, 152, 174].map((x) => (
+          <g key={x}>
+            <circle cx={x} cy="34" r="2.2" fill="#E30A17" />
+            <circle cx={x + 8} cy="43" r="2" fill="#171717" fillOpacity="0.35" />
+          </g>
+        ))}
+      </svg>
+    );
+  }
+  if (id === "transparent-costs") {
+    return (
+      <svg aria-hidden="true" viewBox="0 0 240 76" fill="none" className="h-16 w-full max-w-[240px]">
+        <rect x="24" y="12" width="192" height="52" rx="10" fill="#FFFFFF" stroke="#171717" strokeOpacity="0.14" />
+        <rect x="38" y="23" width="64" height="5" rx="2.5" fill="#E30A17" />
+        <rect x="38" y="36" width="112" height="4" rx="2" fill="#171717" fillOpacity="0.2" />
+        <rect x="38" y="47" width="90" height="4" rx="2" fill="#171717" fillOpacity="0.14" />
+        <circle cx="192" cy="38" r="10" fill="#E30A17" fillOpacity="0.12" />
+        <path d="M188 38 L191 41 L197 35" stroke="#E30A17" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+  if (id === "recovery-follow-up") {
+    return (
+      <svg aria-hidden="true" viewBox="0 0 240 76" fill="none" className="h-16 w-full max-w-[240px]">
+        <line x1="28" y1="42" x2="212" y2="42" stroke="#171717" strokeOpacity="0.18" strokeWidth="1.5" />
+        <line x1="28" y1="42" x2="152" y2="42" stroke="#E30A17" strokeWidth="2" />
+        {[36, 94, 152, 204].map((x, i) => (
+          <circle key={x} cx={x} cy="42" r={i === 2 ? 6 : 4.5} fill={i <= 2 ? "#E30A17" : "#FFFFFF"} stroke="#E30A17" strokeWidth="1.8" />
+        ))}
+      </svg>
+    );
+  }
+  return (
+    <svg aria-hidden="true" viewBox="0 0 240 76" fill="none" className="h-16 w-full max-w-[240px]">
+      <circle cx="48" cy="38" r="18" fill="#E30A17" fillOpacity="0.08" stroke="#E30A17" strokeWidth="1.5" />
+      <circle cx="120" cy="38" r="18" fill="#FFFFFF" stroke="#171717" strokeOpacity="0.2" strokeWidth="1.5" />
+      <circle cx="192" cy="38" r="18" fill="#FFFFFF" stroke="#171717" strokeOpacity="0.2" strokeWidth="1.5" />
+      <line x1="66" y1="38" x2="102" y2="38" stroke="#E30A17" strokeWidth="1.5" strokeDasharray="3 3" />
+      <line x1="138" y1="38" x2="174" y2="38" stroke="#171717" strokeOpacity="0.25" strokeWidth="1.5" strokeDasharray="3 3" />
+      <circle cx="48" cy="38" r="4" fill="#E30A17" />
+      <circle cx="120" cy="38" r="4" fill="#171717" fillOpacity="0.45" />
+      <circle cx="192" cy="38" r="4" fill="#171717" fillOpacity="0.45" />
+    </svg>
+  );
+}
 
 export default function AboutPrinciplesInteractive() {
   const { principles } = ABOUT_US_CONTENT;
@@ -74,7 +169,7 @@ export default function AboutPrinciplesInteractive() {
   return (
     <section
       aria-labelledby="about-principles-heading"
-      className="relative overflow-hidden border-b border-[#EAEAEA] bg-[#FFF8F5] py-16 text-[#171717] md:py-24"
+      className="relative overflow-hidden border-b border-[#EAEAEA] bg-white py-16 text-[#171717] md:py-24"
     >
       <div className="rc-container relative">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
@@ -183,7 +278,7 @@ export default function AboutPrinciplesInteractive() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, ease: EASE }}
-              className="relative overflow-hidden rounded-3xl border border-[#EAEAEA] bg-white p-9 shadow-[0_28px_70px_-42px_rgba(23,23,23,0.2)] xl:p-11"
+              className="relative overflow-hidden rounded-3xl border border-[#EAEAEA] bg-[#FAF6F4] p-9 shadow-[0_28px_70px_-42px_rgba(23,23,23,0.18)] xl:p-11"
             >
               {/* Top crimson hairline */}
               <span
@@ -231,13 +326,45 @@ export default function AboutPrinciplesInteractive() {
               </div>
 
               {/* Approved Principle Title & Body */}
-              <div className="relative mt-8 border-t border-[#EAEAEA] pt-7">
-                <p className="font-display text-2xl font-extrabold leading-snug text-[#171717] xl:text-[28px]">
+              <div className="relative mt-7 border-t border-[#EAEAEA] pt-6">
+                <p className="font-display text-2xl font-extrabold leading-snug text-[#171717] xl:text-[26px]">
                   {activeItem.h3}
                 </p>
-                <p className="mt-4 text-base leading-[1.75] text-[#525252] xl:text-[17px]">
+                <p className="mt-3.5 text-base leading-[1.75] text-[#525252]">
                   {activeItem.body}
                 </p>
+              </div>
+
+              {/* Visual Clinical Schematic + Key Focus Areas */}
+              <div className="relative mt-6 rounded-2xl border border-[#EAEAEA] bg-white p-5">
+                <div className="flex flex-col items-start justify-between gap-4 border-b border-[#F0ECEA] pb-4 sm:flex-row sm:items-center">
+                  <div>
+                    <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#E30A17]">
+                      Visual Guide
+                    </p>
+                    <p className="mt-0.5 text-xs font-bold text-[#171717]">
+                      {activeMeta.diagramLabel || "Clinical Standard"}
+                    </p>
+                  </div>
+                  <PrincipleGraphic id={activeItem.id} />
+                </div>
+
+                {activeMeta.highlights && (
+                  <ul className="mt-4 space-y-2.5">
+                    {activeMeta.highlights.map((point) => (
+                      <li
+                        key={point}
+                        className="flex items-start gap-2.5 text-xs font-medium leading-relaxed text-[#404040] sm:text-sm"
+                      >
+                        <CheckCircle2
+                          aria-hidden="true"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[#E30A17]"
+                        />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
 
               {/* Progress Indicator Footer */}

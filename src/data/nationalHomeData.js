@@ -1,11 +1,11 @@
 // Source of truth: Ryan_Clinic_Homepage.docx (Revised National Strategy, December 2026)
-// Independent national website: https://ryanclinic.com/
+// Independent national website: https://www.ryanclinic.com/
 // Primary keyword: Hair Transplant in India
 
 export const NATIONAL_SITE = {
   brandName: "Ryan Clinic",
   domain: "ryanclinic.com",
-  canonicalUrl: "https://ryanclinic.com/",
+  canonicalUrl: "https://www.ryanclinic.com/",
   locale: "en_IN",
   language: "en-IN",
   seo: {
@@ -20,24 +20,24 @@ export const NATIONAL_SITE = {
 
 export const NATIONAL_LINKS = {
   home: "/",
-  services: "/services/",
-  fue: "/fue-hair-transplant/",
-  sapphireFue: "/sapphire-fue-hair-transplant/",
-  hairline: "/hairline-transplant/",
-  crown: "/crown-hair-transplant/",
+  services: "/fue-hair-transplant",
+  fue: "/fue-hair-transplant",
+  sapphireFue: "/sapphire-fue-hair-transplant",
+  hairline: "/fue-hair-transplant",
+  crown: "/sapphire-fue-hair-transplant",
   male: "/male-hair-transplant/",
   female: "/female-hair-transplant/",
   cost: "/hair-transplant-cost/",
   doctors: "/doctors/",
   results: "/hair-transplant-results/",
-  clinics: "/clinics/",
+  clinics: "/contact-us",
   delhi: "/hair-transplant-in-delhi/",
   mumbai: "/hair-transplant-in-mumbai/",
   hyderabad: "/hair-transplant-in-hyderabad/",
   gurgaon: "/hair-transplant-in-gurgaon/",
   contact: "/contact-us/",
   about: "/about-us/",
-  international: "/international-patients/",
+  international: "/contact-us",
 };
 
 export const NATIONAL_NAV = {
@@ -328,38 +328,38 @@ export const NATIONAL_JSON_LD_SCHEMAS = [
     "@graph": [
       {
         "@type": "MedicalOrganization",
-        "@id": "https://ryanclinic.com/#organization",
+        "@id": "https://www.ryanclinic.com/#organization",
         name: "Ryan Clinic",
-        url: "https://ryanclinic.com/",
+        url: "https://www.ryanclinic.com/",
       },
       {
         "@type": "WebSite",
-        "@id": "https://ryanclinic.com/#website",
-        url: "https://ryanclinic.com/",
+        "@id": "https://www.ryanclinic.com/#website",
+        url: "https://www.ryanclinic.com/",
         name: "Ryan Clinic",
-        publisher: { "@id": "https://ryanclinic.com/#organization" },
+        publisher: { "@id": "https://www.ryanclinic.com/#organization" },
         inLanguage: "en-IN",
       },
       {
         "@type": "Service",
-        "@id": "https://ryanclinic.com/#hair-restoration",
+        "@id": "https://www.ryanclinic.com/#hair-restoration",
         name: "Hair Transplant in India",
         serviceType: "Hair transplant and hair restoration consultation",
-        provider: { "@id": "https://ryanclinic.com/#organization" },
+        provider: { "@id": "https://www.ryanclinic.com/#organization" },
         areaServed: { "@type": "Country", name: "India" },
-        url: "https://ryanclinic.com/",
+        url: "https://www.ryanclinic.com/",
       },
       {
         "@type": "MedicalWebPage",
-        "@id": "https://ryanclinic.com/#webpage",
-        url: "https://ryanclinic.com/",
+        "@id": "https://www.ryanclinic.com/#webpage",
+        url: "https://www.ryanclinic.com/",
         name: "Ryan Clinic: Hair Transplant in India | Hair Transplant Cost in India",
         description:
           "Explore hair transplant in India with Ryan Clinic. Understand hair transplant cost in India, FUE, Sapphire FUE, recovery and consultation options.",
-        isPartOf: { "@id": "https://ryanclinic.com/#website" },
-        publisher: { "@id": "https://ryanclinic.com/#organization" },
-        about: { "@id": "https://ryanclinic.com/#hair-restoration" },
-        mainEntity: { "@id": "https://ryanclinic.com/#hair-restoration" },
+        isPartOf: { "@id": "https://www.ryanclinic.com/#website" },
+        publisher: { "@id": "https://www.ryanclinic.com/#organization" },
+        about: { "@id": "https://www.ryanclinic.com/#hair-restoration" },
+        mainEntity: { "@id": "https://www.ryanclinic.com/#hair-restoration" },
         inLanguage: "en-IN",
       },
     ],
@@ -367,8 +367,8 @@ export const NATIONAL_JSON_LD_SCHEMAS = [
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "@id": "https://ryanclinic.com/#faq",
-    isPartOf: { "@id": "https://ryanclinic.com/#webpage" },
+    "@id": "https://www.ryanclinic.com/#faq",
+    isPartOf: { "@id": "https://www.ryanclinic.com/#webpage" },
     mainEntity: NATIONAL_SECTIONS.faqs.items.map((item) => ({
       "@type": "Question",
       name: item.q,

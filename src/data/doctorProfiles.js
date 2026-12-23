@@ -45,6 +45,9 @@ export const DOCTOR_PROFILES = [
 export const DOCTOR_FIELD_LABELS = [
   ["qualifications", "Qualifications"],
   ["registration", "Medical registration"],
+  ["specialization", "Specialization"],
+  ["experience", "Clinical experience"],
+  ["branch", "Clinic branch"],
   ["expertise", "Clinical focus"],
   ["responsibilities", "Role in your procedure"],
 ];

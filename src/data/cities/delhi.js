@@ -8,7 +8,7 @@ export const DELHI_CITY_DATA = {
     title: "Hair Transplant in Delhi: Cost & FUE | Ryan Clinic",
     description:
       "Explore hair transplant in Delhi at Ryan Clinic, Pitampura. Compare FUE and Sapphire FUE, graft costs, recovery and treatment options. Book a consultation.",
-    canonicalUrl: "https://ryanclinic.com/hair-transplant-in-delhi",
+    canonicalUrl: "https://www.ryanclinic.com/hair-transplant-in-delhi",
   },
   hero: {
     h1: "Hair Transplant in Delhi – Ryan Clinic",
@@ -66,25 +66,25 @@ export const DELHI_CITY_DATA = {
         h3: "FUE Hair Transplant in Delhi",
         body: "Follicular unit extraction removes individual follicular units from the donor region. The follicles are implanted in planned areas of thinning. FUE avoids a long strip incision but may leave small extraction scars.",
         ctaLabel: "Explore FUE Hair Transplant",
-        href: "/services",
+        href: "/fue-hair-transplant",
       },
       {
         h3: "Sapphire FUE Hair Transplant in Delhi",
         body: "Sapphire FUE uses sapphire blades to prepare recipient channels during an FUE-based procedure. The design, angle, distribution and handling of grafts matter more than the blade name alone.",
         ctaLabel: "Explore Sapphire FUE",
-        href: "/services",
+        href: "/sapphire-fue-hair-transplant",
       },
       {
         h3: "Male Hair Transplant in Delhi",
         body: "Men with pattern baldness may seek restoration of the frontal hairline, temples, mid-scalp or crown. The Norwood pattern and future thinning help guide treatment decisions.",
         ctaLabel: "Explore Male Hair Restoration",
-        href: "/services",
+        href: "/male-hair-transplant",
       },
       {
         h3: "Female Hair Transplant in Delhi",
         body: "Women with selected forms of permanent hair loss may benefit from surgery. Diffuse thinning or temporary shedding may require other treatment first.",
         ctaLabel: "Explore Female Hair Restoration",
-        href: "/services",
+        href: "/female-hair-transplant",
       },
     ],
   },

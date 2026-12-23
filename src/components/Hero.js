@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, Calculator, ShieldCheck } from "lucide-react";
 import { NATIONAL_HERO } from "@/data/nationalHomeData";
+import { openConsultationPopup } from "@/lib/whatsappConsultation";
 import { EASE } from "@/lib/motion";
 
 const fadeUp = {
@@ -37,7 +38,7 @@ export default function Hero() {
             <motion.div
               variants={fadeUp}
               custom={0}
-              initial={initial}
+              initial={false}
               animate="show"
               className="inline-flex items-center gap-2.5 rounded-full border border-[#EAEAEA] bg-white px-3.5 py-1.5 shadow-2xs"
             >
@@ -52,7 +53,7 @@ export default function Hero() {
               id="national-hero-heading"
               variants={fadeUp}
               custom={0.08}
-              initial={initial}
+              initial={false}
               animate="show"
               className="mt-6 font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-[#171717] sm:text-5xl lg:text-[54px]"
             >
@@ -89,7 +90,7 @@ export default function Hero() {
               {NATIONAL_HERO.body}
             </motion.p>
 
-            {/* Approved CTAs */}
+            {/* Approved CTAs — Primary opens shared consultation popup; Secondary links to Cost guide */}
             <motion.div
               variants={fadeUp}
               custom={0.28}
@@ -97,22 +98,48 @@ export default function Hero() {
               animate="show"
               className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
             >
-              <Link
-                href={NATIONAL_HERO.primaryCta.href}
-                className="group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#E30A17] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_16px_34px_-12px_rgba(227,10,23,0.75)] transition-colors hover:bg-[#B90812] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171717] focus-visible:ring-offset-2"
+              <button
+                type="button"
+                onClick={() => openConsultationPopup()}
+                className="group inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#E30A17] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_16px_34px_-12px_rgba(227,10,23,0.75)] transition-colors hover:bg-[#B90812] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171717] focus-visible:ring-offset-2"
               >
-                {NATIONAL_HERO.primaryCta.label}
+                <span>{NATIONAL_HERO.primaryCta.label}</span>
                 <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
-              </Link>
+              </button>
 
               <Link
                 href={NATIONAL_HERO.secondaryCta.href}
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#171717]/20 bg-white px-6 py-3.5 text-sm font-semibold text-[#171717] transition-colors hover:border-[#E30A17] hover:text-[#E30A17] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17] focus-visible:ring-offset-2"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#171717]/20 bg-white px-6 py-3.5 text-sm font-semibold text-[#171717] transition-colors hover:border-[#E30A17] hover:text-[#E30A17] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17] focus-visible:ring-offset-2"
               >
                 <Calculator className="h-4 w-4 shrink-0 text-[#E30A17]" />
                 {NATIONAL_HERO.secondaryCta.label}
               </Link>
             </motion.div>
+
+            {/* Quick Decision Links — Doctors, Services & Clinic Locations */}
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-[#525252]">
+              <Link
+                href="/doctors"
+                className="inline-flex items-center gap-1 transition-colors hover:text-[#E30A17] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17]"
+              >
+                <span>Meet Our Doctors</span>
+                <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 text-[#E30A17]" />
+              </Link>
+              <Link
+                href="/fue-hair-transplant"
+                className="inline-flex items-center gap-1 transition-colors hover:text-[#E30A17] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17]"
+              >
+                <span>Explore Services</span>
+                <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 text-[#E30A17]" />
+              </Link>
+              <Link
+                href="#delhi-clinic"
+                className="inline-flex items-center gap-1 transition-colors hover:text-[#E30A17] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17]"
+              >
+                <span>Find a Clinic</span>
+                <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 text-[#E30A17]" />
+              </Link>
+            </div>
 
             {/* Ethical Clinical Pillars (No Unverified Statistics) */}
             <motion.div

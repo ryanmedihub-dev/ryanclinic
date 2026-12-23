@@ -10,31 +10,23 @@ import {
   useScroll,
   useMotionValueEvent,
 } from "framer-motion";
-import { ChevronDown, Menu, X, MapPin, Phone, Calendar } from "lucide-react";
+import {
+  ArrowRight,
+  ChevronDown,
+  Menu,
+  X,
+  Phone,
+  Calendar,
+} from "lucide-react";
 import { EASE } from "@/lib/motion";
-import { SITE_CONTACT } from "@/data/homeData";
+import {
+  HEADER_BRANCH_ITEMS,
+  SERVICE_MEGA_MENU_CATEGORIES,
+  SITE_CONTACT,
+} from "@/data/siteConfig";
+import { openConsultationPopup } from "@/lib/whatsappConsultation";
 
-// Verified routes only — structured to accept future nested service/branch pages as approved DOCX files are built.
-const SERVICE_DROPDOWN_ITEMS = [
-  { label: "Services", href: "/services" },
-  { label: "FUE Hair Transplant", href: "/fue-hair-transplant" },
-  {
-    label: "Sapphire FUE Hair Transplant",
-    href: "/sapphire-fue-hair-transplant",
-  },
-  { label: "Male Hair Transplant", href: "/male-hair-transplant" },
-  { label: "Female Hair Transplant", href: "/female-hair-transplant" },
-  { label: "Hair Restoration Journey", href: "/hair-restoration-journey" },
-];
-
-const BRANCH_DROPDOWN_ITEMS = [
-  { label: "Delhi", href: "/hair-transplant-in-delhi" },
-  { label: "Mumbai", href: "/hair-transplant-in-mumbai" },
-  { label: "Hyderabad", href: "/hair-transplant-in-hyderabad" },
-  { label: "Gurgaon", href: "/hair-transplant-in-gurgaon" },
-  { label: "Noida", href: "/hair-transplant-in-noida" },
-  { label: "Confirm Clinic Availability", href: "/contact-us" },
-];
+const BRANCH_DROPDOWN_ITEMS = HEADER_BRANCH_ITEMS;
 
 const NAV_LINK =
   "relative inline-flex items-center whitespace-nowrap rounded-md px-2.5 py-2 text-[15px] font-bold text-white/95 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white 2xl:px-3";
@@ -42,6 +34,20 @@ const ACTIVE_BAR =
   "absolute inset-x-2.5 -bottom-0.5 h-[2px] rounded-full bg-white 2xl:inset-x-3";
 const HEADER_CTA =
   "inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-white px-3.5 py-2 text-[13px] font-bold text-[#171717] shadow-sm transition-colors hover:bg-[#FFF8F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#E30A17]";
+
+const DROPDOWN_PANEL_SHELL =
+  "overflow-hidden rounded-2xl border border-[#EAEAEA] bg-white shadow-[0_22px_54px_-20px_rgba(23,23,23,0.28)]";
+const DROPDOWN_TOP_BAR =
+  "h-[3px] w-full bg-gradient-to-r from-[#720D18] via-[#C90819] to-[#E30A17]";
+
+function getDropdownCardClass(isCurrent, isBlush) {
+  const base =
+    "group flex flex-col justify-between rounded-xl border p-3 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17] focus-visible:ring-offset-1";
+  if (isCurrent) return `${base} border-[#E30A17]/45 bg-[#FFF1F1]`;
+  return isBlush
+    ? `${base} border-[#F3E2E2] bg-[#FFF7F7] hover:border-[#E30A17]/40 hover:bg-[#FFF0F0]`
+    : `${base} border-[#E2E8F0] bg-[#F5F8FB] hover:border-[#E30A17]/40 hover:bg-[#EDF3F9]`;
+}
 
 const dropdownMotion = {
   initial: { opacity: 0, y: 8 },
@@ -81,6 +87,8 @@ export default function Header() {
   const [openMenu, setOpenMenu] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileAccordion, setMobileAccordion] = useState(null);
+  const [mobileServiceCategory, setMobileServiceCategory] =
+    useState("hair-transplant");
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef(null);
   const drawerCloseRef = useRef(null);
@@ -110,9 +118,15 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
-    return () => {
+    if (mobileOpen) {
+      document.body.style.overflow = "hidden";
+    } else if (!document.querySelector('[role="dialog"]')) {
       document.body.style.overflow = "";
+    }
+    return () => {
+      if (!document.querySelector('[role="dialog"]')) {
+        document.body.style.overflow = "";
+      }
     };
   }, [mobileOpen]);
 
@@ -126,7 +140,6 @@ export default function Header() {
   }
 
   const servicesActive =
-    isActive("/services") ||
     isActive("/fue-hair-transplant") ||
     isActive("/sapphire-fue-hair-transplant") ||
     isActive("/male-hair-transplant") ||
@@ -143,12 +156,12 @@ export default function Header() {
       >
         <div
           ref={navRef}
-          className="rc-container flex h-[68px] items-center justify-between gap-4 md:h-[78px] xl:h-[88px] xl:gap-6"
+          className="rc-container flex h-[64px] items-center justify-between gap-4 md:h-[74px] xl:h-[80px] xl:gap-5"
         >
           {/* Preserved transparent Ryan Clinic logo */}
           <Link
             href="/"
-            className="flex shrink-0 items-center rounded-lg py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="flex shrink-0 items-center rounded-lg py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             <Image
               src="/images/clinic/logo.png"
@@ -157,7 +170,7 @@ export default function Header() {
               height={188}
               priority
               style={{ width: "auto" }}
-              className="h-[42px] w-auto object-contain sm:h-[46px] xl:h-[54px]"
+              className="h-[48px] w-auto object-contain sm:h-[54px] xl:h-[62px]"
             />
           </Link>
 
@@ -188,7 +201,7 @@ export default function Header() {
               )}
             </Link>
 
-            {/* Services dropdown */}
+            {/* Services Compact Mega Menu */}
             <div
               className="relative"
               onMouseEnter={() => setOpenMenu("services")}
@@ -207,34 +220,73 @@ export default function Header() {
                 {openMenu === "services" && (
                   <motion.div
                     id="desktop-services-menu"
+                    role="region"
+                    aria-label="Ryan Clinic Services Directory"
                     {...dropdownMotion}
-                    className="absolute left-0 top-full pt-2"
+                    className="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-2"
                   >
-                    <div className="w-[290px] overflow-hidden rounded-2xl border border-[#EAEAEA] bg-white shadow-2xl">
-                      <div className="h-1 bg-[#E30A17]" />
-                      <ul className="space-y-0.5 p-3">
-                        {SERVICE_DROPDOWN_ITEMS.map((item) => (
-                          <li key={item.href}>
-                            <Link
-                              href={item.href}
-                              onClick={() => setOpenMenu(null)}
-                              className="block rounded-xl px-3 py-2.5 text-sm font-semibold text-[#171717] transition-colors hover:bg-[#FFF8F5] hover:text-[#E30A17] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17]"
-                            >
-                              {item.label}
-                            </Link>
-                          </li>
+                    <div
+                      className={`${DROPDOWN_PANEL_SHELL} w-[540px] max-w-[calc(100vw-2rem)] 2xl:w-[580px]`}
+                    >
+                      <div className={DROPDOWN_TOP_BAR} />
+
+                      <div className="max-h-[calc(100vh-110px)] divide-y divide-[#F0ECEA] overflow-y-auto p-4">
+                        {SERVICE_MEGA_MENU_CATEGORIES.map((category, catIdx) => (
+                          <div
+                            key={category.id}
+                            className={catIdx > 0 ? "pt-3.5" : "pb-3.5"}
+                          >
+                            <div className="mb-2.5 flex items-center gap-2.5">
+                              <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#686868]">
+                                {category.title}
+                              </p>
+                              <span className="h-px flex-1 bg-[#F0ECEA]" />
+                            </div>
+
+                            <div className="grid grid-cols-2 gap-2.5">
+                              {category.items.map((item) => {
+                                const isBlush = item.tone === "blush";
+                                const isCurrent = isActive(item.href);
+                                return (
+                                  <Link
+                                    key={item.href}
+                                    href={item.href}
+                                    onClick={() => setOpenMenu(null)}
+                                    className={getDropdownCardClass(
+                                      isCurrent,
+                                      isBlush
+                                    )}
+                                  >
+                                    <div className="flex items-start justify-between gap-2">
+                                      <div className="min-w-0">
+                                        <span className="block font-display text-[13.5px] font-bold leading-snug text-[#171717] transition-colors group-hover:text-[#E30A17]">
+                                          {item.label}
+                                        </span>
+                                        <p className="mt-1 line-clamp-2 text-[11.5px] leading-snug text-[#525252]">
+                                          {item.description}
+                                        </p>
+                                      </div>
+                                      <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/85 text-[#525252] ring-1 ring-black/5 transition-all duration-200 group-hover:translate-x-0.5 group-hover:bg-[#E30A17] group-hover:text-white">
+                                        <ArrowRight
+                                          aria-hidden="true"
+                                          className="h-3 w-3"
+                                        />
+                                      </span>
+                                    </div>
+                                  </Link>
+                                );
+                              })}
+                            </div>
+                          </div>
                         ))}
-                      </ul>
-                      <p className="border-t border-[#EAEAEA] bg-[#FFF8F5] px-4 py-2.5 text-[11px] text-[#686868]">
-                        Additional service pages coming soon.
-                      </p>
+                      </div>
                     </div>
                   </motion.div>
                 )}
               </AnimatePresence>
             </div>
 
-            {/* Branches dropdown */}
+            {/* Branches Compact Card Dropdown (matching Services design system) */}
             <div
               className="relative"
               onMouseEnter={() => setOpenMenu("branches")}
@@ -253,31 +305,59 @@ export default function Header() {
                 {openMenu === "branches" && (
                   <motion.div
                     id="desktop-branches-menu"
+                    role="region"
+                    aria-label="Ryan Clinic Branches Directory"
                     {...dropdownMotion}
-                    className="absolute left-0 top-full pt-2"
+                    className="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-2"
                   >
-                    <div className="w-[290px] overflow-hidden rounded-2xl border border-[#EAEAEA] bg-white shadow-2xl">
-                      <div className="h-1 bg-[#E30A17]" />
-                      <ul className="space-y-0.5 p-3">
-                        {BRANCH_DROPDOWN_ITEMS.map((item) => (
-                          <li key={item.href}>
-                            <Link
-                              href={item.href}
-                              onClick={() => setOpenMenu(null)}
-                              className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-[#171717] transition-colors hover:bg-[#FFF8F5] hover:text-[#E30A17] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17]"
-                            >
-                              <MapPin
-                                aria-hidden="true"
-                                className="h-3.5 w-3.5 shrink-0 text-[#E30A17]"
-                              />
-                              {item.label}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                      <p className="border-t border-[#EAEAEA] bg-[#FFF8F5] px-4 py-2.5 text-[11px] text-[#686868]">
-                        Select a branch or confirm clinic availability.
-                      </p>
+                    <div
+                      className={`${DROPDOWN_PANEL_SHELL} w-[540px] max-w-[calc(100vw-2rem)] 2xl:w-[580px]`}
+                    >
+                      <div className={DROPDOWN_TOP_BAR} />
+
+                      <div className="max-h-[calc(100vh-110px)] overflow-y-auto p-4">
+                        <div className="mb-2.5 flex items-center gap-2.5">
+                          <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-[#686868]">
+                            Ryan Clinic Locations Across India
+                          </p>
+                          <span className="h-px flex-1 bg-[#F0ECEA]" />
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-2.5">
+                          {BRANCH_DROPDOWN_ITEMS.map((item) => {
+                            const isBlush = item.tone === "blush";
+                            const isCurrent = isActive(item.href);
+                            return (
+                              <Link
+                                key={item.href}
+                                href={item.href}
+                                onClick={() => setOpenMenu(null)}
+                                className={getDropdownCardClass(
+                                  isCurrent,
+                                  isBlush
+                                )}
+                              >
+                                <div className="flex items-start justify-between gap-2">
+                                  <div className="min-w-0">
+                                    <span className="block font-display text-[13.5px] font-bold leading-snug text-[#171717] transition-colors group-hover:text-[#E30A17]">
+                                      {item.label}
+                                    </span>
+                                    <p className="mt-1 line-clamp-2 text-[11.5px] leading-snug text-[#525252]">
+                                      {item.description}
+                                    </p>
+                                  </div>
+                                  <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/85 text-[#525252] ring-1 ring-black/5 transition-all duration-200 group-hover:translate-x-0.5 group-hover:bg-[#E30A17] group-hover:text-white">
+                                    <ArrowRight
+                                      aria-hidden="true"
+                                      className="h-3 w-3"
+                                    />
+                                  </span>
+                                </div>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </div>
                     </div>
                   </motion.div>
                 )}
@@ -326,14 +406,34 @@ export default function Header() {
               <Phone aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[#171717]" />
               <span>Call us</span>
             </a>
-            <Link href="/contact-us" className={HEADER_CTA}>
+            <button
+              type="button"
+              onClick={() => {
+                setOpenMenu(null);
+                openConsultationPopup();
+              }}
+              className={HEADER_CTA}
+            >
               <Calendar aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[#171717]" />
               <span>Book appointment</span>
-            </Link>
+            </button>
           </div>
 
-          {/* Mobile Controls */}
-          <div className="flex items-center xl:hidden">
+          {/* Mobile Controls — Instant 1-Tap Consultation CTA + Menu */}
+          <div className="flex items-center gap-2 xl:hidden">
+            <button
+              type="button"
+              onClick={() => {
+                setOpenMenu(null);
+                setMobileOpen(false);
+                openConsultationPopup();
+              }}
+              aria-label="Book appointment"
+              className="inline-flex h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-white px-3 text-xs font-bold text-[#171717] shadow-sm transition-colors hover:bg-[#FFF8F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#E30A17]"
+            >
+              <Calendar aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[#E30A17]" />
+              <span>Book</span>
+            </button>
             <button
               ref={menuButtonRef}
               type="button"
@@ -414,54 +514,147 @@ export default function Header() {
                   About us
                 </Link>
 
-                {[
-                  ["services", "Services", SERVICE_DROPDOWN_ITEMS],
-                  ["branches", "Branches", BRANCH_DROPDOWN_ITEMS],
-                ].map(([id, label, items]) => (
-                  <div key={id}>
-                    <button
-                      type="button"
-                      aria-expanded={mobileAccordion === id}
-                      onClick={() =>
-                        setMobileAccordion(mobileAccordion === id ? null : id)
-                      }
-                      className="flex w-full items-center justify-between py-2.5 font-display text-2xl font-semibold hover:text-[#E30A17]"
-                    >
-                      {label}
-                      <ChevronDown
-                        aria-hidden="true"
-                        className={`h-5 w-5 transition-transform ${
-                          mobileAccordion === id
-                            ? "rotate-180 text-[#E30A17]"
-                            : ""
-                        }`}
-                      />
-                    </button>
-                    <AnimatePresence initial={false}>
-                      {mobileAccordion === id && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          className="overflow-hidden"
-                        >
-                          <div className="space-y-1 border-l-2 border-[#E30A17] py-1 pl-4">
-                            {items.map((item) => (
-                              <Link
-                                key={item.href}
-                                href={item.href}
-                                onClick={() => setMobileOpen(false)}
-                                className="block py-1.5 text-sm text-white/80 hover:text-white"
-                              >
-                                {item.label}
-                              </Link>
-                            ))}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                ))}
+                {/* Mobile Services Nested Category Accordion */}
+                <div>
+                  <button
+                    type="button"
+                    aria-expanded={mobileAccordion === "services"}
+                    aria-controls="mobile-services-accordion"
+                    onClick={() =>
+                      setMobileAccordion(
+                        mobileAccordion === "services" ? null : "services"
+                      )
+                    }
+                    className="flex w-full items-center justify-between py-2.5 font-display text-2xl font-semibold hover:text-[#E30A17]"
+                  >
+                    Services
+                    <ChevronDown
+                      aria-hidden="true"
+                      className={`h-5 w-5 transition-transform ${
+                        mobileAccordion === "services"
+                          ? "rotate-180 text-[#E30A17]"
+                          : ""
+                      }`}
+                    />
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {mobileAccordion === "services" && (
+                      <motion.div
+                        id="mobile-services-accordion"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        className="overflow-hidden"
+                      >
+                        <div className="space-y-3 border-l-2 border-[#E30A17] py-2 pl-4">
+                          {SERVICE_MEGA_MENU_CATEGORIES.map((category) => {
+                            const isCatOpen =
+                              mobileServiceCategory === category.id;
+                            return (
+                              <div key={category.id}>
+                                <button
+                                  type="button"
+                                  aria-expanded={isCatOpen}
+                                  onClick={() =>
+                                    setMobileServiceCategory(
+                                      isCatOpen ? null : category.id
+                                    )
+                                  }
+                                  className="flex w-full items-center justify-between py-1.5 text-left text-[11px] font-extrabold uppercase tracking-[0.18em] text-white/65 hover:text-white"
+                                >
+                                  <span>{category.title}</span>
+                                  <ChevronDown
+                                    aria-hidden="true"
+                                    className={`h-4 w-4 transition-transform ${
+                                      isCatOpen ? "rotate-180 text-[#E30A17]" : ""
+                                    }`}
+                                  />
+                                </button>
+                                <AnimatePresence initial={false}>
+                                  {isCatOpen && (
+                                    <motion.div
+                                      initial={{ height: 0, opacity: 0 }}
+                                      animate={{ height: "auto", opacity: 1 }}
+                                      exit={{ height: 0, opacity: 0 }}
+                                      className="overflow-hidden"
+                                    >
+                                      <div className="space-y-1.5 pt-1">
+                                        {category.items.map((item) => (
+                                          <Link
+                                            key={item.href}
+                                            href={item.href}
+                                            onClick={() => setMobileOpen(false)}
+                                            className="block rounded-xl bg-white/[0.04] px-3 py-2.5 transition-colors hover:bg-white/10"
+                                          >
+                                            <span className="block text-sm font-semibold text-white">
+                                              {item.label}
+                                            </span>
+                                            <span className="mt-0.5 block text-[11px] leading-snug text-white/65">
+                                              {item.description}
+                                            </span>
+                                          </Link>
+                                        ))}
+                                      </div>
+                                    </motion.div>
+                                  )}
+                                </AnimatePresence>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+
+                {/* Mobile Branches Accordion */}
+                <div>
+                  <button
+                    type="button"
+                    aria-expanded={mobileAccordion === "branches"}
+                    aria-controls="mobile-branches-accordion"
+                    onClick={() =>
+                      setMobileAccordion(
+                        mobileAccordion === "branches" ? null : "branches"
+                      )
+                    }
+                    className="flex w-full items-center justify-between py-2.5 font-display text-2xl font-semibold hover:text-[#E30A17]"
+                  >
+                    Branches
+                    <ChevronDown
+                      aria-hidden="true"
+                      className={`h-5 w-5 transition-transform ${
+                        mobileAccordion === "branches"
+                          ? "rotate-180 text-[#E30A17]"
+                          : ""
+                      }`}
+                    />
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {mobileAccordion === "branches" && (
+                      <motion.div
+                        id="mobile-branches-accordion"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        className="overflow-hidden"
+                      >
+                        <div className="space-y-1 border-l-2 border-[#E30A17] py-1 pl-4">
+                          {BRANCH_DROPDOWN_ITEMS.map((item) => (
+                            <Link
+                              key={item.href}
+                              href={item.href}
+                              onClick={() => setMobileOpen(false)}
+                              className="block py-1.5 text-sm text-white/80 hover:text-white"
+                            >
+                              {item.label}
+                            </Link>
+                          ))}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
 
                 <Link
                   href="/hair-transplant-cost"
@@ -497,14 +690,17 @@ export default function Header() {
                   <Phone aria-hidden="true" className="h-4 w-4 shrink-0 text-[#171717]" />
                   <span>Call us</span>
                 </a>
-                <Link
-                  href="/contact-us"
-                  onClick={() => setMobileOpen(false)}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    openConsultationPopup();
+                  }}
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-bold text-[#171717] transition-colors hover:bg-[#FFF8F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
                   <Calendar aria-hidden="true" className="h-4 w-4 shrink-0 text-[#171717]" />
                   <span>Book appointment</span>
-                </Link>
+                </button>
               </div>
             </motion.div>
           </motion.div>

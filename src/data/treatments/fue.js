@@ -7,7 +7,7 @@ export const FUE_TREATMENT_DATA = {
     title: "Ryan Clinic: FUE Hair Transplant in India",
     description:
       "Explore FUE hair transplant in India at Ryan Clinic. Understand graft extraction, treatment cost, donor planning, recovery and risks. Book a consultation.",
-    canonicalUrl: "https://ryanclinic.com/fue-hair-transplant",
+    canonicalUrl: "https://www.ryanclinic.com/fue-hair-transplant",
     ogImageAlt: "Ryan Clinic FUE treatment guide",
   },
   schema: {
@@ -201,7 +201,7 @@ export const FUE_TREATMENT_DATA = {
       body: "Confirm the treating location, appointment schedule, travel timing and follow-up arrangements before booking transport or accommodation. Ask whether an initial remote discussion is available.",
       ctas: [
         { label: "Contact Our Team", href: "/contact-us", primary: true },
-        { label: "View All Services", href: "/services", primary: false },
+        { label: "View All Services", href: "/sapphire-fue-hair-transplant", primary: false },
       ],
     },
   ],

@@ -4,36 +4,22 @@ import NationalFooter from "@/components/national/NationalFooter";
 import PremiumConsultationCta from "@/components/national/PremiumConsultationCta";
 import { MotionProvider } from "@/components/motion/Reveal";
 import GalleryClient from "@/components/gallery/GalleryClient";
+import {
+  buildBreadcrumbJsonLd,
+  buildCanonicalUrl,
+  buildPageMetadata,
+} from "@/lib/seo";
 import { SITE_CONTACT } from "@/data/homeData";
 
-const GALLERY_URL = "https://ryanclinic.com/gallery";
+const GALLERY_URL = buildCanonicalUrl("/gallery");
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Ryan Clinic: Hair Transplant Results & Patient Gallery",
   description:
     "Explore Ryan Clinic patient portraits, clinical photography, documentation standards, and hair transplant growth timelines across India.",
-  alternates: {
-    canonical: GALLERY_URL,
-  },
-  openGraph: {
-    locale: "en_IN",
-    type: "website",
-    title: "Ryan Clinic: Hair Transplant Results & Patient Gallery",
-    description:
-      "Explore Ryan Clinic patient portraits, clinical photography, documentation standards, and hair transplant growth timelines across India.",
-    url: GALLERY_URL,
-    siteName: "Ryan Clinic",
-    images: [
-      {
-        url: "/images/clinic/og-hair-transplant.jpg",
-        width: 1200,
-        height: 630,
-        type: "image/jpeg",
-        alt: "Ryan Clinic hair transplant results gallery",
-      },
-    ],
-  },
-};
+  canonicalPath: "/gallery",
+  ogImageAlt: "Ryan Clinic hair transplant results gallery",
+});
 
 const GALLERY_JSON_LD = {
   "@context": "https://schema.org",
@@ -46,28 +32,17 @@ const GALLERY_JSON_LD = {
       description:
         "Explore Ryan Clinic patient portraits, clinical photography, documentation standards, and hair transplant growth timelines across India.",
       inLanguage: "en-IN",
-      isPartOf: { "@id": "https://ryanclinic.com/#website" },
-      publisher: { "@id": "https://ryanclinic.com/#organization" },
+      isPartOf: { "@id": "https://www.ryanclinic.com/#website" },
+      publisher: { "@id": "https://www.ryanclinic.com/#organization" },
       breadcrumb: { "@id": `${GALLERY_URL}#breadcrumb` },
     },
-    {
-      "@type": "BreadcrumbList",
-      "@id": `${GALLERY_URL}#breadcrumb`,
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: "https://ryanclinic.com",
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Gallery",
-          item: GALLERY_URL,
-        },
+    buildBreadcrumbJsonLd(
+      [
+        { name: "Home", path: "/" },
+        { name: "Gallery", path: "/gallery" },
       ],
-    },
+      `${GALLERY_URL}#breadcrumb`
+    ),
   ],
 };
 

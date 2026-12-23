@@ -8,7 +8,7 @@ export const NOIDA_CITY_DATA = {
     title: "Hair Transplant in Noida: Cost & FUE | Ryan Clinic",
     description:
       "Explore hair transplant in Noida with Ryan Clinic. Compare FUE and Sapphire FUE, graft costs, donor planning and recovery. Book a consultation.",
-    canonicalUrl: "https://ryanclinic.com/hair-transplant-in-noida",
+    canonicalUrl: "https://www.ryanclinic.com/hair-transplant-in-noida",
   },
   hero: {
     h1: "Hair Transplant in Noida – Ryan Clinic",
@@ -69,25 +69,25 @@ export const NOIDA_CITY_DATA = {
         h3: "FUE Hair Transplant in Noida",
         body: "Follicular unit extraction involves collecting individual follicular units from suitable donor areas. It avoids a single long strip incision, but small extraction scars can remain.",
         ctaLabel: "Explore FUE Hair Transplant",
-        href: "/services",
+        href: "/fue-hair-transplant",
       },
       {
         h3: "Sapphire FUE Hair Transplant in Noida",
         body: "Sapphire FUE uses sapphire blades to prepare recipient channels during an FUE-based operation. Instrument choice alone does not establish a better outcome; planning, graft handling and clinical skill also matter.",
         ctaLabel: "Explore Sapphire FUE",
-        href: "/services",
+        href: "/sapphire-fue-hair-transplant",
       },
       {
         h3: "Male Hair Transplant in Noida",
         body: "Men with stable pattern hair loss may consider frontal, temple or crown restoration. Discuss a design that preserves donor hair for possible future thinning.",
         ctaLabel: "Explore Male Hair Restoration",
-        href: "/services",
+        href: "/male-hair-transplant",
       },
       {
         h3: "Female Hair Transplant in Noida",
         body: "Selected women with permanent hair loss and adequate donor density may benefit. Diffuse thinning and temporary shedding require careful investigation before surgery is considered.",
         ctaLabel: "Explore Female Hair Restoration",
-        href: "/services",
+        href: "/female-hair-transplant",
       },
     ],
   },
@@ -99,7 +99,7 @@ export const NOIDA_CITY_DATA = {
       "A suitable candidate generally has stable permanent hair loss, adequate donor hair and realistic expectations. Active scalp disease, recent rapid shedding or certain health conditions may require investigation or treatment first.",
       "If surgery is unsuitable, ask about medical management and other options. An assessment is not a commitment to a procedure.",
     ],
-    cta: { label: "Explore All Services", href: "/services" },
+    cta: { label: "Explore All Services", href: "/fue-hair-transplant" },
   },
   cost: {
     eyebrow: "Cost Guidance",

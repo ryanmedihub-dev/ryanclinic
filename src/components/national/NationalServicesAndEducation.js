@@ -134,89 +134,105 @@ export default function NationalServicesAndEducation() {
         </div>
       </section>
 
-      {/* Dark Editorial Education Band: What Is a Hair Transplant? + Choosing the Right Technique */}
-      <section className="relative overflow-hidden bg-[#171717] py-16 text-white md:py-28">
+      {/* Light Clinical Editorial Education Band: What Is a Hair Transplant? + Choosing the Right Technique */}
+      <section className="relative overflow-hidden border-b border-[#EAEAEA] bg-[#FAF6F4] py-14 text-[#171717] md:py-20 lg:py-24">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 w-1/2"
+          className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(circle at 80% 30%, rgba(227,10,23,0.16) 0%, rgba(23,23,23,0) 60%)",
+              "radial-gradient(circle at 85% 20%, rgba(227,10,23,0.05) 0%, rgba(250,246,244,0) 55%)",
           }}
         />
         <div className="rc-container relative">
-          <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-6">
-              <div className="relative grid grid-cols-12 gap-4">
-                <div className="relative col-span-12 aspect-[16/11] overflow-hidden rounded-[28px] border border-white/10 bg-[#111113] sm:col-span-8 sm:aspect-[4/4.6]">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Left Framed Clinical Photograph */}
+            <Reveal className="lg:col-span-5">
+              <div className="overflow-hidden rounded-2xl border border-[#EAEAEA] bg-white p-2.5 shadow-[0_24px_60px_-38px_rgba(23,23,23,0.18)] sm:p-3">
+                <div className="relative aspect-[4/4.2] w-full overflow-hidden rounded-xl bg-[#FAF6F4] lg:aspect-[4/4.5] lg:max-h-[540px]">
                   <Image
-                    src="/images/clinic/turkey-1.jpeg"
-                    alt="Clinician performing a sterile follicular unit hair restoration procedure"
+                    src="/images/clinic/turkey-2.jpeg"
+                    alt="Clinician performing precision follicular unit hair restoration"
                     fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 60vw, 32vw"
+                    sizes="(max-width: 1024px) 100vw, 42vw"
                     className="object-cover object-top"
                   />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#171717]/75 via-transparent to-transparent"
-                  />
-                  <span className="absolute bottom-4 left-5 text-[11px] font-bold uppercase tracking-[0.2em] text-white/85">
-                    Follicular Unit Extraction
-                  </span>
                 </div>
-
-                <div className="col-span-12 flex flex-col gap-4 sm:col-span-4">
-                  <div className="relative aspect-[16/10] flex-1 overflow-hidden rounded-[24px] border border-white/10 bg-[#111113] sm:aspect-auto">
-                    <Image
-                      src="/images/clinic/service-2.jpg"
-                      alt="Clinician marking an individualised hairline plan prior to treatment"
-                      fill
-                      sizes="(max-width: 640px) 100vw, 18vw"
-                      className="object-cover object-top"
-                    />
-                  </div>
-                  <div className="rounded-[24px] border border-white/10 bg-white/[0.04] p-5">
-                    <span className="block h-1 w-8 rounded-full bg-[#E30A17]" aria-hidden="true" />
-                    <p className="mt-3 text-xs font-bold uppercase tracking-[0.18em] text-white">
-                      FUE &amp; Sapphire FUE
+                <div className="flex items-center justify-between gap-3 px-2 pb-1.5 pt-3.5 sm:px-3">
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E30A17]">
+                      Clinical Methodology
                     </p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-white/65">
-                      Technique selected around donor supply, scalp diagnosis, and realistic coverage goals.
+                    <p className="mt-0.5 font-display text-sm font-bold text-[#171717]">
+                      Individual Follicular Unit Care · FUE &amp; Sapphire FUE
                     </p>
                   </div>
                 </div>
               </div>
-            </div>
+            </Reveal>
 
-            <div className="grid grid-cols-1 content-center gap-px overflow-hidden rounded-[32px] bg-white/10 lg:col-span-6">
-              <Reveal className="bg-[#171717] p-2 sm:p-4 lg:py-6">
-                <div className="flex items-baseline gap-4">
-                  <span className="font-display text-5xl font-extrabold leading-none text-[#E30A17]">
-                    A
+            {/* Right Light Editorial Explanation Cards */}
+            <div className="space-y-5 lg:col-span-7">
+              <Reveal
+                as="article"
+                className="relative overflow-hidden rounded-2xl border border-[#EAEAEA] bg-white p-6 shadow-[0_14px_36px_-28px_rgba(23,23,23,0.15)] sm:p-8"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-y-0 left-0 w-1 bg-[#E30A17]"
+                />
+                <div className="flex items-center gap-3 pl-2">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#FFF8F5] font-display text-xs font-extrabold text-[#E30A17] ring-1 ring-[#E30A17]/20">
+                    01
                   </span>
-                  <Eyebrow light>Understanding the Procedure</Eyebrow>
+                  <Eyebrow>Understanding the Procedure</Eyebrow>
                 </div>
-                <h2 className="mt-4 font-display text-2xl font-extrabold text-white sm:text-4xl">
+                <h2 className="mt-4 pl-2 font-display text-2xl font-extrabold leading-[1.12] tracking-tight text-[#171717] sm:text-3xl">
                   {whatIs.h2}
                 </h2>
-                <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/75">
+                <p className="mt-3 pl-2 text-sm leading-relaxed text-[#525252] sm:text-base">
                   {whatIs.body}
                 </p>
               </Reveal>
 
-              <Reveal delay={0.1} className="bg-[#171717] p-2 pt-8 sm:p-4 sm:pt-10 lg:py-6">
-                <div className="flex items-baseline gap-4">
-                  <span className="font-display text-5xl font-extrabold leading-none text-[#E30A17]">
-                    B
+              <Reveal
+                as="article"
+                delay={0.08}
+                className="relative overflow-hidden rounded-2xl border border-[#EAEAEA] bg-white p-6 shadow-[0_14px_36px_-28px_rgba(23,23,23,0.15)] sm:p-8"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-y-0 left-0 w-1 bg-[#E30A17]"
+                />
+                <div className="flex items-center gap-3 pl-2">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#FFF8F5] font-display text-xs font-extrabold text-[#E30A17] ring-1 ring-[#E30A17]/20">
+                    02
                   </span>
-                  <Eyebrow light>Technique Comparison</Eyebrow>
+                  <Eyebrow>Technique Comparison</Eyebrow>
                 </div>
-                <h2 className="mt-4 font-display text-2xl font-extrabold text-white sm:text-4xl">
+                <h2 className="mt-4 pl-2 font-display text-2xl font-extrabold leading-[1.12] tracking-tight text-[#171717] sm:text-3xl">
                   {choosingTechnique.h2}
                 </h2>
-                <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/75">
+                <p className="mt-3 pl-2 text-sm leading-relaxed text-[#525252] sm:text-base">
                   {choosingTechnique.body}
                 </p>
+
+                <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[#EAEAEA] pl-2 pt-4">
+                  <Link
+                    href="/fue-hair-transplant"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#EAEAEA] bg-[#FAF6F4] px-4 py-2 text-xs font-bold text-[#171717] transition-colors hover:border-[#E30A17] hover:text-[#E30A17] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17]"
+                  >
+                    <span>Explore FUE</span>
+                    <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 text-[#E30A17]" />
+                  </Link>
+                  <Link
+                    href="/sapphire-fue-hair-transplant"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#EAEAEA] bg-[#FAF6F4] px-4 py-2 text-xs font-bold text-[#171717] transition-colors hover:border-[#E30A17] hover:text-[#E30A17] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17]"
+                  >
+                    <span>Explore Sapphire FUE</span>
+                    <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 text-[#E30A17]" />
+                  </Link>
+                </div>
               </Reveal>
             </div>
           </div>

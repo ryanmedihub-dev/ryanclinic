@@ -7,7 +7,7 @@ export const SAPPHIRE_FUE_TREATMENT_DATA = {
     title: "Ryan Clinic: Sapphire FUE Hair Transplant in India",
     description:
       "Explore Sapphire FUE hair transplant in India at Ryan Clinic. Compare techniques, understand graft-based costs, recovery and risks. Book a consultation.",
-    canonicalUrl: "https://ryanclinic.com/sapphire-fue-hair-transplant",
+    canonicalUrl: "https://www.ryanclinic.com/sapphire-fue-hair-transplant",
     ogImageAlt: "Ryan Clinic Sapphire FUE treatment guide",
   },
   schema: {
@@ -53,6 +53,14 @@ export const SAPPHIRE_FUE_TREATMENT_DATA = {
       {
         h3: "Clarity before booking",
         body: "Request a written estimate, the clinician’s name and the follow-up plan. A consultation should help you make an informed decision, not pressure you into surgery.",
+      },
+      {
+        h3: "Technique matched to clinical need",
+        body: "Sapphire blades are one part of recipient-site preparation; surgical skill, graft handling and overall planning guide whether Sapphire FUE suits your individual case.",
+      },
+      {
+        h3: "Structured recovery and follow-up",
+        body: "Receive individual aftercare instructions, realistic healing timelines and a clear follow-up schedule with the treating team after your procedure.",
       },
     ],
     ctas: [
@@ -201,7 +209,7 @@ export const SAPPHIRE_FUE_TREATMENT_DATA = {
       body: "Contact Ryan Clinic to confirm the treating location, consultation requirements and follow-up schedule before arranging travel. Discuss whether an initial remote consultation is available and when an in-person examination is required.",
       ctas: [
         { label: "Contact Our Team", href: "/contact-us", primary: true },
-        { label: "View All Services", href: "/services", primary: false },
+        { label: "View All Services", href: "/fue-hair-transplant", primary: false },
       ],
     },
   ],

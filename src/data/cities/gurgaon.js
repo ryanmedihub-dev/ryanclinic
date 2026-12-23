@@ -8,7 +8,7 @@ export const GURGAON_CITY_DATA = {
     title: "Hair Transplant in Gurgaon: Cost & FUE | Ryan Clinic",
     description:
       "Explore hair transplant in Gurgaon with Ryan Clinic. Compare FUE, Sapphire FUE, graft-based cost estimates and recovery. Book a consultation.",
-    canonicalUrl: "https://ryanclinic.com/hair-transplant-in-gurgaon",
+    canonicalUrl: "https://www.ryanclinic.com/hair-transplant-in-gurgaon",
   },
   hero: {
     h1: "Hair Transplant in Gurgaon – Ryan Clinic",
@@ -68,25 +68,25 @@ export const GURGAON_CITY_DATA = {
         h3: "FUE Hair Transplant in Gurgaon",
         body: "Follicular unit extraction harvests individual follicular units for transfer to thinning areas. It avoids a single long strip incision, although small extraction scars may remain.",
         ctaLabel: "Explore FUE Hair Transplant",
-        href: "/services",
+        href: "/fue-hair-transplant",
       },
       {
         h3: "Sapphire FUE Hair Transplant in Gurgaon",
         body: "Sapphire FUE uses sapphire blades to prepare recipient channels during an FUE-based procedure. Hair direction, graft handling and surgical judgement remain important irrespective of blade material.",
         ctaLabel: "Explore Sapphire FUE",
-        href: "/services",
+        href: "/sapphire-fue-hair-transplant",
       },
       {
         h3: "Male Hair Transplant in Gurgaon",
         body: "Men with stable pattern baldness may consider frontal, temple, mid-scalp or crown restoration. A mature hairline and conservative donor usage may help preserve future treatment options.",
         ctaLabel: "Explore Male Hair Restoration",
-        href: "/services",
+        href: "/male-hair-transplant",
       },
       {
         h3: "Female Hair Transplant in Gurgaon",
         body: "Women with permanent hair loss and suitable donor hair may be candidates. Diffuse thinning can affect the donor region itself, so diagnosis must come before surgery.",
         ctaLabel: "Explore Female Hair Restoration",
-        href: "/services",
+        href: "/female-hair-transplant",
       },
     ],
   },
@@ -98,7 +98,7 @@ export const GURGAON_CITY_DATA = {
       "Suitable candidates generally have adequate donor hair, permanent hair loss and realistic expectations. Active scalp disease, recent rapid shedding or some medical conditions may require treatment or further evaluation first.",
       "Discuss non-surgical options if your pattern of hair loss is still changing. A consultation does not obligate you to undergo a procedure.",
     ],
-    cta: { label: "Explore All Services", href: "/services" },
+    cta: { label: "Explore All Services", href: "/fue-hair-transplant" },
   },
   cost: {
     eyebrow: "Cost Guidance",

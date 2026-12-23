@@ -1,10 +1,12 @@
 import Header from "@/components/Header";
+import OriginalHeroBanner from "@/components/OriginalHeroBanner";
 import Hero from "@/components/Hero";
 import NationalApproachAndWhy from "@/components/national/NationalApproachAndWhy";
 import NationalServicesAndEducation from "@/components/national/NationalServicesAndEducation";
 import NationalCostAndDoctors from "@/components/national/NationalCostAndDoctors";
 import NationalProcedureAndSuitability from "@/components/national/NationalProcedureAndSuitability";
 import NationalResultsAndRecovery from "@/components/national/NationalResultsAndRecovery";
+import PatientReviewsSection from "@/components/national/PatientReviewsSection";
 import NationalSafetyAndTravel from "@/components/national/NationalSafetyAndTravel";
 import HairRestorationJourneyTeaser from "@/components/journey/HairRestorationJourneyTeaser";
 import DelhiClinicMap from "@/components/DelhiClinicMap";
@@ -32,13 +34,15 @@ export default function Home() {
       ))}
       <div className="flex min-h-screen flex-col bg-white text-[#171717]">
         <Header />
-        <main id="main-content" className="flex-1">
+        <main id="main-content" className="flex-1 overflow-x-clip">
+          <OriginalHeroBanner />
           <Hero />
           <NationalApproachAndWhy />
           <NationalServicesAndEducation />
           <NationalCostAndDoctors />
           <NationalProcedureAndSuitability />
           <NationalResultsAndRecovery />
+          <PatientReviewsSection />
           <NationalSafetyAndTravel />
           <HairRestorationJourneyTeaser />
           <DelhiClinicMap />

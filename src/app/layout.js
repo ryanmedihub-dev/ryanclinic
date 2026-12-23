@@ -1,6 +1,7 @@
 import localFont from "next/font/local";
 import "./globals.css";
 import { NATIONAL_SITE } from "@/data/nationalHomeData";
+import ConsultationPopupModal from "@/components/shared/ConsultationPopupModal";
 
 const plusJakartaSans = localFont({
   src: "./fonts/plus-jakarta-sans-latin.woff2",
@@ -75,6 +76,7 @@ export default function RootLayout({ children }) {
         className={`${plusJakartaSans.className} min-h-full flex flex-col bg-white font-sans text-[#171717]`}
       >
         {children}
+        <ConsultationPopupModal />
       </body>
     </html>
   );

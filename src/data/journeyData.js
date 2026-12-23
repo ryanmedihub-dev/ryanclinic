@@ -1,4 +1,4 @@
-// Educational Hair Restoration Journey data for https://ryanclinic.com/hair-restoration-journey
+// Educational Hair Restoration Journey data for https://www.ryanclinic.com/hair-restoration-journey
 // Independent national website: ryanclinic.com
 
 import { NATIONAL_SITE } from "@/data/nationalHomeData";
@@ -7,7 +7,7 @@ export const JOURNEY_SEO = {
   title: "Hair Restoration Journey in India | 6-Stage Guide | Ryan Clinic",
   description:
     "Explore the educational six-stage hair restoration journey at Ryan Clinic in India, from initial hairline planning and preparation to follow-up and recovery.",
-  canonicalUrl: "https://ryanclinic.com/hair-restoration-journey",
+  canonicalUrl: "https://www.ryanclinic.com/hair-restoration-journey",
   locale: NATIONAL_SITE.locale,
   language: NATIONAL_SITE.language,
   siteName: NATIONAL_SITE.brandName,
@@ -135,32 +135,32 @@ export const JOURNEY_JSON_LD = {
   "@graph": [
     {
       "@type": "WebPage",
-      "@id": "https://ryanclinic.com/hair-restoration-journey#webpage",
-      url: "https://ryanclinic.com/hair-restoration-journey",
+      "@id": "https://www.ryanclinic.com/hair-restoration-journey#webpage",
+      url: "https://www.ryanclinic.com/hair-restoration-journey",
       name: JOURNEY_SEO.title,
       description: JOURNEY_SEO.description,
       inLanguage: "en-IN",
-      isPartOf: { "@id": "https://ryanclinic.com/#website" },
-      publisher: { "@id": "https://ryanclinic.com/#organization" },
+      isPartOf: { "@id": "https://www.ryanclinic.com/#website" },
+      publisher: { "@id": "https://www.ryanclinic.com/#organization" },
       breadcrumb: {
-        "@id": "https://ryanclinic.com/hair-restoration-journey#breadcrumb",
+        "@id": "https://www.ryanclinic.com/hair-restoration-journey#breadcrumb",
       },
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://ryanclinic.com/hair-restoration-journey#breadcrumb",
+      "@id": "https://www.ryanclinic.com/hair-restoration-journey#breadcrumb",
       itemListElement: [
         {
           "@type": "ListItem",
           position: 1,
           name: "Home",
-          item: "https://ryanclinic.com/",
+          item: "https://www.ryanclinic.com/",
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "Hair Restoration Journey",
-          item: "https://ryanclinic.com/hair-restoration-journey",
+          item: "https://www.ryanclinic.com/hair-restoration-journey",
         },
       ],
     },

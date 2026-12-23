@@ -5,6 +5,9 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { EASE, VIEWPORT } from "@/lib/motion";
 
+const DIRECT_CONSULTATION_WHATSAPP_URL =
+  "https://api.whatsapp.com/send?phone=+919217958539&text=Hi,%20I%20visited%20your%20website.%20I%20want%20a%20free%20consultation.";
+
 export default function PremiumConsultationCta({
   eyebrow = "Ryan Clinic · Personal Consultation",
   heading = null,
@@ -136,8 +139,10 @@ export default function PremiumConsultationCta({
               transition={{ duration: 0.6, ease: EASE, delay: 0.36 }}
               className="mt-5 flex flex-col items-center gap-3 sm:mt-6 sm:flex-row sm:gap-3.5"
             >
-              <Link
-                href={ctaHref}
+              <a
+                href={DIRECT_CONSULTATION_WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-[#E30A17] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_14px_34px_-10px_rgba(227,10,23,0.75)] transition-colors duration-200 hover:bg-[#B90812] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#111113] sm:px-8 sm:py-4"
               >
                 <span>{ctaLabel}</span>
@@ -145,7 +150,7 @@ export default function PremiumConsultationCta({
                   aria-hidden="true"
                   className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1 group-focus-visible:translate-x-1"
                 />
-              </Link>
+              </a>
 
               {secondaryLabel && secondaryHref ? (
                 <Link

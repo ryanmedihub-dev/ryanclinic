@@ -1,101 +1,138 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
-import { Eye, ChevronDown } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Phone } from "lucide-react";
 import { NATIONAL_SECTIONS } from "@/data/nationalHomeData";
+import { SITE_CONTACT } from "@/data/siteConfig";
 import { Reveal, Eyebrow, RedLine } from "@/components/motion/Reveal";
-import { EASE } from "@/lib/motion";
+import FaqAccordion from "@/components/shared/FaqAccordion";
+
+const QUICK_TOPIC_LINKS = [
+  { label: "Cost & Estimates", href: "/hair-transplant-cost" },
+  { label: "FUE & Sapphire FUE", href: "/fue-hair-transplant" },
+  { label: "6-Stage Journey", href: "/hair-restoration-journey" },
+  { label: "Our Doctors", href: "/doctors" },
+];
 
 export default function NationalFaqsAndNextStep() {
   const { faqs } = NATIONAL_SECTIONS;
-  const [openIndex, setOpenIndex] = useState(0);
 
   return (
     <section
       id="faqs"
       aria-labelledby="national-faqs-heading"
-      className="scroll-mt-24 bg-[#FFF8F5] py-16 md:py-24 border-b border-[#EAEAEA]"
+      className="scroll-mt-24 border-b border-[#EAEAEA] bg-[#FFF8F5] py-16 md:py-24"
     >
-        <div className="rc-container">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14 items-start">
-            <Reveal className="lg:col-span-5 lg:sticky lg:top-28">
-              <Eyebrow>Patient Questions</Eyebrow>
-              <h2
-                id="national-faqs-heading"
-                className="mt-3 font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-[#171717] sm:text-4xl"
-              >
-                {faqs.h2}
-              </h2>
-              <RedLine delay={0.15} className="mt-5 w-16" />
-              <p className="mt-4 text-sm leading-relaxed text-[#686868]">
-                Clear, transparent answers covering cost, suitability, pain
-                management, scarring, recovery timelines, and booking.
-              </p>
-            </Reveal>
+      <div className="rc-container">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
+          {/* Sticky Left Column: Compact Heading + Clinical Help Card + Quick Topic Links */}
+          <Reveal className="lg:sticky lg:top-24 lg:col-span-5">
+            <Eyebrow>Patient Questions</Eyebrow>
+            <h2
+              id="national-faqs-heading"
+              className="mt-2.5 font-display text-2xl font-extrabold leading-[1.08] tracking-tight text-[#171717] sm:text-3xl lg:text-[36px]"
+            >
+              {faqs.h2}
+            </h2>
+            <RedLine delay={0.15} className="mt-4 w-14" />
+            <p className="mt-3 text-sm leading-relaxed text-[#686868]">
+              Clear, transparent answers covering cost, suitability, pain
+              management, scarring, recovery timelines, and booking.
+            </p>
 
-            <div className="lg:col-span-7">
-              <div className="divide-y divide-[#171717]/15 overflow-hidden rounded-3xl border border-[#171717]/20 bg-white">
-                {faqs.items.map((item, idx) => {
-                  const isOpen = openIndex === idx;
-                  const btnId = `national-faq-btn-${idx + 1}`;
-                  const panelId = `national-faq-panel-${idx + 1}`;
+            {/* Compact Editorial Consultation Support Card — Fits Cleanly Within Sticky Viewport */}
+            <div className="mt-5 overflow-hidden rounded-2xl border border-[#EAEAEA] bg-white shadow-[0_14px_36px_-26px_rgba(23,23,23,0.16)]">
+              <div
+                aria-hidden="true"
+                className="h-1 w-full bg-gradient-to-r from-[#720D18] via-[#C90819] to-[#E30A17]"
+              />
+              <div className="p-5">
+                <div className="flex items-center gap-3.5">
+                  <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#EAEAEA] bg-[#FAF6F4]">
+                    <Image
+                      src="/images/clinic/service-3.jpg"
+                      alt="Ryan Clinic clinician discussing hair restoration questions"
+                      fill
+                      sizes="56px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E30A17]">
+                      Personalised Guidance
+                    </p>
+                    <h3 className="mt-0.5 font-display text-base font-extrabold leading-snug text-[#171717]">
+                      Still have a specific question?
+                    </h3>
+                  </div>
+                </div>
 
-                  return (
-                    <div key={item.q}>
-                      <h3>
-                        <button
-                          id={btnId}
-                          type="button"
-                          aria-expanded={isOpen}
-                          aria-controls={panelId}
-                          onClick={() => setOpenIndex(isOpen ? null : idx)}
-                          className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left transition-colors hover:bg-[#FFF8F5]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E30A17]"
-                        >
-                          <span className="text-base font-semibold text-[#171717] sm:text-lg">
-                            {item.q}
-                          </span>
-                          <span
-                            aria-hidden="true"
-                            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors ${
-                              isOpen
-                                ? "bg-[#E30A17] text-white"
-                                : "bg-[#171717] text-white"
-                            }`}
-                          >
-                            {isOpen ? (
-                              <Eye className="h-4 w-4" />
-                            ) : (
-                              <ChevronDown className="h-4 w-4" />
-                            )}
-                          </span>
-                        </button>
-                      </h3>
+                <p className="mt-3 text-xs leading-relaxed text-[#525252]">
+                  Discuss your hair-loss pattern, donor capacity, technique
+                  options, and a written cost estimate directly with our
+                  clinical team.
+                </p>
 
-                      <motion.div
-                        id={panelId}
-                        role="region"
-                        aria-labelledby={btnId}
-                        aria-hidden={!isOpen}
-                        initial={false}
-                        animate={{
-                          height: isOpen ? "auto" : 0,
-                          opacity: isOpen ? 1 : 0,
-                        }}
-                        transition={{ duration: 0.3, ease: EASE }}
-                        className="overflow-hidden"
-                      >
-                        <p className="px-6 pb-6 text-sm leading-relaxed text-[#686868]">
-                          {item.a}
-                        </p>
-                      </motion.div>
-                    </div>
-                  );
-                })}
+                <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+                  <Link
+                    href="/contact-us"
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#E30A17] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#B90812] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17] focus-visible:ring-offset-2"
+                  >
+                    <span>Book Consultation</span>
+                    <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+                  </Link>
+                  <a
+                    href={SITE_CONTACT.phoneHref}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#171717]/15 bg-white px-4 py-2.5 text-xs font-semibold text-[#171717] transition-colors hover:border-[#E30A17] hover:text-[#E30A17] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17]"
+                  >
+                    <Phone
+                      aria-hidden="true"
+                      className="h-3.5 w-3.5 text-[#E30A17]"
+                    />
+                    <span>Call Us</span>
+                  </a>
+                </div>
               </div>
             </div>
+
+            {/* Quick Helpful Topic Links */}
+            <div className="mt-4">
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#686868]">
+                Explore Related Guides
+              </p>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {QUICK_TOPIC_LINKS.map((topic) => (
+                  <Link
+                    key={topic.href}
+                    href={topic.href}
+                    className="inline-flex items-center gap-1 rounded-full border border-[#EAEAEA] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#171717] transition-colors hover:border-[#E30A17] hover:text-[#E30A17] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17]"
+                  >
+                    <span>{topic.label}</span>
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="h-3 w-3 text-[#E30A17]"
+                    />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Right Column: Shared Accessible Editorial FAQ Accordion */}
+          <div className="lg:col-span-7">
+            <FaqAccordion
+              variant="editorial"
+              items={faqs.items}
+              idPrefix="national"
+              defaultOpenIndex={0}
+              containerClassName="border-[#171717]/20"
+              buttonClassName="px-6 py-5"
+              answerClassName="px-6 pb-6 text-sm leading-relaxed text-[#686868]"
+            />
           </div>
         </div>
-      </section>
+      </div>
+    </section>
   );
 }

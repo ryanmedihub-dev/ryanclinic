@@ -14,32 +14,16 @@ import {
   NATIONAL_SECTIONS,
 } from "@/data/nationalHomeData";
 import {
-  BRANCHES,
+  ACTIVE_BRANCHES,
+  FOOTER_QUICK_LINKS,
+  FOOTER_SERVICE_ITEMS,
   SITE_CONTACT,
   buildWhatsAppUrl,
-} from "@/data/homeData";
+} from "@/data/siteConfig";
+import { submitLead } from "@/lib/leadSubmission";
 
-const QUICK_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "About Us", href: "/about-us" },
-  { label: "Our Doctors", href: "/doctors" },
-  { label: "Cost & Pricing", href: "/hair-transplant-cost" },
-  { label: "Our Gallery", href: "/gallery" },
-  { label: "Patient Results", href: "/hair-transplant-results" },
-  { label: "Blog", href: "/blog" },
-  { label: "Contact Us", href: "/contact-us" },
-];
-
-const SERVICE_LINKS = [
-  { label: "All Services", href: "/services" },
-  { label: "FUE Hair Transplant", href: "/fue-hair-transplant" },
-  { label: "Sapphire FUE", href: "/sapphire-fue-hair-transplant" },
-  { label: "Male Hair Transplant", href: "/male-hair-transplant" },
-  { label: "Female Hair Transplant", href: "/female-hair-transplant" },
-  { label: "Hair Restoration Journey", href: "/hair-restoration-journey" },
-];
-
-const ACTIVE_BRANCHES = BRANCHES.slice(0, 5);
+const QUICK_LINKS = FOOTER_QUICK_LINKS;
+const SERVICE_LINKS = FOOTER_SERVICE_ITEMS;
 
 const TRUST_HIGHLIGHTS = [
   { value: "5 Cities", label: "Major Centres" },
@@ -60,13 +44,15 @@ export default function NationalFooter() {
 
   async function handleSubmit(e) {
     e.preventDefault();
+    if (status.type === "submitting") return;
+
     const trimmedName = form.name.trim();
     const cleanedPhone = form.phone.replace(/[\s-]/g, "");
     if (!trimmedName) {
       setStatus({ type: "error", message: "Please enter your name.", waUrl: "" });
       return;
     }
-    if (!/^\+?\d{10,13}$/.test(cleanedPhone)) {
+    if (!/^\+?\d{10,15}$/.test(cleanedPhone)) {
       setStatus({
         type: "error",
         message: "Please enter a valid 10-digit phone number.",
@@ -75,48 +61,47 @@ export default function NationalFooter() {
       return;
     }
 
-    setStatus({ type: "submitting", message: "Preparing your consultation request…", waUrl: "" });
-    try {
-      const res = await fetch("/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: trimmedName,
-          email: form.email.trim(),
-          phone: cleanedPhone,
-          branch: form.branch,
-          website: form.website,
-          source: "footer-callback",
-        }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        setStatus({
-          type: "error",
-          message: data.error || "Unable to process request right now. Please call or message us directly.",
-          waUrl: "",
-        });
-        return;
-      }
-      setStatus({
-        type: "success",
-        message:
-          data.message ||
-          "Details validated. Continue via WhatsApp or call us directly to confirm your appointment.",
-        waUrl:
-          data.whatsappUrl ||
-          buildWhatsAppUrl(
-            `Hi Ryan Clinic, I would like a consultation callback for ${form.branch}. Name: ${trimmedName}, Phone: ${cleanedPhone}`
-          ),
-      });
-      setForm({ name: "", email: "", phone: "", branch: form.branch, website: "" });
-    } catch {
+    setStatus({
+      type: "submitting",
+      message: "Submitting your consultation request…",
+      waUrl: "",
+    });
+
+    const result = await submitLead({
+      name: trimmedName,
+      email: form.email.trim(),
+      phone: cleanedPhone,
+      branch: form.branch,
+      website: form.website,
+      source: "footer-callback",
+    });
+
+    if (!result.ok) {
       setStatus({
         type: "error",
-        message: "Network error. Please call us or use WhatsApp directly.",
-        waUrl: "",
+        message:
+          result.error ||
+          "Unable to process request right now. Please call or message us directly.",
+        waUrl: result.whatsappUrl || "",
       });
+      return;
     }
+
+    setStatus({
+      type: "success",
+      persisted: result.persisted,
+      message:
+        result.message ||
+        (result.persisted
+          ? "Your callback request has been received by Ryan Clinic."
+          : "Details validated. Continue via WhatsApp or call us directly to confirm your appointment."),
+      waUrl:
+        result.whatsappUrl ||
+        buildWhatsAppUrl(
+          `Hi Ryan Clinic, I would like a consultation callback for ${form.branch}. Name: ${trimmedName}, Phone: ${cleanedPhone}`
+        ),
+    });
+    setForm({ name: "", email: "", phone: "", branch: form.branch, website: "" });
   }
 
   return (

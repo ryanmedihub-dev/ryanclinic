@@ -8,7 +8,7 @@ export const HYDERABAD_CITY_DATA = {
     title: "Hair Transplant in Hyderabad: Cost & FUE | Ryan Clinic",
     description:
       "Explore hair transplant in Hyderabad at Ryan Clinic, Banjara Hills. Compare FUE and Sapphire FUE, graft costs and recovery. Book a consultation.",
-    canonicalUrl: "https://ryanclinic.com/hair-transplant-in-hyderabad",
+    canonicalUrl: "https://www.ryanclinic.com/hair-transplant-in-hyderabad",
   },
   hero: {
     h1: "Hair Transplant in Hyderabad – Ryan Clinic",
@@ -69,25 +69,25 @@ export const HYDERABAD_CITY_DATA = {
         h3: "FUE Hair Transplant in Hyderabad",
         body: "Follicular unit extraction removes individual follicular units rather than harvesting a single strip of scalp. Small extraction scars can remain. The treatment plan determines how harvested follicles are distributed.",
         ctaLabel: "Explore FUE Hair Transplant",
-        href: "/services",
+        href: "/fue-hair-transplant",
       },
       {
         h3: "Sapphire FUE Hair Transplant in Hyderabad",
         body: "Sapphire FUE is an FUE-based procedure using sapphire blades for recipient-site preparation. Hair direction, graft handling and donor planning are important regardless of the instrument used.",
         ctaLabel: "Explore Sapphire FUE",
-        href: "/services",
+        href: "/sapphire-fue-hair-transplant",
       },
       {
         h3: "Male Hair Transplant in Hyderabad",
         body: "Men with stable pattern baldness may seek frontal, mid-scalp or crown coverage. A mature hairline and careful use of available follicles may be preferable to attempting maximum density in one session.",
         ctaLabel: "Explore Male Hair Restoration",
-        href: "/services",
+        href: "/male-hair-transplant",
       },
       {
         h3: "Female Hair Transplant in Hyderabad",
         body: "A widening part, temple thinning or a higher hairline may have different causes. Surgery is considered only for suitable patients after assessment of the donor area and underlying condition.",
         ctaLabel: "Explore Female Hair Restoration",
-        href: "/services",
+        href: "/female-hair-transplant",
       },
     ],
   },
@@ -99,7 +99,7 @@ export const HYDERABAD_CITY_DATA = {
       "Before a hair transplant in Hyderabad, discuss ongoing shedding, scalp conditions, prior surgery, medical history and expectations. Active inflammatory disease, unstable hair loss or insufficient donor follicles may require another approach.",
       "Ask whether non-surgical management or monitoring is more appropriate, especially if your pattern of hair loss is still changing.",
     ],
-    cta: { label: "Explore All Services", href: "/services" },
+    cta: { label: "Explore All Services", href: "/fue-hair-transplant" },
   },
   cost: {
     eyebrow: "Cost Guidance",

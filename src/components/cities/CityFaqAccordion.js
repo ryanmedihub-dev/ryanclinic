@@ -1,94 +1,155 @@
 "use client";
 
-import { useState } from "react";
-import { Plus, Minus } from "lucide-react";
-import { Eyebrow, RedLine } from "@/components/motion/Reveal";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Phone } from "lucide-react";
+import { SITE_CONTACT } from "@/data/siteConfig";
+import { Reveal, Eyebrow, RedLine } from "@/components/motion/Reveal";
+import FaqAccordion from "@/components/shared/FaqAccordion";
+
+const QUICK_TOPIC_LINKS = [
+  { label: "Cost & Estimates", href: "/hair-transplant-cost" },
+  { label: "FUE & Sapphire FUE", href: "/fue-hair-transplant" },
+  { label: "6-Stage Journey", href: "/hair-restoration-journey" },
+  { label: "Our Doctors", href: "/doctors" },
+];
 
 /**
- * SSR-complete accessible FAQ accordion for city landing pages.
- * Renders all 13 FAQ questions and answers in the initial server HTML
- * (matching FAQPage JSON-LD 13/13) while providing smooth expand/collapse
- * that respects prefers-reduced-motion.
+ * Shared sticky 2-column FAQ section matching the Homepage FAQ design
+ * (NationalFaqsAndNextStep.js), preserving each page's own approved FAQ groups
+ * and verbatim questions/answers in SSR HTML.
  */
-export default function CityFaqAccordion({ eyebrow, groups, citySlug }) {
-  const [openKey, setOpenKey] = useState("0-0");
+export default function CityFaqAccordion({
+  eyebrow = "Patient Questions",
+  groups = [],
+  citySlug = "clinic",
+}) {
+  const safeGroups = Array.isArray(groups) ? groups : [];
+  const primaryHeading =
+    safeGroups[0]?.h2 || "Frequently Asked Questions";
 
   return (
     <section
       id="faqs"
-      className="border-b border-[#EAEAEA] bg-white py-16 md:py-24"
+      aria-labelledby={`${citySlug}-faqs-heading`}
+      className="scroll-mt-24 border-b border-[#EAEAEA] bg-[#FFF8F5] py-16 md:py-24"
     >
       <div className="rc-container">
-        <div className="max-w-3xl">
-          <Eyebrow>{eyebrow}</Eyebrow>
-          <RedLine delay={0.1} className="mt-4 w-16" />
-        </div>
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
+          {/* Sticky Left Column: Compact Heading + Clinical Help Card + Quick Topic Links */}
+          <Reveal className="lg:sticky lg:top-24 lg:col-span-5">
+            <Eyebrow>{eyebrow}</Eyebrow>
+            <h2
+              id={`${citySlug}-faqs-heading`}
+              className="mt-2.5 font-display text-2xl font-extrabold leading-[1.08] tracking-tight text-[#171717] sm:text-3xl lg:text-[36px]"
+            >
+              {primaryHeading}
+            </h2>
+            <RedLine delay={0.15} className="mt-4 w-14" />
+            <p className="mt-3 text-sm leading-relaxed text-[#686868]">
+              Clear, transparent answers covering cost, suitability, pain
+              management, scarring, recovery timelines, and booking.
+            </p>
 
-        <div className="mt-10 space-y-14">
-          {groups.map((group, groupIndex) => (
-            <div key={group.h2}>
-              <h2 className="font-display text-2xl font-extrabold leading-tight tracking-tight text-[#171717] sm:text-3xl">
-                {group.h2}
-              </h2>
+            {/* Compact Editorial Consultation Support Card — Matches Homepage FAQ */}
+            <div className="mt-5 overflow-hidden rounded-2xl border border-[#EAEAEA] bg-white shadow-[0_14px_36px_-26px_rgba(23,23,23,0.16)]">
+              <div
+                aria-hidden="true"
+                className="h-1 w-full bg-gradient-to-r from-[#720D18] via-[#C90819] to-[#E30A17]"
+              />
+              <div className="p-5">
+                <div className="flex items-center gap-3.5">
+                  <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#EAEAEA] bg-[#FAF6F4]">
+                    <Image
+                      src="/images/clinic/service-3.jpg"
+                      alt="Ryan Clinic clinician discussing hair restoration questions"
+                      fill
+                      sizes="56px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E30A17]">
+                      Personalised Guidance
+                    </p>
+                    <h3 className="mt-0.5 font-display text-base font-extrabold leading-snug text-[#171717]">
+                      Still have a specific question?
+                    </h3>
+                  </div>
+                </div>
 
-              <div className="mt-6 divide-y divide-[#EAEAEA] border-y border-[#EAEAEA]">
-                {group.items.map((item, itemIndex) => {
-                  const key = `${groupIndex}-${itemIndex}`;
-                  const isOpen = openKey === key;
-                  const panelId = `${citySlug}-faq-panel-${key}`;
-                  const buttonId = `${citySlug}-faq-btn-${key}`;
+                <p className="mt-3 text-xs leading-relaxed text-[#525252]">
+                  Discuss your hair-loss pattern, donor capacity, technique
+                  options, and a written cost estimate directly with our
+                  clinical team.
+                </p>
 
-                  return (
-                    <div key={item.question} className="py-1">
-                      <h3 className="m-0">
-                        <button
-                          id={buttonId}
-                          type="button"
-                          aria-expanded={isOpen}
-                          aria-controls={panelId}
-                          onClick={() => setOpenKey(isOpen ? null : key)}
-                          className="flex w-full items-center justify-between gap-4 py-5 text-left text-base font-bold text-[#171717] transition-colors hover:text-[#E30A17] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17] sm:text-lg"
-                        >
-                          <span>{item.question}</span>
-                          <span
-                            aria-hidden="true"
-                            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors ${
-                              isOpen
-                                ? "border-[#E30A17] bg-[#E30A17] text-white"
-                                : "border-[#EAEAEA] bg-[#FFF8F5] text-[#171717]"
-                            }`}
-                          >
-                            {isOpen ? (
-                              <Minus className="h-4 w-4" />
-                            ) : (
-                              <Plus className="h-4 w-4" />
-                            )}
-                          </span>
-                        </button>
-                      </h3>
-
-                      <div
-                        id={panelId}
-                        role="region"
-                        aria-labelledby={buttonId}
-                        className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none ${
-                          isOpen
-                            ? "grid-rows-[1fr] opacity-100"
-                            : "grid-rows-[0fr] opacity-0"
-                        }`}
-                      >
-                        <div className="overflow-hidden">
-                          <p className="pb-5 pr-8 text-base leading-relaxed text-[#525252]">
-                            {item.answer}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
+                <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+                  <Link
+                    href="/contact-us"
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#E30A17] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#B90812] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17] focus-visible:ring-offset-2"
+                  >
+                    <span>Book Consultation</span>
+                    <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+                  </Link>
+                  <a
+                    href={SITE_CONTACT.phoneHref}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#171717]/15 bg-white px-4 py-2.5 text-xs font-semibold text-[#171717] transition-colors hover:border-[#E30A17] hover:text-[#E30A17] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17]"
+                  >
+                    <Phone
+                      aria-hidden="true"
+                      className="h-3.5 w-3.5 text-[#E30A17]"
+                    />
+                    <span>Call Us</span>
+                  </a>
+                </div>
               </div>
             </div>
-          ))}
+
+            {/* Quick Helpful Topic Links */}
+            <div className="mt-4">
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#686868]">
+                Explore Related Guides
+              </p>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {QUICK_TOPIC_LINKS.map((topic) => (
+                  <Link
+                    key={topic.href}
+                    href={topic.href}
+                    className="inline-flex items-center gap-1 rounded-full border border-[#EAEAEA] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#171717] transition-colors hover:border-[#E30A17] hover:text-[#E30A17] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17]"
+                  >
+                    <span>{topic.label}</span>
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="h-3 w-3 text-[#E30A17]"
+                    />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Right Column: Shared Accessible Editorial FAQ Accordion */}
+          <div className="space-y-8 lg:col-span-7">
+            {safeGroups.map((group, gIdx) => (
+              <div key={group.h2 || gIdx}>
+                {gIdx > 0 && group.h2 && (
+                  <h2 className="mb-4 font-display text-xl font-extrabold text-[#171717] sm:text-2xl">
+                    {group.h2}
+                  </h2>
+                )}
+                <FaqAccordion
+                  variant="editorial"
+                  items={group.items || []}
+                  idPrefix={`${citySlug}-${gIdx}`}
+                  defaultOpenIndex={gIdx === 0 ? 0 : -1}
+                  containerClassName="border-[#171717]/20"
+                  buttonClassName="px-6 py-5"
+                  answerClassName="px-6 pb-6 text-sm leading-relaxed text-[#686868] sm:text-base"
+                />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

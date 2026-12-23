@@ -7,18 +7,44 @@ import NationalFooter from "@/components/national/NationalFooter";
 import PremiumConsultationCta from "@/components/national/PremiumConsultationCta";
 import { MotionProvider } from "@/components/motion/Reveal";
 import { ARTICLES_DATA } from "@/data/homeData";
+import { SITE_BASE_URL } from "@/data/siteConfig";
+import { buildBreadcrumbJsonLd, buildCanonicalUrl, buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Ryan Clinic: Hair Transplant Articles & Insights",
   description: ARTICLES_DATA.description,
-  alternates: {
-    canonical: "https://ryanclinic.com/blog",
-  },
-};
+  canonicalPath: "/blog",
+  ogImageAlt: "Ryan Clinic hair transplant articles and insights",
+});
 
 export default function BlogIndexPage() {
+  const pageUrl = buildCanonicalUrl("/blog");
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: "Ryan Clinic: Hair Transplant Articles & Insights",
+        description: ARTICLES_DATA.description,
+        inLanguage: "en-IN",
+        isPartOf: { "@id": `${SITE_BASE_URL}/#website` },
+        about: { "@id": `${SITE_BASE_URL}/#organization` },
+      },
+      buildBreadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Articles", path: "/blog" },
+      ]),
+    ],
+  };
+
   return (
     <MotionProvider>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="flex min-h-screen flex-col bg-white text-[#171717]">
         <Header />
         <main id="main-content" className="flex-1">
@@ -29,7 +55,7 @@ export default function BlogIndexPage() {
             subhead="Educational reading on hair restoration planning, techniques, and pre-procedure care."
             body={ARTICLES_DATA.description}
             primaryCta={{ label: "Book a Consultation", href: "/contact-us" }}
-            secondaryCta={{ label: "Explore Services", href: "/services" }}
+            secondaryCta={{ label: "Explore Services", href: "/fue-hair-transplant" }}
             headingId="blog-index-heading"
           />
 

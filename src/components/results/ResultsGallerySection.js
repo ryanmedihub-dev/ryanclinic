@@ -53,7 +53,7 @@ export default function ResultsGallerySection({ cases = [] }) {
                 <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </Link>
               <Link
-                href="/services"
+                href="/fue-hair-transplant"
                 className="inline-flex items-center gap-2 rounded-full border border-[#171717]/20 bg-white px-6 py-3 text-sm font-bold text-[#171717] transition-colors hover:border-[#E30A17] hover:text-[#E30A17]"
               >
                 Compare Treatment Options

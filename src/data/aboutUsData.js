@@ -1,5 +1,5 @@
 // Source of truth: Ryan_Clinic_About_Us.docx (Page 10 / Content & SEO Specification / 8 December 2026)
-// Independent national website: https://ryanclinic.com/about-us
+// Independent national website: https://www.ryanclinic.com/about-us
 // Primary keyword: Hair Restoration Brand in India
 
 import { NATIONAL_SITE } from "@/data/nationalHomeData";
@@ -8,7 +8,7 @@ export const ABOUT_US_SEO = {
   title: "Ryan Clinic: Premium Hair Restoration Brand in India",
   description:
     "Discover Ryan Clinic, a hair restoration brand in India focused on personalised FUE and Sapphire FUE planning, medical expertise and patient-centred care.",
-  canonicalUrl: "https://ryanclinic.com/about-us",
+  canonicalUrl: "https://www.ryanclinic.com/about-us",
   locale: NATIONAL_SITE.locale,
   language: NATIONAL_SITE.language,
   siteName: NATIONAL_SITE.brandName,
@@ -33,7 +33,7 @@ export const ABOUT_US_CONTENT = {
     },
     secondaryCta: {
       label: "Explore Our Services",
-      href: "/services",
+      href: "/fue-hair-transplant",
     },
   },
   story: {
@@ -104,8 +104,8 @@ export const ABOUT_US_CONTENT = {
       h3: "FUE and Sapphire FUE",
       body: "FUE harvests individual follicular units. Sapphire FUE uses sapphire instruments to prepare recipient channels. Both require careful planning and skilled surgical care; neither guarantees results or scar-free surgery.",
       ctas: [
-        { label: "Explore FUE", href: "/services" },
-        { label: "Explore Sapphire FUE", href: "/services" },
+        { label: "Explore FUE", href: "/fue-hair-transplant" },
+        { label: "Explore Sapphire FUE", href: "/sapphire-fue-hair-transplant" },
       ],
     },
     patternsBlock: {
@@ -113,7 +113,7 @@ export const ABOUT_US_CONTENT = {
       body: "Discuss frontal hairline recession, crown thinning, male pattern baldness or selected female hair-loss conditions. Some causes of hair loss require treatment other than surgery.",
       cta: {
         label: "Explore All Treatment Options",
-        href: "/services",
+        href: "/fue-hair-transplant",
       },
     },
   },
@@ -253,47 +253,47 @@ export const ABOUT_US_JSON_LD_SCHEMAS = [
     "@graph": [
       {
         "@type": "MedicalOrganization",
-        "@id": "https://ryanclinic.com/#organization",
+        "@id": "https://www.ryanclinic.com/#organization",
         name: "Ryan Clinic",
-        url: "https://ryanclinic.com/",
+        url: "https://www.ryanclinic.com/",
         description:
           "Hair restoration brand in India focused on personalised hair transplantation and patient education.",
       },
       {
         "@type": "WebSite",
-        "@id": "https://ryanclinic.com/#website",
-        url: "https://ryanclinic.com/",
+        "@id": "https://www.ryanclinic.com/#website",
+        url: "https://www.ryanclinic.com/",
         name: "Ryan Clinic",
-        publisher: { "@id": "https://ryanclinic.com/#organization" },
+        publisher: { "@id": "https://www.ryanclinic.com/#organization" },
         inLanguage: "en-IN",
       },
       {
         "@type": "AboutPage",
-        "@id": "https://ryanclinic.com/about-us#webpage",
-        url: "https://ryanclinic.com/about-us",
+        "@id": "https://www.ryanclinic.com/about-us#webpage",
+        url: "https://www.ryanclinic.com/about-us",
         name: ABOUT_US_SEO.title,
         description: ABOUT_US_SEO.description,
         inLanguage: "en-IN",
-        isPartOf: { "@id": "https://ryanclinic.com/#website" },
-        publisher: { "@id": "https://ryanclinic.com/#organization" },
-        mainEntity: { "@id": "https://ryanclinic.com/#organization" },
-        breadcrumb: { "@id": "https://ryanclinic.com/about-us#breadcrumb" },
+        isPartOf: { "@id": "https://www.ryanclinic.com/#website" },
+        publisher: { "@id": "https://www.ryanclinic.com/#organization" },
+        mainEntity: { "@id": "https://www.ryanclinic.com/#organization" },
+        breadcrumb: { "@id": "https://www.ryanclinic.com/about-us#breadcrumb" },
       },
       {
         "@type": "BreadcrumbList",
-        "@id": "https://ryanclinic.com/about-us#breadcrumb",
+        "@id": "https://www.ryanclinic.com/about-us#breadcrumb",
         itemListElement: [
           {
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://ryanclinic.com/",
+            item: "https://www.ryanclinic.com/",
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "About Us",
-            item: "https://ryanclinic.com/about-us",
+            item: "https://www.ryanclinic.com/about-us",
           },
         ],
       },
@@ -302,8 +302,8 @@ export const ABOUT_US_JSON_LD_SCHEMAS = [
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "@id": "https://ryanclinic.com/about-us#faq",
-    isPartOf: { "@id": "https://ryanclinic.com/about-us#webpage" },
+    "@id": "https://www.ryanclinic.com/about-us#faq",
+    isPartOf: { "@id": "https://www.ryanclinic.com/about-us#webpage" },
     mainEntity: ABOUT_US_CONTENT.faqs.items.map((item) => ({
       "@type": "Question",
       name: item.q,

@@ -8,7 +8,7 @@ export const MUMBAI_CITY_DATA = {
     title: "Hair Transplant in Mumbai: Cost & FUE | Ryan Clinic",
     description:
       "Explore hair transplant in Mumbai at Ryan Clinic, Andheri West. Compare FUE and Sapphire FUE, graft costs, recovery and treatment options.",
-    canonicalUrl: "https://ryanclinic.com/hair-transplant-in-mumbai",
+    canonicalUrl: "https://www.ryanclinic.com/hair-transplant-in-mumbai",
   },
   hero: {
     h1: "Hair Transplant in Mumbai – Ryan Clinic",
@@ -69,25 +69,25 @@ export const MUMBAI_CITY_DATA = {
         h3: "FUE Hair Transplant in Mumbai",
         body: "Follicular unit extraction harvests individual follicular units for placement in areas of thinning. The technique avoids a single strip incision, but small extraction scars can remain.",
         ctaLabel: "Explore FUE Hair Transplant",
-        href: "/services",
+        href: "/fue-hair-transplant",
       },
       {
         h3: "Sapphire FUE Hair Transplant in Mumbai",
         body: "Sapphire instruments are used to prepare recipient channels in an FUE-based procedure. Hair direction, spacing and graft handling are important to planning the appearance.",
         ctaLabel: "Explore Sapphire FUE",
-        href: "/services",
+        href: "/sapphire-fue-hair-transplant",
       },
       {
         h3: "Male Hair Transplant in Mumbai",
         body: "Men with stable pattern baldness may prioritise temples, frontal coverage or the crown. Your plan should balance present coverage with possible future thinning.",
         ctaLabel: "Explore Male Hair Restoration",
-        href: "/services",
+        href: "/male-hair-transplant",
       },
       {
         h3: "Female Hair Transplant in Mumbai",
         body: "Some women with permanent localised hair loss may be candidates. A widening part or shedding can have other causes, which require diagnosis first.",
         ctaLabel: "Explore Female Hair Restoration",
-        href: "/services",
+        href: "/female-hair-transplant",
       },
     ],
   },

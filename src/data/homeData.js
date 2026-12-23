@@ -66,7 +66,7 @@ export const BRANCHES = [
   {
     name: "Noida",
     href: "/hair-transplant-in-noida",
-    address: "Sector 18, Noida, Uttar Pradesh – 201301",
+    address: "Hazipur, Sector 104, Noida, Uttar Pradesh 201304",
     image: "/images/branches/delhi.webp",
   },
   {

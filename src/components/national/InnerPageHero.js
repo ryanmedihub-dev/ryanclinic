@@ -25,8 +25,8 @@ export default function InnerPageHero({
   note = null,
   primaryCta = null,
   secondaryCta = null,
-  imageSrc,
-  imageAlt,
+  imageSrc = "/images/clinic/service-1.jpg",
+  imageAlt = "Ryan Clinic hair restoration medical team",
   headingId = "inner-page-hero-heading",
   compact = false,
 }) {
@@ -127,8 +127,8 @@ export default function InnerPageHero({
       <div
         className={
           compact
-            ? "rc-container relative z-10 py-8 sm:py-10 lg:flex lg:min-h-[min(calc(100svh-79px),640px)] lg:items-center lg:py-8 xl:min-h-[min(calc(100svh-89px),660px)] xl:py-10"
-            : "rc-container relative z-10 py-12 sm:py-16 lg:min-h-[470px] lg:py-20 xl:min-h-[510px]"
+            ? "rc-container relative z-10 py-8 sm:py-10 lg:flex lg:min-h-[calc(100svh-70px)] lg:items-center lg:py-8 xl:min-h-[calc(100svh-72px)] xl:py-10"
+            : "rc-container relative z-10 py-12 sm:py-16 lg:flex lg:min-h-[calc(100svh-70px)] lg:items-center lg:py-12 xl:min-h-[calc(100svh-72px)]"
         }
       >
         <div className={compact ? "lg:w-[54%] lg:pr-10" : "lg:w-[54%] lg:pr-10"}>

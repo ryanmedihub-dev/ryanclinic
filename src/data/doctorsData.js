@@ -1,8 +1,34 @@
+import { buildBreadcrumbJsonLd, buildCanonicalUrl } from "@/lib/seo";
+import { SITE_BASE_URL } from "@/data/siteConfig";
+
 /**
  * National Doctors Directory data from Ryan_Clinic_Doctors.docx.
  * Approval gate: only doctors with status === "approved" and all required
- * verified fields (fullName, role, qualifications, registrationAuthority,
- * registrationNumber, cities, portraitSrc) may be rendered publicly.
+ * verified fields (id, slug, fullName, role, qualifications,
+ * registrationAuthority, registrationNumber, cities) may be rendered publicly.
+ *
+ * Complete supported record shape (populate only with verified clinic data):
+ * {
+ *   id: "dr-example",
+ *   slug: "dr-example",
+ *   status: "approved", // "draft" | "approved"
+ *   fullName: "Dr. ...",
+ *   role: "Hair Transplant Surgeon",
+ *   portraitSrc: "/images/clinic/...",
+ *   portraitAlt: "...",
+ *   qualifications: "MBBS, ...",
+ *   registrationAuthority: "NMC / State Medical Council",
+ *   registrationNumber: "...",
+ *   specialization: "FUE & Sapphire FUE Hair Restoration",
+ *   clinicalInterests: ["Hairline design", "Donor preservation"],
+ *   experience: "Verified clinical experience",
+ *   cities: ["Delhi"],
+ *   bio: ["Clinic-approved biography paragraph..."],
+ *   treatmentApproach: "Clinic-approved clinical approach...",
+ *   relatedServices: [{ label: "FUE Hair Transplant", href: "/fue-hair-transplant" }],
+ *   profileLinks: [{ label: "LinkedIn", href: "https://..." }],
+ *   seo: { title: "...", description: "..." },
+ * }
  */
 
 export const DOCTOR_FILTER_CITIES = [
@@ -33,11 +59,92 @@ export function getApprovedDoctors() {
   );
 }
 
+export function getApprovedDoctorBySlug(slug) {
+  if (!slug) return null;
+  return getApprovedDoctors().find((doc) => doc.slug === slug) || null;
+}
+
+/**
+ * Maps approved doctors from DOCTOR_RECORDS into the DoctorShowcase format.
+ * Falls back to the honest clinical-team overview when 0 individual doctors
+ * are published yet.
+ */
+export function getHomepageDoctorProfiles(fallbackProfiles = []) {
+  const approved = getApprovedDoctors();
+  if (approved.length === 0) return fallbackProfiles;
+
+  return approved.map((doc) => ({
+    id: doc.id || doc.slug,
+    isPlaceholder: false,
+    portrait: doc.portraitSrc || "/images/clinic/team-gallery.jpg",
+    portraitAlt: doc.portraitAlt || `${doc.fullName}, ${doc.role}`,
+    name: doc.fullName,
+    qualifications: doc.qualifications,
+    registration: `${doc.registrationAuthority} · ${doc.registrationNumber}`,
+    specialization: doc.specialization || null,
+    experience: doc.experience || null,
+    branch: doc.cities.join(" · "),
+    expertise: doc.clinicalInterests?.join(", ") || null,
+    responsibilities: doc.treatmentApproach || null,
+    profileUrl: `/doctors/${doc.slug}`,
+  }));
+}
+
+export function buildDoctorProfileJsonLd(doc) {
+  const pageUrl = buildCanonicalUrl(`/doctors/${doc.slug}`);
+  const personNode = {
+    "@type": "Person",
+    "@id": `${pageUrl}#person`,
+    name: doc.fullName,
+    jobTitle: doc.role,
+    url: pageUrl,
+    worksFor: { "@id": `${SITE_BASE_URL}/#organization` },
+  };
+  if (doc.portraitSrc) {
+    personNode.image = doc.portraitSrc.startsWith("http")
+      ? doc.portraitSrc
+      : `${SITE_BASE_URL}${doc.portraitSrc}`;
+  }
+  if (doc.specialization) {
+    personNode.knowsAbout = doc.specialization;
+  }
+
+  return [
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "ProfilePage",
+          "@id": `${pageUrl}#webpage`,
+          url: pageUrl,
+          name: doc.seo?.title || `${doc.fullName} | Ryan Clinic`,
+          description:
+            doc.seo?.description ||
+            `${doc.fullName}, ${doc.role} at Ryan Clinic (${doc.cities.join(", ")}).`,
+          inLanguage: "en-IN",
+          isPartOf: { "@id": `${SITE_BASE_URL}/#website` },
+          mainEntity: { "@id": `${pageUrl}#person` },
+          breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+        },
+        personNode,
+        buildBreadcrumbJsonLd(
+          [
+            { name: "Home", path: "/" },
+            { name: "Doctors", path: "/doctors" },
+            { name: doc.fullName, path: `/doctors/${doc.slug}` },
+          ],
+          `${pageUrl}#breadcrumb`
+        ),
+      ],
+    },
+  ];
+}
+
 export const DOCTORS_SEO = {
   title: "Ryan Clinic: Hair Transplant Doctors in India",
   description:
     "Meet Ryan Clinic’s hair transplant doctors in India. Explore medical team profiles, qualifications, consultation options, treatment planning and follow-up care.",
-  canonicalUrl: "https://ryanclinic.com/doctors",
+  canonicalUrl: "https://www.ryanclinic.com/doctors",
   ogImageAlt: "Ryan Clinic medical team",
 };
 
@@ -128,8 +235,8 @@ export function buildDoctorsJsonLd() {
         name: DOCTORS_SEO.title,
         description: DOCTORS_SEO.description,
         inLanguage: "en-IN",
-        isPartOf: { "@id": "https://ryanclinic.com/#website" },
-        publisher: { "@id": "https://ryanclinic.com/#organization" },
+        isPartOf: { "@id": "https://www.ryanclinic.com/#website" },
+        publisher: { "@id": "https://www.ryanclinic.com/#organization" },
         breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
       },
       {
@@ -140,7 +247,7 @@ export function buildDoctorsJsonLd() {
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://ryanclinic.com",
+            item: "https://www.ryanclinic.com",
           },
           {
             "@type": "ListItem",

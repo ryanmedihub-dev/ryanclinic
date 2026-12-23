@@ -11,7 +11,7 @@ export const RESULTS_SEO = {
   title: "Ryan Clinic: Hair Transplant Before and After Results",
   description:
     "Explore hair transplant before and after results at Ryan Clinic. Understand graft counts, hairline design, recovery stages and realistic growth expectations.",
-  canonicalUrl: "https://ryanclinic.com/hair-transplant-results",
+  canonicalUrl: "https://www.ryanclinic.com/hair-transplant-results",
   ogImageAlt: "Ryan Clinic patient results guide",
 };
 
@@ -103,8 +103,8 @@ export function buildResultsJsonLd() {
         name: RESULTS_SEO.title,
         description: RESULTS_SEO.description,
         inLanguage: "en-IN",
-        isPartOf: { "@id": "https://ryanclinic.com/#website" },
-        publisher: { "@id": "https://ryanclinic.com/#organization" },
+        isPartOf: { "@id": "https://www.ryanclinic.com/#website" },
+        publisher: { "@id": "https://www.ryanclinic.com/#organization" },
         about: {
           "@type": "MedicalProcedure",
           name: "Hair transplantation",
@@ -120,7 +120,7 @@ export function buildResultsJsonLd() {
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://ryanclinic.com",
+            item: "https://www.ryanclinic.com",
           },
           {
             "@type": "ListItem",

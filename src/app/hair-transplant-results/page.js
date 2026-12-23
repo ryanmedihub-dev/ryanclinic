@@ -7,6 +7,7 @@ import PremiumConsultationCta from "@/components/national/PremiumConsultationCta
 import { MotionProvider, Eyebrow, RedLine } from "@/components/motion/Reveal";
 import CityFaqAccordion from "@/components/cities/CityFaqAccordion";
 import ResultsGallerySection from "@/components/results/ResultsGallerySection";
+import { buildPageMetadata } from "@/lib/seo";
 import {
   APPROVED_RESULTS_CASES,
   RESULTS_SEO,
@@ -14,50 +15,12 @@ import {
   buildResultsJsonLd,
 } from "@/data/resultsData";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: RESULTS_SEO.title,
   description: RESULTS_SEO.description,
-  alternates: { canonical: RESULTS_SEO.canonicalUrl },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
-  },
-  openGraph: {
-    locale: "en_IN",
-    type: "website",
-    title: RESULTS_SEO.title,
-    description: RESULTS_SEO.description,
-    url: RESULTS_SEO.canonicalUrl,
-    siteName: "Ryan Clinic",
-    images: [
-      {
-        url: "/images/clinic/og-hair-transplant.jpg",
-        width: 1200,
-        height: 630,
-        type: "image/jpeg",
-        alt: RESULTS_SEO.ogImageAlt,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: RESULTS_SEO.title,
-    description: RESULTS_SEO.description,
-    images: [
-      {
-        url: "/images/clinic/og-hair-transplant.jpg",
-        alt: RESULTS_SEO.ogImageAlt,
-      },
-    ],
-  },
-};
+  canonicalPath: RESULTS_SEO.canonicalUrl,
+  ogImageAlt: RESULTS_SEO.ogImageAlt,
+});
 
 export default function HairTransplantResultsPage() {
   const jsonLdSchemas = buildResultsJsonLd();
@@ -144,7 +107,7 @@ export default function HairTransplantResultsPage() {
 
               <div className="mt-8">
                 <Link
-                  href="/services"
+                  href="/fue-hair-transplant"
                   className="inline-flex items-center gap-2 text-sm font-bold text-[#E30A17] hover:text-[#B90812]"
                 >
                   Compare Treatment Options

@@ -10,6 +10,19 @@
   --brand-grey: #686868;
   --brand-border: #eaeaea;
   --brand-gold: #d4a937;
+  --header-height: 65px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --header-height: 75px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --header-height: 81px;
+  }
 }
 
 @theme inline {

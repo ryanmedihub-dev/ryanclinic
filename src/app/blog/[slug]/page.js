@@ -8,6 +8,14 @@ import NationalFooter from "@/components/national/NationalFooter";
 import PremiumConsultationCta from "@/components/national/PremiumConsultationCta";
 import { MotionProvider } from "@/components/motion/Reveal";
 import { ARTICLES_DATA } from "@/data/homeData";
+import { SITE_BASE_URL } from "@/data/siteConfig";
+import { buildBreadcrumbJsonLd, buildCanonicalUrl, buildPageMetadata } from "@/lib/seo";
+
+function toIsoDate(dateStr) {
+  const parsed = Date.parse(dateStr);
+  if (Number.isNaN(parsed)) return undefined;
+  return new Date(parsed).toISOString().slice(0, 10);
+}
 
 function getSlugFromHref(href) {
   return href.replace(/^\/blog\//, "").replace(/\/$/, "");
@@ -25,13 +33,13 @@ export async function generateMetadata({ params }) {
     (item) => getSlugFromHref(item.href) === slug
   );
   if (!article) return { title: "Article Not Found | Ryan Clinic" };
-  return {
+  return buildPageMetadata({
     title: `${article.title} | Ryan Clinic`,
-    description: ARTICLES_DATA.description,
-    alternates: {
-      canonical: `https://ryanclinic.com/blog/${slug}`,
-    },
-  };
+    description: `${article.title} — Published ${article.date}. Educational hair restoration guidance from Ryan Clinic on clinical planning, techniques, and aftercare.`,
+    canonicalPath: `/blog/${slug}`,
+    ogImagePath: article.image,
+    ogImageAlt: article.title,
+  });
 }
 
 export default async function BlogArticlePage({ params }) {
@@ -45,8 +53,53 @@ export default async function BlogArticlePage({ params }) {
     (item) => getSlugFromHref(item.href) !== slug
   ).slice(0, 3);
 
+  const pageUrl = buildCanonicalUrl(`/blog/${slug}`);
+  const isoDate = toIsoDate(article.date);
+  const articleImageUrl = article.image?.startsWith("http")
+    ? article.image
+    : `${SITE_BASE_URL}${article.image}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${pageUrl}#article`,
+        headline: article.title,
+        description: `${article.title} — Published ${article.date}. Educational hair restoration guidance from Ryan Clinic on clinical planning, techniques, and aftercare.`,
+        image: articleImageUrl,
+        ...(isoDate ? { datePublished: isoDate } : {}),
+        inLanguage: "en-IN",
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": pageUrl,
+        },
+        author: {
+          "@type": "Organization",
+          "@id": `${SITE_BASE_URL}/#organization`,
+          name: "Ryan Clinic",
+          url: SITE_BASE_URL,
+        },
+        publisher: {
+          "@type": "Organization",
+          "@id": `${SITE_BASE_URL}/#organization`,
+          name: "Ryan Clinic",
+          url: SITE_BASE_URL,
+        },
+      },
+      buildBreadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Articles", path: "/blog" },
+        { name: article.title, path: `/blog/${slug}` },
+      ]),
+    ],
+  };
+
   return (
     <MotionProvider>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <div className="flex min-h-screen flex-col bg-white text-[#171717]">
         <Header />
         <main id="main-content" className="flex-1">
@@ -102,7 +155,7 @@ export default async function BlogArticlePage({ params }) {
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <Link
-                    href="/services"
+                    href="/fue-hair-transplant"
                     className="inline-flex items-center gap-1.5 rounded-full bg-[#E30A17] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#B90812]"
                   >
                     Explore Hair Transplant Services
@@ -160,7 +213,7 @@ export default async function BlogArticlePage({ params }) {
             ctaLabel="Book a Consultation"
             ctaHref="/contact-us"
             secondaryLabel="View All Services"
-            secondaryHref="/services"
+            secondaryHref="/fue-hair-transplant"
             disclaimer="Medical disclaimer: Educational information only; individual suitability, recovery, and outcomes vary."
           />
         </main>

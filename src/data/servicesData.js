@@ -9,7 +9,7 @@ export const SERVICES_SEO = {
   title: "Ryan Clinic: Hair Transplant Services in India",
   description:
     "Explore hair transplant services in India at Ryan Clinic, including FUE, Sapphire FUE, hairline and crown restoration. Find the right treatment option.",
-  canonicalUrl: "https://ryanclinic.com/services",
+  canonicalUrl: "https://www.ryanclinic.com/services",
   ogImageAlt: "Ryan Clinic hair restoration services",
 };
 
@@ -154,8 +154,8 @@ export function buildServicesJsonLd() {
         name: SERVICES_SEO.title,
         description: SERVICES_SEO.description,
         inLanguage: "en-IN",
-        isPartOf: { "@id": "https://ryanclinic.com/#website" },
-        publisher: { "@id": "https://ryanclinic.com/#organization" },
+        isPartOf: { "@id": "https://www.ryanclinic.com/#website" },
+        publisher: { "@id": "https://www.ryanclinic.com/#organization" },
         mainEntity: { "@id": `${pageUrl}#treatment-list` },
         about: { "@id": `${pageUrl}#services` },
         breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
@@ -166,7 +166,7 @@ export function buildServicesJsonLd() {
         name: "Hair Transplant Services in India",
         serviceType: "Hair transplant and restoration services",
         url: pageUrl,
-        provider: { "@id": "https://ryanclinic.com/#organization" },
+        provider: { "@id": "https://www.ryanclinic.com/#organization" },
         areaServed: { "@type": "Country", name: "India" },
       },
       {
@@ -177,7 +177,7 @@ export function buildServicesJsonLd() {
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://ryanclinic.com",
+            item: "https://www.ryanclinic.com",
           },
           {
             "@type": "ListItem",
@@ -202,7 +202,7 @@ export function buildServicesJsonLd() {
         "@id": `${pageUrl}#${card.id}`,
         name: card.h3,
         serviceType: card.h3,
-        provider: { "@id": "https://ryanclinic.com/#organization" },
+        provider: { "@id": "https://www.ryanclinic.com/#organization" },
         url: `${pageUrl}#${card.id}`,
       })),
     ],

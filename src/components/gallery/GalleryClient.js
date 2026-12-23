@@ -1,32 +1,28 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
-  Info,
   Maximize2,
   Phone,
-  X,
 } from "lucide-react";
-import { SITE_CONTACT } from "@/data/homeData";
+import { SITE_CONTACT } from "@/data/siteConfig";
+import {
+  PATIENT_GALLERY_ITEMS,
+  isApprovedBeforeAfterCase,
+} from "@/data/patientGalleryData";
 import { Eyebrow, RedLine } from "@/components/motion/Reveal";
 import BeforeAfterComparisonSlider from "@/components/national/BeforeAfterComparisonSlider";
 
-// Patient images only. Verified same-patient beforeSrc / afterSrc pairs
-// automatically activate the interactive Before/After comparison slider.
-const PATIENT_GALLERY_ITEMS = Array.from({ length: 17 }, (_, i) => ({
-  id: `patient-${i + 1}`,
-  src: `/images/results/result-${i + 1}.jpg`,
-  alt: `Ryan Clinic patient result portrait ${i + 1}`,
-  label: `Patient ${String(i + 1).padStart(2, "0")}`,
-  caption: "Individual patient portrait · Individual outcomes vary",
-  beforeSrc: null,
-  afterSrc: null,
-}));
+const PatientLightboxModal = dynamic(
+  () => import("@/components/shared/PatientLightboxModal"),
+  { ssr: false }
+);
 
 const GROWTH_TIMELINE = [
   {
@@ -64,23 +60,8 @@ const GROWTH_TIMELINE = [
 export default function GalleryClient() {
   const [spotlightIdx, setSpotlightIdx] = useState(0);
   const [lightboxItem, setLightboxItem] = useState(null);
-  const closeBtnRef = useRef(null);
 
   const spotlight = PATIENT_GALLERY_ITEMS[spotlightIdx];
-
-  useEffect(() => {
-    if (!lightboxItem) return;
-    closeBtnRef.current?.focus();
-    document.body.style.overflow = "hidden";
-    function onKey(e) {
-      if (e.key === "Escape") setLightboxItem(null);
-    }
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [lightboxItem]);
 
   return (
     <>
@@ -166,7 +147,7 @@ export default function GalleryClient() {
                   </div>
                 </div>
 
-                {spotlight.beforeSrc && spotlight.afterSrc ? (
+                {isApprovedBeforeAfterCase(spotlight) ? (
                   <BeforeAfterComparisonSlider
                     key={spotlight.id}
                     beforeSrc={spotlight.beforeSrc}
@@ -305,76 +286,18 @@ export default function GalleryClient() {
         </div>
       </section>
 
-      {/* Accessible Expand / Before-After Modal */}
+      {/* Accessible Expand / Before-After Modal (Loaded on demand when opened) */}
       {lightboxItem && (
-        <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label={lightboxItem.alt}
-          onClick={() => setLightboxItem(null)}
-        >
-          <div
-            className="relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-y-auto rounded-2xl bg-white shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between border-b border-[#EAEAEA] px-4 py-3">
-              <p className="text-sm font-bold text-[#171717]">
-                {lightboxItem.label}
-              </p>
-              <button
-                ref={closeBtnRef}
-                type="button"
-                aria-label="Close image viewer"
-                onClick={() => setLightboxItem(null)}
-                className="rounded-full p-1.5 text-[#171717] hover:bg-[#FFF8F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17]"
-              >
-                <X aria-hidden="true" className="h-5 w-5" />
-              </button>
-            </div>
-
-            {lightboxItem.beforeSrc && lightboxItem.afterSrc ? (
-              <BeforeAfterComparisonSlider
-                beforeSrc={lightboxItem.beforeSrc}
-                afterSrc={lightboxItem.afterSrc}
-              />
-            ) : (
-              <>
-                <div className="relative aspect-square max-h-[65vh] w-full bg-[#171717]">
-                  <Image
-                    src={lightboxItem.src}
-                    alt={lightboxItem.alt}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 672px"
-                    className="object-contain"
-                  />
-                </div>
-                <div
-                  role="status"
-                  className="flex items-center gap-2 border-t border-[#EAEAEA] bg-white px-4 py-2.5 text-xs text-[#525252]"
-                >
-                  <Info
-                    aria-hidden="true"
-                    className="h-3.5 w-3.5 shrink-0 text-[#E30A17]"
-                  />
-                  <span>
-                    Before-and-after comparison unavailable for this case
-                  </span>
-                </div>
-              </>
-            )}
-
-            <div className="flex items-center justify-between bg-[#FFF8F5] px-4 py-3 text-xs text-[#686868]">
-              <span>{lightboxItem.caption}</span>
-              <Link
-                href="/contact-us"
-                className="shrink-0 font-semibold text-[#E30A17] hover:underline"
-              >
-                Book Consultation →
-              </Link>
-            </div>
-          </div>
-        </div>
+        <PatientLightboxModal
+          isOpen={Boolean(lightboxItem)}
+          onClose={() => setLightboxItem(null)}
+          item={lightboxItem}
+          title={lightboxItem?.label}
+          ariaLabel={lightboxItem?.alt}
+          footerNote={lightboxItem?.caption}
+          ctaLabel="Book Consultation"
+          ctaHref="/contact-us"
+        />
       )}
     </>
   );

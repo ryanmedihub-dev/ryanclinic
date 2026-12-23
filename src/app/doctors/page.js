@@ -7,6 +7,8 @@ import PremiumConsultationCta from "@/components/national/PremiumConsultationCta
 import { MotionProvider, Eyebrow, RedLine } from "@/components/motion/Reveal";
 import CityFaqAccordion from "@/components/cities/CityFaqAccordion";
 import DoctorsDirectorySection from "@/components/doctors/DoctorsDirectorySection";
+import DoctorShowcase from "@/components/national/DoctorShowcase";
+import { buildPageMetadata } from "@/lib/seo";
 import {
   DOCTORS_SEO,
   DOCTORS_FAQ_GROUPS,
@@ -14,50 +16,12 @@ import {
   buildDoctorsJsonLd,
 } from "@/data/doctorsData";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: DOCTORS_SEO.title,
   description: DOCTORS_SEO.description,
-  alternates: { canonical: DOCTORS_SEO.canonicalUrl },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
-  },
-  openGraph: {
-    locale: "en_IN",
-    type: "website",
-    title: DOCTORS_SEO.title,
-    description: DOCTORS_SEO.description,
-    url: DOCTORS_SEO.canonicalUrl,
-    siteName: "Ryan Clinic",
-    images: [
-      {
-        url: "/images/clinic/og-hair-transplant.jpg",
-        width: 1200,
-        height: 630,
-        type: "image/jpeg",
-        alt: DOCTORS_SEO.ogImageAlt,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: DOCTORS_SEO.title,
-    description: DOCTORS_SEO.description,
-    images: [
-      {
-        url: "/images/clinic/og-hair-transplant.jpg",
-        alt: DOCTORS_SEO.ogImageAlt,
-      },
-    ],
-  },
-};
+  canonicalPath: DOCTORS_SEO.canonicalUrl,
+  ogImageAlt: DOCTORS_SEO.ogImageAlt,
+});
 
 export default function DoctorsPage() {
   const approvedDoctors = getApprovedDoctors();
@@ -117,6 +81,14 @@ export default function DoctorsPage() {
               <DoctorsDirectorySection approvedDoctors={approvedDoctors} />
             </div>
           </section>
+
+          {/* Reusable Split-Screen Clinical Team Showcase */}
+          <DoctorShowcase
+            showHeader={false}
+            ctaLabel="Book a Consultation"
+            ctaHref="/contact-us"
+            sectionBg="bg-[#FFF8F5]"
+          />
 
           {/* Why Choosing Matters */}
           <section className="border-b border-[#EAEAEA] bg-[#FFF8F5] py-16 md:py-24">
@@ -317,7 +289,7 @@ export default function DoctorsPage() {
                     {
                       h3: "Male and female hair restoration",
                       body: "Men and women may have different hair-loss patterns. A diagnosis is particularly important when donor areas are affected by diffuse thinning.",
-                      href: "/services",
+                      href: "/fue-hair-transplant",
                       cta: "View All Services",
                     },
                   ].map((item) => (
@@ -503,7 +475,7 @@ export default function DoctorsPage() {
             ctaLabel="Book a Consultation"
             ctaHref="/contact-us"
             secondaryLabel="View All Services"
-            secondaryHref="/services"
+            secondaryHref="/fue-hair-transplant"
             disclaimer="Medical disclaimer: This page provides general information, not an individual diagnosis or guarantee of results. Consult a suitably qualified clinician for medical advice."
           />
         </main>

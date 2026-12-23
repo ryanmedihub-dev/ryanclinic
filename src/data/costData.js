@@ -9,7 +9,7 @@ export const COST_SEO = {
   title: "Ryan Clinic: Hair Transplant Cost in India | Price per Graft",
   description:
     "Explore hair transplant cost in India, per-graft pricing, 1,000 to 4,000 graft estimates, FUE and Sapphire FUE costs. Request a personalised quote.",
-  canonicalUrl: "https://ryanclinic.com/hair-transplant-cost",
+  canonicalUrl: "https://www.ryanclinic.com/hair-transplant-cost",
   ogImageAlt: "Ryan Clinic hair transplant pricing guide",
 };
 
@@ -137,9 +137,9 @@ export function buildCostJsonLd() {
         name: COST_SEO.title,
         description: COST_SEO.description,
         inLanguage: "en-IN",
-        isPartOf: { "@id": "https://ryanclinic.com/#website" },
-        publisher: { "@id": "https://ryanclinic.com/#organization" },
-        about: { "@id": "https://ryanclinic.com/#hair-restoration" },
+        isPartOf: { "@id": "https://www.ryanclinic.com/#website" },
+        publisher: { "@id": "https://www.ryanclinic.com/#organization" },
+        about: { "@id": "https://www.ryanclinic.com/#hair-restoration" },
         breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
       },
       {
@@ -150,7 +150,7 @@ export function buildCostJsonLd() {
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://ryanclinic.com",
+            item: "https://www.ryanclinic.com",
           },
           {
             "@type": "ListItem",

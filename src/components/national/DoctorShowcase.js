@@ -6,256 +6,74 @@ import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { ArrowRight } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { DOCTOR_PROFILES, DOCTOR_FIELD_LABELS } from "@/data/doctorProfiles";
-import { Eyebrow } from "@/components/motion/Reveal";
+import { getHomepageDoctorProfiles } from "@/data/doctorsData";
+import { Eyebrow, RedLine } from "@/components/motion/Reveal";
+import { EASE } from "@/lib/motion";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-function Portrait({ profile }) {
-  return (
-    <Image
-      src={profile.portrait}
-      alt={profile.portraitAlt || profile.name}
-      fill
-      sizes="(max-width: 1024px) 100vw, 46vw"
-      className="object-cover object-top"
-    />
-  );
-}
-
-function ProfileDetails({ profile, index, total }) {
-  return (
-    <div>
-      <div className="doc-stagger flex flex-wrap items-center gap-3">
-        <span className="font-display text-sm font-extrabold tracking-wider text-[#E30A17]">
-          {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-        </span>
-        <span className="rounded-full bg-[#FFF8F5] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#686868] ring-1 ring-[#EAEAEA]">
-          Verified at consultation
-        </span>
-      </div>
-      <h3 className="doc-stagger mt-4 font-display text-2xl font-extrabold leading-tight text-[#171717] sm:text-3xl lg:text-[32px]">
-        {profile.name}
-      </h3>
-      <dl className="mt-6 divide-y divide-[#EAEAEA] border-y border-[#EAEAEA]">
-        {DOCTOR_FIELD_LABELS.map(([key, label]) => (
-          <div
-            key={key}
-            className="doc-stagger grid grid-cols-1 gap-1 py-4 sm:grid-cols-[170px_1fr] sm:gap-6"
-          >
-            <dt className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#686868]">
-              {label}
-            </dt>
-            <dd className="text-sm leading-relaxed text-[#171717]">
-              {profile[key]}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  );
-}
-
 /**
- * GSAP + ScrollTrigger Doctors section:
- * - Section entrance (staggered heading, copy, CTA + subtle scale/y reveal on showcase).
- * - Desktop (>= 1024px, motion allowed): pinned 3-chapter scrubbed timeline (01 -> 02 -> 03)
- *   with outgoing-before-incoming transitions, masked portrait reveals, staggered text rows,
- *   and red progress rail.
- * - Mobile/tablet (< 1024px) & prefers-reduced-motion: non-pinned accessible stacked profiles.
+ * Compact, Editorial Scroll-Driven Doctor Showcase.
+ * Shared across the Homepage (/) and Doctors page (/doctors).
+ *
+ * Desktop (>= 1024px, motion allowed): Short, bounded GSAP ScrollTrigger pin
+ * progresses smoothly through profiles 01 -> 03 while direct number/arrow
+ * controls remain immediately clickable and synchronized.
+ * Mobile / Tablet / Reduced Motion: Normal-flow interactive profile switcher.
  */
-export default function DoctorShowcase({ heading, body, ctaLabel, ctaHref }) {
-  const profiles = DOCTOR_PROFILES;
-  const total = profiles.length;
-  const sectionRef = useRef(null);
-  const frameRef = useRef(null);
-  const progressRef = useRef(null);
-  const pinTriggerRef = useRef(null);
+export default function DoctorShowcase({
+  heading,
+  body,
+  ctaLabel,
+  ctaHref,
+  eyebrow = "Clinical Accountability",
+  profiles = getHomepageDoctorProfiles(DOCTOR_PROFILES),
+  showHeader = true,
+  sectionBg = "bg-[#FAF6F4]",
+}) {
   const [active, setActive] = useState(0);
+  const prefersReducedMotion = useReducedMotion();
+  const sectionRef = useRef(null);
+  const pinRef = useRef(null);
+  const triggerRef = useRef(null);
+
+  const total = profiles.length;
+  const current = profiles[active] || profiles[0];
 
   useGSAP(
     () => {
+      if (total <= 1 || !pinRef.current) return;
+
       const mm = gsap.matchMedia();
 
-      // 1. Section entrance (all viewports when motion is allowed)
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const introEls = gsap.utils.toArray(".doc-section-intro");
-        const ruleEl = sectionRef.current?.querySelector(".doc-section-rule");
-
-        const entranceTl = gsap.timeline({
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 80%",
-            once: true,
-          },
-        });
-
-        entranceTl.from(introEls, {
-          opacity: 0,
-          y: 24,
-          duration: 0.65,
-          stagger: 0.08,
-          ease: "power2.out",
-        });
-
-        if (ruleEl) {
-          entranceTl.fromTo(
-            ruleEl,
-            { scaleX: 0 },
-            { scaleX: 1, duration: 0.75, ease: "power2.out" },
-            0.15
-          );
-        }
-
-        if (frameRef.current) {
-          entranceTl.from(
-            frameRef.current,
-            {
-              opacity: 0,
-              y: 28,
-              scale: 0.985,
-              duration: 0.75,
-              ease: "power2.out",
-            },
-            0.18
-          );
-        }
-      });
-
-      // 2. Desktop (>= 1024px) pinned 3-profile scrubbed sequence
       mm.add(
         "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
         () => {
-          const frame = frameRef.current;
-          if (!frame || total < 2) return;
-
-          const portraitEls = gsap.utils.toArray(".doc-portrait-slide");
-          const detailEls = gsap.utils.toArray(".doc-detail-slide");
-
-          // Initial states: Profile 01 visible; Profiles 02 & 03 hidden/ready
-          portraitEls.forEach((el, i) => {
-            gsap.set(el, {
-              opacity: i === 0 ? 1 : 0,
-              scale: i === 0 ? 1 : 1.06,
-              clipPath:
-                i === 0 ? "inset(0% 0% 0% 0%)" : "inset(10% 0% 0% 0%)",
-              zIndex: i === 0 ? 2 : 1,
-            });
-          });
-
-          detailEls.forEach((el, i) => {
-            gsap.set(el, {
-              opacity: i === 0 ? 1 : 0,
-              y: i === 0 ? 0 : 20,
-              pointerEvents: i === 0 ? "auto" : "none",
-              zIndex: i === 0 ? 2 : 1,
-            });
-          });
-
-          if (progressRef.current) {
-            gsap.set(progressRef.current, { scaleY: 0.06 });
-          }
-
-          const tl = gsap.timeline({
-            scrollTrigger: {
-              trigger: frame,
-              start: "top 104px",
-              end: () => `+=${Math.round(window.innerHeight * 2.2)}`,
-              pin: true,
-              scrub: 0.55,
-              anticipatePin: 1,
-              onUpdate: (self) => {
-                const idx = Math.min(
-                  total - 1,
-                  Math.floor(self.progress * total)
-                );
-                setActive((prev) => (prev === idx ? prev : idx));
-              },
+          const st = ScrollTrigger.create({
+            trigger: pinRef.current,
+            start: "top 80px",
+            end: () => `+=${Math.round((total - 1) * 460)}`,
+            pin: true,
+            pinSpacing: true,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              const nextIdx = Math.min(
+                total - 1,
+                Math.floor(self.progress * total)
+              );
+              setActive((prev) => (prev === nextIdx ? prev : nextIdx));
             },
           });
 
-          pinTriggerRef.current = tl.scrollTrigger;
-
-          // Hold Profile 01 briefly so it can be read comfortably
-          tl.to({}, { duration: 0.35 });
-
-          // Sequential transitions: 01 -> 02 -> 03
-          for (let i = 0; i < total - 1; i++) {
-            const outPortrait = portraitEls[i];
-            const outDetail = detailEls[i];
-            const inPortrait = portraitEls[i + 1];
-            const inDetail = detailEls[i + 1];
-            const inRows = inDetail.querySelectorAll(".doc-stagger");
-
-            // Outgoing profile transitions away first
-            tl.to(outDetail, {
-              opacity: 0,
-              y: -18,
-              pointerEvents: "none",
-              duration: 0.32,
-              ease: "power2.in",
-            })
-              .to(
-                outPortrait,
-                {
-                  opacity: 0,
-                  scale: 1.04,
-                  duration: 0.38,
-                  ease: "power2.inOut",
-                },
-                "<0.05"
-              )
-              // Incoming profile enters cleanly
-              .set(inPortrait, { zIndex: i + 3 })
-              .set(inDetail, { zIndex: i + 3, pointerEvents: "auto" })
-              .to(
-                inPortrait,
-                {
-                  opacity: 1,
-                  scale: 1,
-                  clipPath: "inset(0% 0% 0% 0%)",
-                  duration: 0.55,
-                  ease: "power2.out",
-                },
-                ">-0.1"
-              )
-              .to(
-                inDetail,
-                {
-                  opacity: 1,
-                  y: 0,
-                  duration: 0.35,
-                  ease: "power2.out",
-                },
-                "<0.08"
-              )
-              .fromTo(
-                inRows,
-                { opacity: 0, y: 14 },
-                {
-                  opacity: 1,
-                  y: 0,
-                  duration: 0.35,
-                  stagger: 0.05,
-                  ease: "power2.out",
-                },
-                "<0.02"
-              )
-              // Reading dwell time for the newly active profile
-              .to({}, { duration: 0.45 });
-          }
-
-          if (progressRef.current) {
-            tl.to(
-              progressRef.current,
-              { scaleY: 1, ease: "none", duration: tl.duration() },
-              0
-            );
-          }
+          triggerRef.current = st;
 
           return () => {
-            pinTriggerRef.current = null;
+            triggerRef.current = null;
+            st.kill();
           };
         }
       );
@@ -265,157 +83,249 @@ export default function DoctorShowcase({ heading, body, ctaLabel, ctaHref }) {
     { scope: sectionRef, dependencies: [total] }
   );
 
-  function jumpToProfile(idx) {
-    setActive(idx);
-    const st = pinTriggerRef.current;
-    if (st) {
-      const targetProgress = idx === 0 ? 0.02 : idx === 1 ? 0.5 : 0.96;
+  if (!current) return null;
+
+  function selectProfile(targetIdx) {
+    const safeIdx = ((targetIdx % total) + total) % total;
+    setActive(safeIdx);
+
+    // Keep desktop scroll position synchronized when user clicks a tab/arrow
+    const st = triggerRef.current;
+    if (st && st.isActive && total > 1) {
+      const targetProgress = (safeIdx + 0.15) / total;
       const targetY = st.start + (st.end - st.start) * targetProgress;
-      window.scrollTo({ top: targetY, behavior: "smooth" });
+      window.scrollTo({
+        top: targetY,
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
     }
   }
 
   return (
     <section
       ref={sectionRef}
-      aria-labelledby="doctors-india-heading"
-      className="border-b border-[#EAEAEA] bg-[#FFF8F5] py-16 md:py-28"
+      aria-labelledby={showHeader ? "doctors-india-heading" : undefined}
+      aria-label={!showHeader ? "Featured clinical team profiles" : undefined}
+      className={`border-b border-[#EAEAEA] ${sectionBg}`}
     >
-      <div className="rc-container">
-        {/* Section Header (GSAP staggered entrance) */}
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
-          <div className="lg:col-span-6">
-            <div className="doc-section-intro">
-              <Eyebrow>Clinical Accountability</Eyebrow>
-            </div>
-            <h2
-              id="doctors-india-heading"
-              className="doc-section-intro mt-4 font-display text-3xl font-extrabold leading-[1.05] tracking-tight text-[#171717] sm:text-5xl lg:text-[56px]"
-            >
-              {heading}
-            </h2>
-            <span
-              aria-hidden="true"
-              className="doc-section-rule mt-6 block h-[3px] w-20 origin-left rounded-full bg-[#E30A17]"
-            />
-          </div>
-
-          <div className="lg:col-span-6">
-            <p className="doc-section-intro max-w-xl text-base leading-relaxed text-[#686868] sm:text-lg">
-              {body}
-            </p>
-            <div className="doc-section-intro mt-7">
-              <Link
-                href={ctaHref}
-                className="inline-flex items-center gap-2 rounded-full bg-[#171717] px-7 py-4 text-sm font-semibold text-white transition-colors hover:bg-[#E30A17] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17] focus-visible:ring-offset-2"
-              >
-                {ctaLabel}
-                <ArrowRight aria-hidden="true" className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        {/* Desktop Pinned 3-Profile Showcase (hidden on <1024px AND hidden under prefers-reduced-motion) */}
-        <div className="mt-12">
-          <div
-            ref={frameRef}
-            className="hidden overflow-hidden rounded-[36px] border border-[#EAEAEA] bg-white shadow-[0_40px_90px_-50px_rgba(23,23,23,0.45)] lg:grid lg:h-[min(640px,calc(100vh-140px))] lg:grid-cols-12 motion-reduce:hidden"
-          >
-            {/* Left Dominant Portrait Stage */}
-            <div className="relative col-span-6 overflow-hidden bg-[#171717]">
-              {profiles.map((p, i) => (
-                <div
-                  key={p.id}
-                  aria-hidden={i !== active}
-                  className="doc-portrait-slide absolute inset-0"
-                >
-                  <Portrait profile={p} />
+      <div
+        ref={pinRef}
+        className="py-10 md:py-12 lg:flex lg:min-h-[calc(100svh-80px)] lg:items-center lg:py-10"
+      >
+        <div className="rc-container w-full">
+          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-10">
+            {/* Left Editorial Column: Heading, Active Profile Details & Navigation */}
+            <div className="lg:col-span-6">
+              {showHeader && (
+                <div>
+                  <Eyebrow>{eyebrow}</Eyebrow>
+                  <h2
+                    id="doctors-india-heading"
+                    className="mt-2 font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-[#171717] sm:text-4xl lg:text-[36px]"
+                  >
+                    {heading}
+                  </h2>
+                  <RedLine delay={0.1} className="mt-2.5 w-14" />
+                  <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-[#525252]">
+                    {body}
+                  </p>
                 </div>
-              ))}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-1/3 bg-gradient-to-t from-[#171717]/80 via-[#171717]/20 to-transparent"
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-6 left-8 z-10 font-display text-[96px] font-extrabold leading-none text-white/15"
-              >
-                {String(active + 1).padStart(2, "0")}
-              </span>
-            </div>
+              )}
 
-            {/* Right Profile Details + Scrubbed Red Progress Rail */}
-            <div className="col-span-6 flex gap-8 p-10 xl:p-12">
-              <div className="relative w-1 shrink-0 self-stretch rounded-full bg-[#EAEAEA]">
-                <span
-                  ref={progressRef}
-                  aria-hidden="true"
-                  className="absolute inset-0 origin-top rounded-full bg-[#E30A17]"
-                />
+              {/* Compact Profile Selector + Progress Rail */}
+              {total > 1 && (
+                <div className={showHeader ? "mt-4" : ""}>
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div
+                      role="tablist"
+                      aria-label="Select clinician profile"
+                      className="flex items-center gap-2"
+                    >
+                      {profiles.map((profile, idx) => {
+                        const isSelected = idx === active;
+                        return (
+                          <button
+                            key={profile.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={isSelected}
+                            onClick={() => selectProfile(idx)}
+                            className={`rounded-full px-3.5 py-1.5 text-xs font-extrabold tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17] focus-visible:ring-offset-2 ${
+                              isSelected
+                                ? "bg-[#E30A17] text-white"
+                                : "border border-[#EAEAEA] bg-white text-[#525252] hover:border-[#171717]/30 hover:text-[#171717]"
+                            }`}
+                          >
+                            0{idx + 1}
+                          </button>
+                        );
+                      })}
+                      <span className="ml-2 font-display text-xs font-bold tracking-[0.18em] text-[#686868]">
+                        {String(active + 1).padStart(2, "0")} /{" "}
+                        {String(total).padStart(2, "0")}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        aria-label="Previous clinician profile"
+                        onClick={() => selectProfile(active - 1)}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#171717]/15 bg-white text-[#171717] transition-colors hover:border-[#E30A17] hover:text-[#E30A17] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17]"
+                      >
+                        <ChevronLeft aria-hidden="true" className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label="Next clinician profile"
+                        onClick={() => selectProfile(active + 1)}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#171717]/15 bg-white text-[#171717] transition-colors hover:border-[#E30A17] hover:text-[#E30A17] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17]"
+                      >
+                        <ChevronRight aria-hidden="true" className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Slim single progress track */}
+                  <div
+                    aria-hidden="true"
+                    className="relative mt-3.5 h-[2px] w-full overflow-hidden rounded-full bg-[#EAEAEA]"
+                  >
+                    <span
+                      className="absolute inset-y-0 left-0 rounded-full bg-[#E30A17] transition-[width] duration-500 ease-out"
+                      style={{ width: `${((active + 1) / total) * 100}%` }}
+                    />
+                  </div>
+                </div>
+              )}
+
+              {/* Active Profile Details — elevated editorial card with fixed min-height */}
+              <div className="mt-4 min-h-[200px] overflow-hidden rounded-2xl border border-[#EAEAEA] bg-white shadow-[0_18px_44px_-30px_rgba(23,23,23,0.16)]">
+                <div className="p-4 sm:p-5">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={current.id}
+                      initial={
+                        prefersReducedMotion ? false : { opacity: 0, y: 8 }
+                      }
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={
+                        prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6 }
+                      }
+                      transition={{
+                        duration: prefersReducedMotion ? 0.01 : 0.24,
+                        ease: EASE,
+                      }}
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h3 className="font-display text-lg font-extrabold text-[#171717] sm:text-xl">
+                          {current.name}
+                        </h3>
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E30A17]/20 bg-[#FFF8F5] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#B90812]">
+                          <span
+                            aria-hidden="true"
+                            className="h-1.5 w-1.5 rounded-full bg-[#E30A17]"
+                          />
+                          {current.isPlaceholder
+                            ? "Details verified at consultation"
+                            : "Verified clinician profile"}
+                        </span>
+                      </div>
+
+                      <dl className="mt-3 divide-y divide-[#F0ECEA] border-t border-[#F0ECEA]">
+                        {DOCTOR_FIELD_LABELS.filter(([key]) =>
+                          Boolean(current[key])
+                        ).map(([key, label]) => (
+                          <div
+                            key={key}
+                            className="grid grid-cols-1 gap-0.5 py-2 sm:grid-cols-[150px_1fr] sm:gap-4"
+                          >
+                            <dt className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#686868]">
+                              {label}
+                            </dt>
+                            <dd className="text-sm leading-snug text-[#171717]">
+                              {current[key]}
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+
+                      {current.profileUrl && !current.isPlaceholder && (
+                        <div className="mt-2.5">
+                          <Link
+                            href={current.profileUrl}
+                            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E30A17] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17]"
+                          >
+                            <span>View Clinician Profile</span>
+                            <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+                          </Link>
+                        </div>
+                      )}
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
               </div>
 
-              <div className="flex min-w-0 flex-1 flex-col justify-between">
-                <div className="relative flex-1">
-                  {profiles.map((p, i) => (
-                    <div
-                      key={p.id}
-                      aria-hidden={i !== active}
-                      className="doc-detail-slide absolute inset-0"
+              {ctaLabel && ctaHref && (
+                <div className="mt-4">
+                  <Link
+                    href={ctaHref}
+                    className="group inline-flex items-center gap-2 rounded-full bg-[#E30A17] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_24px_-10px_rgba(227,10,23,0.6)] transition-colors hover:bg-[#B90812] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171717] focus-visible:ring-offset-2"
+                  >
+                    <span>{ctaLabel}</span>
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                    />
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            {/* Right Column: Balanced Editorial Clinical Portrait */}
+            <div className="lg:col-span-6">
+              <div className="overflow-hidden rounded-2xl border border-[#EAEAEA] bg-[#FAF6F4] shadow-[0_24px_56px_-36px_rgba(23,23,23,0.22)]">
+                <div className="relative aspect-[4/3.4] w-full overflow-hidden lg:aspect-[5/4.1] lg:max-h-[min(420px,52svh)]">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={current.id}
+                      initial={
+                        prefersReducedMotion
+                          ? false
+                          : { opacity: 0.3, scale: 1.02 }
+                      }
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0.3 }}
+                      transition={{
+                        duration: prefersReducedMotion ? 0.01 : 0.34,
+                        ease: EASE,
+                      }}
+                      className="relative h-full w-full"
                     >
-                      <ProfileDetails profile={p} index={i} total={total} />
-                    </div>
-                  ))}
+                      <Image
+                        src={current.portrait}
+                        alt={current.portraitAlt || current.name}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 48vw"
+                        className="object-cover object-top"
+                      />
+                    </motion.div>
+                  </AnimatePresence>
                 </div>
 
-                {/* Chapter indicator & keyboard jump buttons */}
-                <div className="relative z-20 mt-6 flex items-center justify-between border-t border-[#EAEAEA] pt-5">
-                  <div
-                    role="group"
-                    aria-label="Jump to clinician profile"
-                    className="flex gap-2"
-                  >
-                    {profiles.map((p, i) => (
-                      <button
-                        key={p.id}
-                        type="button"
-                        onClick={() => jumpToProfile(i)}
-                        aria-pressed={i === active}
-                        aria-label={`Show profile 0${i + 1}: ${p.name}`}
-                        className={`h-10 min-w-10 rounded-full px-3 text-xs font-extrabold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17] focus-visible:ring-offset-2 ${
-                          i === active
-                            ? "bg-[#E30A17] text-white"
-                            : "bg-[#FFF8F5] text-[#171717] hover:bg-[#171717] hover:text-white"
-                        }`}
-                      >
-                        {String(i + 1).padStart(2, "0")}
-                      </button>
-                    ))}
-                  </div>
-                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#686868]">
-                    Scroll to explore
+                {/* Clean light editorial caption footer — never obscures portrait faces */}
+                <div className="flex items-center justify-between gap-4 border-t border-[#EAEAEA] bg-white px-5 py-3.5">
+                  <p className="font-display text-sm font-bold text-[#171717]">
+                    {current.name}
+                  </p>
+                  <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#E30A17]">
+                    Profile {String(active + 1).padStart(2, "0")} of{" "}
+                    {String(total).padStart(2, "0")}
                   </span>
                 </div>
               </div>
             </div>
           </div>
-
-          {/* Mobile/Tablet (<1024px) AND prefers-reduced-motion fallback: all 3 profiles immediately accessible */}
-          <ol className="space-y-6 lg:hidden lg:motion-reduce:grid lg:motion-reduce:grid-cols-3 lg:motion-reduce:gap-6 lg:motion-reduce:space-y-0">
-            {profiles.map((p, i) => (
-              <li
-                key={p.id}
-                className="overflow-hidden rounded-[28px] border border-[#EAEAEA] bg-white"
-              >
-                <div className="relative aspect-[4/3] bg-[#171717]">
-                  <Portrait profile={p} />
-                </div>
-                <div className="p-6">
-                  <ProfileDetails profile={p} index={i} total={total} />
-                </div>
-              </li>
-            ))}
-          </ol>
         </div>
       </div>
     </section>

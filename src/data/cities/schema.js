@@ -5,53 +5,15 @@
  * emitting unverified NAP, ratings, prices, hours, or clinician entities.
  */
 
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+
 export function buildCityMetadata(city) {
-  return {
+  return buildPageMetadata({
     title: city.seo.title,
     description: city.seo.description,
-    alternates: {
-      canonical: city.seo.canonicalUrl,
-    },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-        "max-video-preview": -1,
-      },
-    },
-    openGraph: {
-      locale: "en_IN",
-      type: "website",
-      title: city.seo.title,
-      description: city.seo.description,
-      url: city.seo.canonicalUrl,
-      siteName: "Ryan Clinic",
-      images: [
-        {
-          url: "/images/clinic/og-hair-transplant.jpg",
-          width: 1200,
-          height: 630,
-          type: "image/jpeg",
-          alt: `Ryan Clinic ${city.cityName} hair restoration clinic`,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: city.seo.title,
-      description: city.seo.description,
-      images: [
-        {
-          url: "/images/clinic/og-hair-transplant.jpg",
-          alt: `Ryan Clinic ${city.cityName} hair restoration clinic`,
-        },
-      ],
-    },
-  };
+    canonicalPath: city.seo.canonicalUrl,
+    ogImageAlt: `Ryan Clinic ${city.cityName} hair restoration clinic`,
+  });
 }
 
 export function buildCityJsonLd(city) {
@@ -62,17 +24,17 @@ export function buildCityJsonLd(city) {
     "@graph": [
       {
         "@type": "MedicalOrganization",
-        "@id": "https://ryanclinic.com/#organization",
+        "@id": "https://www.ryanclinic.com/#organization",
         name: "Ryan Clinic",
-        url: "https://ryanclinic.com",
+        url: "https://www.ryanclinic.com",
       },
       {
         "@type": "WebSite",
-        "@id": "https://ryanclinic.com/#website",
-        url: "https://ryanclinic.com",
+        "@id": "https://www.ryanclinic.com/#website",
+        url: "https://www.ryanclinic.com",
         name: "Ryan Clinic",
         publisher: {
-          "@id": "https://ryanclinic.com/#organization",
+          "@id": "https://www.ryanclinic.com/#organization",
         },
         inLanguage: "en-IN",
       },
@@ -82,7 +44,7 @@ export function buildCityJsonLd(city) {
         name: "Ryan Clinic",
         url: pageUrl,
         parentOrganization: {
-          "@id": "https://ryanclinic.com/#organization",
+          "@id": "https://www.ryanclinic.com/#organization",
         },
         areaServed: {
           "@type": "City",
@@ -111,10 +73,10 @@ export function buildCityJsonLd(city) {
         description: city.seo.description,
         inLanguage: "en-IN",
         isPartOf: {
-          "@id": "https://ryanclinic.com/#website",
+          "@id": "https://www.ryanclinic.com/#website",
         },
         publisher: {
-          "@id": "https://ryanclinic.com/#organization",
+          "@id": "https://www.ryanclinic.com/#organization",
         },
         mainEntity: {
           "@id": `${pageUrl}#service`,
@@ -126,24 +88,13 @@ export function buildCityJsonLd(city) {
           "@id": `${pageUrl}#breadcrumb`,
         },
       },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${pageUrl}#breadcrumb`,
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: "https://ryanclinic.com",
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: city.seo.primaryKeyword,
-            item: pageUrl,
-          },
+      buildBreadcrumbJsonLd(
+        [
+          { name: "Home", path: "/" },
+          { name: city.seo.primaryKeyword, path: pageUrl },
         ],
-      },
+        `${pageUrl}#breadcrumb`
+      ),
     ],
   };
 

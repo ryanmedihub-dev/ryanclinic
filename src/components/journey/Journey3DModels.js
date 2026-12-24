@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { useGLTF, useTexture } from "@react-three/drei";
 
@@ -35,28 +35,28 @@ function createHairStreakTexture() {
 
   // Base smooth vertical hair density gradient (top y=0 is v=1 dense; bottom y=256 is v=0 transparent)
   const baseGrad = ctx.createLinearGradient(0, 0, 0, size);
-  baseGrad.addColorStop(0.0, "rgba(25, 20, 17, 0.98)");
-  baseGrad.addColorStop(0.58, "rgba(27, 21, 18, 0.96)");
-  baseGrad.addColorStop(0.76, "rgba(30, 23, 19, 0.62)");
-  baseGrad.addColorStop(0.88, "rgba(32, 24, 20, 0.14)");
-  baseGrad.addColorStop(0.95, "rgba(32, 24, 20, 0.0)");
+  baseGrad.addColorStop(0.0, "rgba(25, 20, 17, 0.96)");
+  baseGrad.addColorStop(0.48, "rgba(27, 21, 18, 0.90)");
+  baseGrad.addColorStop(0.68, "rgba(30, 23, 19, 0.42)");
+  baseGrad.addColorStop(0.84, "rgba(32, 24, 20, 0.08)");
+  baseGrad.addColorStop(0.93, "rgba(32, 24, 20, 0.0)");
   baseGrad.addColorStop(1.0, "rgba(32, 24, 20, 0.0)");
   ctx.fillStyle = baseGrad;
   ctx.fillRect(0, 0, size, size);
 
   const rand = createSeededRandom(7731);
 
-  // Fine organic feathered hairline wisps along the transition zone (y = 140..238)
-  for (let i = 0; i < 620; i++) {
+  // Fine organic feathered hairline micro-wisps along the transition zone (natural staggered density)
+  for (let i = 0; i < 680; i++) {
     const x = rand() * size;
-    const tipY = 185 + rand() * 52; // feathered staggered hairline tips, safely above y=256 (v=0)
-    const rootY = tipY - (26 + rand() * 58);
-    const shade = Math.floor(16 + rand() * 24);
-    ctx.strokeStyle = `rgba(${shade + 8}, ${shade + 4}, ${shade}, ${0.35 + rand() * 0.5})`;
-    ctx.lineWidth = 0.7 + rand() * 1.1;
+    const tipY = 162 + rand() * 72; // staggered soft hairline fade
+    const rootY = tipY - (28 + rand() * 64);
+    const shade = Math.floor(18 + rand() * 24);
+    ctx.strokeStyle = `rgba(${shade + 8}, ${shade + 4}, ${shade}, ${0.22 + rand() * 0.42})`;
+    ctx.lineWidth = 0.6 + rand() * 0.95;
     ctx.beginPath();
     ctx.moveTo(x, rootY);
-    ctx.lineTo(x + (rand() - 0.5) * 2.8, tipY);
+    ctx.lineTo(x + (rand() - 0.5) * 3.6, tipY);
     ctx.stroke();
   }
 
@@ -92,10 +92,11 @@ const FACIAL_CX = -0.1;
 function anatomicalHairlineY(x) {
   const dx = x - FACIAL_CX;
   const absDx = Math.abs(dx);
-  const temporalSweep = 0.24 * Math.pow(absDx / 1.52, 2.05);
-  const subtlePeak = -0.045 * Math.exp(-(dx * dx) / 0.14);
-  const microWave = 0.014 * Math.sin(dx * 5.2);
-  return 2.52 + temporalSweep + subtlePeak + microWave;
+  // Natural adult male hairline with soft central contour and gentle temple recession
+  const temporalSweep = 0.34 * Math.pow(absDx / 1.48, 2.15);
+  const subtlePeak = -0.065 * Math.exp(-(dx * dx) / 0.16);
+  const microWave = 0.012 * Math.sin(dx * 5.6);
+  return 2.54 + temporalSweep + subtlePeak + microWave;
 }
 
 /**
@@ -277,9 +278,9 @@ export function usePatientScalpData(headGeometry, isMobile) {
     const guideCurve = new THREE.CatmullRomCurve3(laplacianSmooth(rawGuide, 5));
     const guideTubeGeom = new THREE.TubeGeometry(guideCurve, 72, 0.0085, 6, false);
 
-    // 2. Conformal Scalp Hair Volume Caps (Donor + Recipient)
-    const donorCapGeom = buildConformalScalpCap(headGeometry, "donor", 0.065);
-    const recipientCapGeom = buildConformalScalpCap(headGeometry, "recipient", 0.082);
+    // 2. Conformal Scalp Hair Volume Caps (Donor + Recipient) — tight natural scalp hug
+    const donorCapGeom = buildConformalScalpCap(headGeometry, "donor", 0.026);
+    const recipientCapGeom = buildConformalScalpCap(headGeometry, "recipient", 0.038);
     const hairTexture = createHairStreakTexture();
 
     // 3. Fine Outer Hair Strands + Donor Extraction Highlight Dots
@@ -348,17 +349,18 @@ export function usePatientScalpData(headGeometry, isMobile) {
 
         const n = new THREE.Vector3(v.nx, v.ny, v.nz).normalize();
         if (cfg.flow === "donor") {
-          tangent.set((v.x - FACIAL_CX) * 0.08, -0.92, v.z * 0.1).normalize();
-          dir.copy(n).multiplyScalar(0.16).addScaledVector(tangent, 0.84).normalize();
+          // Hug the rear & temporal scalp closely (zero stray silhouette spikes behind ears)
+          tangent.set((v.x - FACIAL_CX) * 0.04, -0.96, v.z * 0.08).normalize();
+          dir.copy(n).multiplyScalar(0.08).addScaledVector(tangent, 0.92).normalize();
         } else if (cfg.flow === "graft") {
           tangent.set(0.12, 0.25, 0.7).normalize();
           dir.copy(n).multiplyScalar(0.55).addScaledVector(tangent, 0.45).normalize();
         } else {
           // Natural side-swept & slightly lifted frontal hairline -> smooth crown blend
           const sweepX = 0.24 + (rand() - 0.5) * 0.16;
-          const sweepZ = v.z > 0.45 ? -0.68 : -0.84;
-          tangent.set(sweepX, 0.18 + (rand() - 0.5) * 0.1, sweepZ).normalize();
-          dir.copy(n).multiplyScalar(0.2).addScaledVector(tangent, 0.8).normalize();
+          const sweepZ = v.z > 0.45 ? -0.72 : -0.86;
+          tangent.set(sweepX, 0.14 + (rand() - 0.5) * 0.08, sweepZ).normalize();
+          dir.copy(n).multiplyScalar(0.15).addScaledVector(tangent, 0.85).normalize();
         }
 
         // Natural hairline feathering: finer, shorter baby strands near front hairline; fuller mid-scalp
@@ -384,7 +386,7 @@ export function usePatientScalpData(headGeometry, isMobile) {
     const donorStrands = sampleFineStrands(
       donorCandidates,
       Math.round(1450 * density),
-      { flow: "donor", minLen: 0.22, maxLen: 0.36, minThick: 0.0085, maxThick: 0.013, jitter: 0.08, rootLift: 0.02 }
+      { flow: "donor", minLen: 0.16, maxLen: 0.26, minThick: 0.008, maxThick: 0.012, jitter: 0.07, rootLift: 0.012 }
     );
 
     const graftStrands = sampleFineStrands(
@@ -668,9 +670,12 @@ export function PrpVialModel({ groupRef }) {
 }
 
 /**
- * Generates a realistic human eyeball texture (warm natural ivory sclera with subtle
- * corner warmth & upper-eyelid ambient shadow, dark limbal ring, rich warm espresso-brown
- * iris with delicate radial crypt fibers, and crisp pupil).
+ * Generates a photorealistic adult human eyeball texture (512×256):
+ * - Warm natural ivory sclera with subtle peripheral shading and soft upper-eyelid ambient shadow
+ * - Dark anatomical limbal ring
+ * - Rich warm dark-hazel/espresso iris sized realistically (~40px radius) so the upper iris edge
+ *   tucks naturally under the opened upper eyelid (never startled/wide-eyed, never half-asleep)
+ * - Crisp pupil and subtle radial iris crypt fibers
  */
 function createHumanEyeTexture() {
   if (typeof document === "undefined") return null;
@@ -682,281 +687,134 @@ function createHumanEyeTexture() {
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;
 
-  // Natural warm-ivory sclera (never stark neon white)
   const scleraGrad = ctx.createLinearGradient(0, 0, 0, h);
-  scleraGrad.addColorStop(0.0, "#C9B9AF"); // subtle upper-eyelid AO shadow
-  scleraGrad.addColorStop(0.32, "#EFEAE4");
-  scleraGrad.addColorStop(0.68, "#F2EDE7");
-  scleraGrad.addColorStop(1.0, "#D9C9BF");
+  scleraGrad.addColorStop(0.0, "#BEB0A7");
+  scleraGrad.addColorStop(0.28, "#ECE6E0");
+  scleraGrad.addColorStop(0.72, "#F2EDE7");
+  scleraGrad.addColorStop(1.0, "#D6C6BC");
   ctx.fillStyle = scleraGrad;
   ctx.fillRect(0, 0, w, h);
 
-  // Subtle natural peripheral scleral softness
   const cx = w * 0.5;
   const cy = h * 0.5;
-  const cornerWarmth = ctx.createRadialGradient(cx, cy, 42, cx, cy, 170);
+  const cornerWarmth = ctx.createRadialGradient(cx, cy, 40, cx, cy, 175);
   cornerWarmth.addColorStop(0, "rgba(245, 240, 236, 0)");
-  cornerWarmth.addColorStop(0.75, "rgba(218, 178, 164, 0.18)");
-  cornerWarmth.addColorStop(1, "rgba(196, 146, 132, 0.34)");
+  cornerWarmth.addColorStop(0.72, "rgba(216, 174, 160, 0.22)");
+  cornerWarmth.addColorStop(1, "rgba(192, 140, 128, 0.4)");
   ctx.fillStyle = cornerWarmth;
   ctx.fillRect(0, 0, w, h);
 
-  // Dark limbal ring
-  const irisR = 46;
+  // Dark limbal ring (iris radius 36px on 512x256 sphere => ~11.5mm adult human iris on 24mm eyeball)
+  const irisR = 36;
   ctx.beginPath();
-  ctx.arc(cx, cy, irisR + 3, 0, Math.PI * 2);
-  ctx.fillStyle = "#1E1612";
+  ctx.arc(cx, cy, irisR + 2.8, 0, Math.PI * 2);
+  ctx.fillStyle = "#1B1410";
   ctx.fill();
 
-  // Rich warm dark-brown / hazel human iris base
-  const irisGrad = ctx.createRadialGradient(cx, cy, 10, cx, cy, irisR);
-  irisGrad.addColorStop(0.0, "#3D2618");
-  irisGrad.addColorStop(0.45, "#5A3822");
-  irisGrad.addColorStop(0.82, "#382215");
-  irisGrad.addColorStop(1.0, "#1D130E");
+  // Warm dark-brown / hazel human iris
+  const irisGrad = ctx.createRadialGradient(cx, cy, 8, cx, cy, irisR);
+  irisGrad.addColorStop(0.0, "#3A2316");
+  irisGrad.addColorStop(0.45, "#5C3A24");
+  irisGrad.addColorStop(0.82, "#392215");
+  irisGrad.addColorStop(1.0, "#1A110C");
   ctx.beginPath();
   ctx.arc(cx, cy, irisR, 0, Math.PI * 2);
   ctx.fillStyle = irisGrad;
   ctx.fill();
 
-  // Delicate radial iris crypt fibers
   const rand = createSeededRandom(5512);
   for (let i = 0; i < 140; i++) {
     const angle = (i / 140) * Math.PI * 2 + (rand() - 0.5) * 0.04;
-    const r0 = 15 + rand() * 5;
-    const r1 = irisR - 3 - rand() * 6;
+    const r0 = 13 + rand() * 4;
+    const r1 = irisR - 2.5 - rand() * 5;
     ctx.strokeStyle =
       i % 3 === 0
-        ? `rgba(148, 104, 66, ${0.22 + rand() * 0.25})`
-        : `rgba(42, 24, 15, ${0.3 + rand() * 0.35})`;
-    ctx.lineWidth = 0.8 + rand() * 1.1;
+        ? `rgba(154, 108, 68, ${0.24 + rand() * 0.25})`
+        : `rgba(38, 22, 14, ${0.32 + rand() * 0.34})`;
+    ctx.lineWidth = 0.8 + rand() * 1.0;
     ctx.beginPath();
     ctx.moveTo(cx + Math.cos(angle) * r0, cy + Math.sin(angle) * r0);
     ctx.lineTo(cx + Math.cos(angle) * r1, cy + Math.sin(angle) * r1);
     ctx.stroke();
   }
 
-  // Deep black pupil
+  // Crisp deep pupil
   ctx.beginPath();
-  ctx.arc(cx, cy, 17.5, 0, Math.PI * 2);
-  ctx.fillStyle = "#080707";
+  ctx.arc(cx, cy, 13.5, 0, Math.PI * 2);
+  ctx.fillStyle = "#060505";
   ctx.fill();
 
-  // Soft upper-eyelid cast shadow over top of iris for natural depth
-  const lidShadow = ctx.createLinearGradient(0, cy - irisR - 10, 0, cy - 6);
-  lidShadow.addColorStop(0, "rgba(28, 18, 14, 0.58)");
-  lidShadow.addColorStop(1, "rgba(28, 18, 14, 0)");
+  // Subtle realistic upper-eyelid ambient occlusion shadow across top 22% of sclera/iris
+  const lidShadow = ctx.createLinearGradient(0, cy - irisR - 18, 0, cy - 2);
+  lidShadow.addColorStop(0, "rgba(22, 14, 10, 0.58)");
+  lidShadow.addColorStop(0.55, "rgba(26, 16, 12, 0.24)");
+  lidShadow.addColorStop(1, "rgba(26, 16, 12, 0)");
   ctx.fillStyle = lidShadow;
-  ctx.fillRect(cx - irisR - 18, cy - irisR - 10, (irisR + 18) * 2, irisR + 6);
+  ctx.fillRect(cx - irisR - 36, cy - irisR - 18, (irisR + 36) * 2, irisR + 18);
 
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.needsUpdate = true;
-  return tex;
-}
-
-/**
- * Generates a natural curved almond orbital skin-frame mask (RGBA CanvasTexture):
- * - Crisp, anatomically proportioned almond eye opening (alpha = 0) revealing the living 3D eyeball
- * - Soft dark upper eyelash line & subtle lower-lid crease shadow
- * - Feathered warm skin perimeter fading seamlessly into LeePerrySmith's orbital skin
- */
-function createAlmondOrbitalFrameTexture() {
-  if (typeof document === "undefined") return null;
-  const w = 256;
-  const h = 160;
-  const canvas = document.createElement("canvas");
-  canvas.width = w;
-  canvas.height = h;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return null;
-
-  ctx.clearRect(0, 0, w, h);
-
-  // Soft feathered skin base closely matched to Map-COL.jpg warm-fair orbital skin tone
-  const skinGrad = ctx.createRadialGradient(w * 0.5, h * 0.48, 28, w * 0.5, h * 0.48, w * 0.42);
-  skinGrad.addColorStop(0.0, "rgba(214, 180, 165, 0.96)");
-  skinGrad.addColorStop(0.55, "rgba(216, 184, 170, 0.72)");
-  skinGrad.addColorStop(0.82, "rgba(216, 184, 170, 0.18)");
-  skinGrad.addColorStop(1.0, "rgba(216, 184, 170, 0.0)");
-  ctx.fillStyle = skinGrad;
-  ctx.fillRect(0, 0, w, h);
-
-  // Subtle realistic upper-eyelid fold crease above the aperture
-  ctx.strokeStyle = "rgba(148, 108, 94, 0.36)";
-  ctx.lineWidth = 3.2;
-  ctx.beginPath();
-  ctx.moveTo(w * 0.22, h * 0.44);
-  ctx.quadraticCurveTo(w * 0.5, h * 0.23, w * 0.78, h * 0.44);
-  ctx.stroke();
-
-  // Carve crisp natural almond eye aperture using destination-out
-  ctx.save();
-  ctx.globalCompositeOperation = "destination-out";
-  ctx.beginPath();
-  ctx.moveTo(w * 0.21, h * 0.53);
-  ctx.bezierCurveTo(w * 0.36, h * 0.31, w * 0.64, h * 0.31, w * 0.79, h * 0.51);
-  ctx.bezierCurveTo(w * 0.65, h * 0.67, w * 0.35, h * 0.68, w * 0.21, h * 0.53);
-  ctx.closePath();
-  ctx.fillStyle = "#000000";
-  ctx.fill();
-  ctx.restore();
-
-  // Soft natural upper eyelash line along top rim of almond opening
-  ctx.strokeStyle = "rgba(44, 30, 24, 0.85)";
-  ctx.lineWidth = 3.0;
-  ctx.lineCap = "round";
-  ctx.beginPath();
-  ctx.moveTo(w * 0.215, h * 0.525);
-  ctx.bezierCurveTo(w * 0.36, h * 0.315, w * 0.64, h * 0.315, w * 0.788, h * 0.51);
-  ctx.stroke();
-
-  // Very delicate lower lash margin
-  ctx.strokeStyle = "rgba(132, 96, 84, 0.34)";
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(w * 0.22, h * 0.535);
-  ctx.bezierCurveTo(w * 0.36, h * 0.67, w * 0.64, h * 0.665, w * 0.785, h * 0.515);
-  ctx.stroke();
-
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  tex.needsUpdate = true;
-  return tex;
-}
-
-/**
- * Living 3D Human Eye Pair + Curved Almond Orbital Frame & Moving Blinking Eyelids
- * Nestled flush inside the exact orbital sockets of RyanPatientHead.glb (y ~ 1.60):
- * - Crisp almond eye aperture with zero protruding spheres or double eyelids
- * - Warm natural sclera, dark-brown iris with radial fibers, and daylight corneal catchlights
- * - Subtle saccadic & pointer-responsive eye gaze
- * - Smooth upper-eyelid blink closure synced with face morph targets
- */
-export function LivingHumanEyes({
-  eyeLeftRef,
-  eyeRightRef,
-  upperLidLeftRef,
-  upperLidRightRef,
-  lowerLidLeftRef,
-  lowerLidRightRef,
-}) {
-  const { eyeTex, orbitalFrameTex } = useMemo(
-    () => ({
-      eyeTex: createHumanEyeTexture(),
-      orbitalFrameTex: createAlmondOrbitalFrameTexture(),
-    }),
-    []
+  // Natural corneal studio softbox catchlight (gives immediate human life & moisture depth)
+  const glintGrad = ctx.createRadialGradient(
+    cx + 10.5,
+    cy - 9.5,
+    0.5,
+    cx + 10.5,
+    cy - 9.5,
+    6.8
   );
+  glintGrad.addColorStop(0, "rgba(255, 253, 248, 0.94)");
+  glintGrad.addColorStop(0.45, "rgba(255, 250, 242, 0.58)");
+  glintGrad.addColorStop(1, "rgba(255, 250, 242, 0)");
+  ctx.fillStyle = glintGrad;
+  ctx.beginPath();
+  ctx.arc(cx + 10.5, cy - 9.5, 6.8, 0, Math.PI * 2);
+  ctx.fill();
 
-  // Curved subtle orbital patch geometry hugging the eye socket cleanly
-  const orbitalPatchGeom = useMemo(() => {
-    const g = new THREE.PlaneGeometry(0.62, 0.38, 12, 8);
-    const p = g.attributes.position;
-    for (let i = 0; i < p.count; i++) {
-      const px = p.getX(i);
-      const py = p.getY(i);
-      const curveZ = -0.22 * (px * px + py * py * 0.65);
-      p.setZ(i, curveZ);
-    }
-    g.computeVertexNormals();
-    return g;
-  }, []);
+  // Secondary subtle bounce catchlight on lower-left iris
+  ctx.fillStyle = "rgba(255, 248, 238, 0.34)";
+  ctx.beginPath();
+  ctx.arc(cx - 11, cy + 10, 2.4, 0, Math.PI * 2);
+  ctx.fill();
 
-  // Exact anatomical orbital socket centers aligned directly over the real palpebral crease
-  const eyes = useMemo(
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+/**
+ * Pure Anatomical 3D Human Eyeballs seated inside the real opened eye sockets
+ * of RyanPatientHead.glb (no fake flat masks or double eyelids — the head mesh's
+ * own sculpted 3D upper & lower eyelids frame both eyes naturally and close over
+ * them cleanly via the `eyeBlinkLeft` and `eyeBlinkRight` glTF 2.0 morph targets).
+ */
+export function AnatomicalHumanEyes({ eyeLeftRef, eyeRightRef }) {
+  const eyeTex = useMemo(() => createHumanEyeTexture(), []);
+
+  useEffect(() => {
+    return () => eyeTex?.dispose();
+  }, [eyeTex]);
+
+  // Exact verified built-in orbital socket centers of RyanPatientHead.glb (R = 0.262, zero poking)
+  const sockets = useMemo(
     () => [
-      {
-        key: "right",
-        pos: [-0.66, 1.615, 1.735],
-        eyeRef: eyeRightRef,
-        upperRef: upperLidRightRef,
-        lowerRef: lowerLidRightRef,
-        yawOffset: -0.14,
-        mirrorX: 1,
-      },
-      {
-        key: "left",
-        pos: [0.47, 1.605, 1.725],
-        eyeRef: eyeLeftRef,
-        upperRef: upperLidLeftRef,
-        lowerRef: lowerLidLeftRef,
-        yawOffset: 0.14,
-        mirrorX: -1,
-      },
+      { key: "right", pos: [-0.685, 1.692, 1.595], ref: eyeRightRef },
+      { key: "left", pos: [0.52, 1.688, 1.595], ref: eyeLeftRef },
     ],
-    [
-      eyeLeftRef,
-      eyeRightRef,
-      upperLidLeftRef,
-      upperLidRightRef,
-      lowerLidLeftRef,
-      lowerLidRightRef,
-    ]
+    [eyeLeftRef, eyeRightRef]
   );
 
   return (
     <group>
-      {eyes.map((eye) => (
-        <group
-          key={eye.key}
-          position={eye.pos}
-          rotation={[0.04, eye.yawOffset, 0]}
-        >
-          {/* Living 3D Eyeball tucked inside the orbital recess */}
-          <group ref={eye.eyeRef} position={[0, 0, -0.02]}>
-            <mesh rotation={[0, -Math.PI / 2, 0]} scale={[0.92, 0.88, 0.85]}>
-              <sphereGeometry args={[0.175, 28, 22]} />
-              <meshPhysicalMaterial
-                map={eyeTex}
-                roughness={0.14}
-                metalness={0.0}
-                clearcoat={1.0}
-                clearcoatRoughness={0.05}
-              />
-            </mesh>
-          </group>
-
-          {/* Moving Upper Eyelid Shutter (sweeps smoothly across eyeball inside almond frame on blinks) */}
-          <group ref={eye.upperRef} position={[0, 0, -0.01]} rotation={[-0.62, 0, 0]}>
-            <mesh scale={[0.95, 0.9, 0.88]}>
-              <sphereGeometry
-                args={[0.184, 24, 14, 0, Math.PI * 2, 0, Math.PI * 0.46]}
-              />
-              <meshStandardMaterial
-                color="#D3AFA0"
-                roughness={0.9}
-                metalness={0.0}
-              />
-            </mesh>
-          </group>
-
-          {/* Subtle Lower Eyelid Softening Rim (rises slightly during Chapters 08–09 smile) */}
-          <group ref={eye.lowerRef} position={[0, 0, -0.01]} rotation={[0.56, 0, 0]}>
-            <mesh rotation={[Math.PI, 0, 0]} scale={[0.95, 0.9, 0.88]}>
-              <sphereGeometry
-                args={[0.183, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.4]}
-              />
-              <meshStandardMaterial
-                color="#D6B4A5"
-                roughness={0.9}
-                metalness={0.0}
-              />
-            </mesh>
-          </group>
-
-          {/* Feathered Curved Almond Orbital Skin Frame (blends seamlessly into face mesh) */}
-          <mesh
-            geometry={orbitalPatchGeom}
-            position={[0, 0.005, 0.148]}
-            scale={[eye.mirrorX, 1, 1]}
-          >
-            <meshStandardMaterial
-              map={orbitalFrameTex}
-              roughness={0.92}
+      {sockets.map((socket) => (
+        <group key={socket.key} position={socket.pos} ref={socket.ref}>
+          <mesh rotation={[0, -Math.PI / 2, 0]}>
+            <sphereGeometry args={[0.262, 32, 24]} />
+            <meshPhysicalMaterial
+              map={eyeTex}
+              roughness={0.1}
               metalness={0.0}
-              transparent
-              depthWrite={false}
+              clearcoat={1.0}
+              clearcoatRoughness={0.03}
             />
           </mesh>
         </group>
@@ -967,7 +825,7 @@ export function LivingHumanEyes({
 
 /**
  * Converts LeePerrySmith's specular map (Map-SPEC.jpg) into an authentic velvety matte
- * human skin roughness map (range 0.72–0.94) so forehead, nose, cheeks, and chin never
+ * human skin roughness map (range 0.74–0.94) so forehead, nose, cheeks, and chin never
  * exhibit plastic/oily specular hot spots under bright daylight studio lighting.
  */
 function buildMatteSkinRoughnessTexture(specTex) {
@@ -984,7 +842,6 @@ function buildMatteSkinRoughnessTexture(specTex) {
   const imgData = ctx.getImageData(0, 0, size, size);
   const d = imgData.data;
   for (let i = 0; i < d.length; i += 4) {
-    // Invert specular (0..255) -> soft matte human skin roughness (188..242 => 0.74..0.95)
     const specNorm = d[i] / 255;
     const roughByte = Math.round((0.94 - specNorm * 0.19) * 255);
     d[i] = roughByte;
@@ -1000,15 +857,15 @@ function buildMatteSkinRoughnessTexture(specTex) {
 }
 
 /**
- * Reusable GLTF loader hook for RyanPatientHead.glb (CC BY 3.0 head scan with
- * 6 baked glTF 2.0 facial morph targets: eyeBlinkLeft, eyeBlinkRight,
- * browConcern, browLift, mouthSmile, cheekSquint) + calibrated matte PBR skin textures.
+ * Reusable GLTF loader hook for RyanPatientHead.glb (CC BY 3.0 head scan adapted
+ * with real opened anatomical eye sockets & 9 ARKit-named glTF 2.0 facial morph targets)
+ * + refined clean-lid skin albedo and matte PBR skin maps.
  */
 export function usePatientHeadAssets() {
   const gltf = useGLTF("/models/journey/RyanPatientHead.glb");
   const textures = useTexture(
     {
-      map: "/models/journey/Map-COL.jpg",
+      map: "/models/journey/Map-COL-RealEyes.jpg",
       normalMap: "/models/journey/Infinite-Level_02_Tangent_SmoothUV.jpg",
       specMap: "/models/journey/Map-SPEC.jpg",
     },

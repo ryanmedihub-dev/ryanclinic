@@ -1,13 +1,13 @@
 "use client";
 
-import { Suspense, useEffect, useMemo, useRef } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { ContactShadows } from "@react-three/drei";
 import {
+  AnatomicalHumanEyes,
   ChoiImplanterPen,
   FueHarvestingInstrument,
-  LivingHumanEyes,
   MagnifiedFollicleModel,
   PrpVialModel,
   updateStrandMesh,
@@ -18,12 +18,11 @@ import {
   createFeatheredScalpHairMaterial,
   createHairlineLaserMaterial,
   createLightStudioCycloramaMaterial,
-  createVolumetricParticlesMaterial,
+  createMultiDepthParticlesMaterial,
 } from "@/components/journey/JourneyShaders";
 
 /**
  * Light-Theme Studio Cyclorama Backdrop Plane (GLSL Shader #0)
- * Provides soft architectural studio ivory/alabaster depth behind the patient.
  */
 function LightStudioBackdrop({ journeyStateRef, pointerRef }) {
   const meshRef = useRef(null);
@@ -38,6 +37,7 @@ function LightStudioBackdrop({ journeyStateRef, pointerRef }) {
     if (!mat?.uniforms) return;
     mat.uniforms.uPointer.value.set(pointerRef.current.x, pointerRef.current.y);
     mat.uniforms.uPrpGlow.value = journeyStateRef.current.prpVis;
+    mat.uniforms.uBrightness.value = journeyStateRef.current.studioBrightness || 0;
   });
 
   return (
@@ -48,38 +48,111 @@ function LightStudioBackdrop({ journeyStateRef, pointerRef }) {
   );
 }
 
-/**
- * GPU-driven light-theme volumetric studio & golden PRP plasma motes (GLSL Shader #3).
- */
-function VolumetricStudioParticles({ isMobile, journeyStateRef, pointerRef }) {
-  const materialRef = useRef(null);
-  const count = isMobile ? 24 : 58;
+function buildParticleFieldGeometry(count) {
+  const geom = new THREE.BufferGeometry();
+  const positions = new Float32Array(count * 3);
+  const seeds = new Float32Array(count);
+  const scales = new Float32Array(count);
+  const opacities = new Float32Array(count);
+  const layers = new Float32Array(count);
+  const colors = new Float32Array(count * 3);
 
-  const { geometry, shaderMaterial } = useMemo(() => {
-    const geom = new THREE.BufferGeometry();
-    const positions = new Float32Array(count * 3);
-    const seeds = new Float32Array(count);
-    const scales = new Float32Array(count);
+  let seed = 20261224;
+  const rand = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
 
-    let seed = 918273;
-    const rand = () => {
-      seed = (seed * 1664525 + 1013904223) >>> 0;
-      return seed / 4294967296;
-    };
+  // Restrained premium white-theme palette
+  const palette = [
+    new THREE.Color("#B4B9C2"), // light silver
+    new THREE.Color("#C2B6A8"), // warm studio neutral
+    new THREE.Color("#959AA3"), // soft architectural grey
+    new THREE.Color("#D80915"), // restrained Ryan Clinic red pinpoint
+    new THREE.Color("#C69B42"), // occasional muted champagne
+  ];
 
-    for (let i = 0; i < count; i++) {
-      positions[i * 3] = (rand() - 0.5) * 14.5;
-      positions[i * 3 + 1] = (rand() - 0.5) * 8.5 + 0.6;
-      positions[i * 3 + 2] = (rand() - 0.5) * 6.5 - 2.0;
-      seeds[i] = rand();
-      scales[i] = 0.55 + rand() * 0.9;
+  for (let i = 0; i < count; i++) {
+    // Assign depth layer: 0 = background (45%), 0.5 = mid orbital (40%), 1.0 = foreground (15%)
+    const rLayer = rand();
+    const layer = rLayer < 0.45 ? 0.0 : rLayer < 0.85 ? 0.5 : 1.0;
+    layers[i] = layer;
+
+    // Distribute in 3D depth shell strictly clear of the patient's face across all chapters (headX in [-2.0, +2.0])
+    const theta = rand() * Math.PI * 2;
+    let x;
+    let y;
+    let z;
+    if (layer === 1.0) {
+      // Foreground bokeh particles stay strictly in the far outer periphery (|x| >= 4.4) so they NEVER cross the face
+      const side = rand() < 0.5 ? -1 : 1;
+      x = side * (4.4 + rand() * 3.4);
+      y = (rand() - 0.45) * 7.6;
+      z = 2.0 + rand() * 2.2;
+    } else if (layer === 0.5) {
+      // Mid-ground orbital particles stay behind the front facial plane (z <= -1.2) or wide on the sides
+      const radius = 3.2 + rand() * 4.8;
+      x = Math.cos(theta) * radius;
+      y = (rand() - 0.46) * 8.2;
+      z = Math.abs(x) < 3.6 ? -1.4 - rand() * 2.6 : -1.8 + Math.sin(theta) * 2.4;
+    } else {
+      // Deep atmospheric background layer strictly behind the patient
+      const radius = 2.0 + rand() * 6.2;
+      x = Math.cos(theta) * radius;
+      y = (rand() - 0.46) * 8.4;
+      z = -3.8 - rand() * 5.0;
     }
 
-    geom.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-    geom.setAttribute("aSeed", new THREE.BufferAttribute(seeds, 1));
-    geom.setAttribute("aScale", new THREE.BufferAttribute(scales, 1));
+    positions[i * 3] = x;
+    positions[i * 3 + 1] = y;
+    positions[i * 3 + 2] = z;
+    seeds[i] = rand();
 
-    const mat = createVolumetricParticlesMaterial({ isMobile });
+    // Palette weighting: 35% silver, 30% warm stone, 20% soft grey, 10% crimson pinpoint, 5% champagne
+    const pc = rand();
+    const cIdx =
+      pc < 0.35 ? 0 : pc < 0.65 ? 1 : pc < 0.85 ? 2 : pc < 0.95 ? 3 : 4;
+    const col = palette[cIdx];
+    colors[i * 3] = col.r;
+    colors[i * 3 + 1] = col.g;
+    colors[i * 3 + 2] = col.b;
+
+    // Keep crimson pinpoints crisp & small; foreground particles softly diffused
+    const isCrimson = cIdx === 3;
+    scales[i] = isCrimson
+      ? 0.42 + rand() * 0.38
+      : (0.45 + rand() * 0.85) * (layer === 1.0 ? 1.15 : 0.85);
+    opacities[i] = isCrimson
+      ? 0.34 + rand() * 0.22
+      : layer === 1.0
+        ? 0.16 + rand() * 0.14
+        : 0.22 + rand() * 0.22;
+  }
+
+  geom.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+  geom.setAttribute("aSeed", new THREE.BufferAttribute(seeds, 1));
+  geom.setAttribute("aScale", new THREE.BufferAttribute(scales, 1));
+  geom.setAttribute("aOpacity", new THREE.BufferAttribute(opacities, 1));
+  geom.setAttribute("aLayer", new THREE.BufferAttribute(layers, 1));
+  geom.setAttribute("aColor", new THREE.BufferAttribute(colors, 3));
+
+  return geom;
+}
+
+/**
+ * Premium Multi-Depth Interactive 3D Particle Environment (GLSL Shader #3).
+ * Single GPU draw call with foreground, mid-ground orbital, and background depth layers,
+ * restrained Ryan Clinic palette (silver, soft grey, warm neutral, crimson pinpoint, muted champagne),
+ * toroidal facial exclusion zone (never crosses eyes/mouth), and smooth desktop pointer displacement.
+ */
+function PremiumMultiDepthParticles({ isMobile, journeyStateRef, pointerRef }) {
+  const materialRef = useRef(null);
+  const dampedPtrRef = useRef({ x: 0, y: 0 });
+  const count = isMobile ? 84 : 210;
+
+  const { geometry, shaderMaterial } = useMemo(() => {
+    const geom = buildParticleFieldGeometry(count);
+    const mat = createMultiDepthParticlesMaterial({ isMobile });
     return { geometry: geom, shaderMaterial: mat };
   }, [count, isMobile]);
 
@@ -90,12 +163,29 @@ function VolumetricStudioParticles({ isMobile, journeyStateRef, pointerRef }) {
     };
   }, [geometry, shaderMaterial]);
 
-  useFrame(({ clock, gl }) => {
+  useFrame(({ clock, gl }, delta) => {
     const mat = materialRef.current;
     if (!mat) return;
+    const dt = Math.min(delta, 0.05);
+    const s = journeyStateRef.current;
+
+    // Frame-rate-independent smooth return to rest when pointer leaves
+    const ease = 1 - Math.exp(-5.0 * dt);
+    dampedPtrRef.current.x +=
+      ((isMobile ? 0 : pointerRef.current.x) - dampedPtrRef.current.x) * ease;
+    dampedPtrRef.current.y +=
+      ((isMobile ? 0 : pointerRef.current.y) - dampedPtrRef.current.y) * ease;
+
     mat.uniforms.uTime.value = clock.getElapsedTime();
-    mat.uniforms.uPrpIntensity.value = journeyStateRef.current.prpVis;
-    mat.uniforms.uPointer.value.set(pointerRef.current.x, pointerRef.current.y);
+    mat.uniforms.uPrpIntensity.value = s.prpVis || 0;
+    mat.uniforms.uSpread.value = s.particleSpread || 1.0;
+    mat.uniforms.uOrbitSpeed.value = s.particleOrbit || 0.12;
+    mat.uniforms.uDonorFlow.value = s.donorFlow || 0;
+    mat.uniforms.uPointer.value.set(
+      dampedPtrRef.current.x,
+      dampedPtrRef.current.y
+    );
+    mat.uniforms.uPointerStrength.value = isMobile ? 0.0 : 1.0;
     mat.uniforms.uPixelRatio.value = Math.min(gl.getPixelRatio(), 1.75);
   });
 
@@ -108,10 +198,9 @@ function VolumetricStudioParticles({ isMobile, journeyStateRef, pointerRef }) {
 
 /**
  * Single Persistent 3D Patient Scene (Warm Editorial Light Studio):
- * - Driven exclusively by the single authoritative GSAP Master Timeline (`journeyStateRef`).
- * - Living human features: open attentive 3D eyes with subtle saccades & pointer gaze,
- *   synchronized natural eyelid blinking + face morph targets, calm breathing-like stillness,
- *   velvety matte human skin shading, and smooth quaternion rotation.
+ * - Opened real anatomical eye sockets + 3D AnatomicalHumanEyes
+ * - 9 ARKit-standard glTF 2.0 facial morph targets (clean natural blinking + smooth chapter arc)
+ * - Multi-depth interactive 3D particle environment + subtle scientific assessment curves
  */
 function PersistentPatientScene({
   journeyStateRef,
@@ -132,10 +221,7 @@ function PersistentPatientScene({
   const headMeshRef = useRef(null);
   const eyeLeftRef = useRef(null);
   const eyeRightRef = useRef(null);
-  const upperLidLeftRef = useRef(null);
-  const upperLidRightRef = useRef(null);
-  const lowerLidLeftRef = useRef(null);
-  const lowerLidRightRef = useRef(null);
+  const assessmentRingRef = useRef(null);
 
   const hairlineMeshRef = useRef(null);
   const guideMeshRef = useRef(null);
@@ -161,17 +247,17 @@ function PersistentPatientScene({
   const targetEuler = useMemo(() => new THREE.Euler(0, 0, 0, "YXZ"), []);
   const targetQuat = useMemo(() => new THREE.Quaternion(), []);
   const skinNormalScale = useMemo(() => new THREE.Vector2(0.55, 0.55), []);
+
+  // Damped idle behavior states (strictly separated from GSAP scroll timeline)
   const dampedPointerRef = useRef({ x: 0, y: 0 });
-  const gazeRef = useRef({ x: 0, y: 0, targetX: 0, targetY: 0, nextSaccadeAt: 1.8 });
-  const blinkTimerRef = useRef({ nextBlinkAt: 2.3, blinkProgress: -1 });
+  const gazeRef = useRef({ x: 0, y: 0, targetX: 0, targetY: 0, nextSaccadeAt: 2.1 });
+  const blinkTimerRef = useRef({ nextBlinkAt: 2.2, blinkProgress: -1, duration: 0.21 });
   const lastGraftRef = useRef(-1);
   const lastHairGrowthRef = useRef(-1);
 
-  // Live performance telemetry collector
   const perfSamplesRef = useRef([]);
   const perfPublishRef = useRef(0);
 
-  // Custom GLSL ShaderMaterials calibrated for warm daylight editorial theme
   const shaderMaterials = useMemo(() => {
     if (!scalpData) return null;
     return {
@@ -253,7 +339,7 @@ function PersistentPatientScene({
     const elapsed = clock.getElapsedTime();
     const s = journeyStateRef.current;
 
-    // Frame-rate-independent pointer damping (smooth interactive studio light & subtle tilt)
+    // Frame-rate-independent pointer damping
     const ptrEase = 1 - Math.exp(-6.5 * dt);
     dampedPointerRef.current.x +=
       ((isMobile ? 0 : pointerRef.current.x) - dampedPointerRef.current.x) *
@@ -264,7 +350,7 @@ function PersistentPatientScene({
     const ptrX = dampedPointerRef.current.x;
     const ptrY = dampedPointerRef.current.y;
 
-    // 1. Camera position & target driven directly by GSAP Master Timeline
+    // 1. Camera position & target driven exclusively by GSAP Master Timeline
     camera.position.set(
       (isMobile ? 0 : s.camX) + ptrX * 0.2,
       (isMobile ? s.camY + 0.25 : s.camY) + ptrY * 0.12,
@@ -277,10 +363,11 @@ function PersistentPatientScene({
     );
     camera.lookAt(lookTargetVec);
 
-    // 2. Natural calm breathing-like stillness & gentle head/neck micro-posture
-    const breathLift = Math.sin(elapsed * 1.38) * 0.022 + Math.sin(elapsed * 0.62) * 0.01;
-    const microNod = Math.sin(elapsed * 1.38 - 0.5) * 0.014;
-    const microNeckSway = Math.sin(elapsed * 0.48) * 0.018;
+    // 2. Subtle calm breathing-like stillness & gentle head/neck posture
+    const breathLift =
+      Math.sin(elapsed * 1.32) * 0.02 + Math.sin(elapsed * 0.58) * 0.008;
+    const microNod = Math.sin(elapsed * 1.32 - 0.45) * 0.012;
+    const microNeckSway = Math.sin(elapsed * 0.44) * 0.016;
 
     const hx = isMobile ? 0 : s.headX;
     const hy = (isMobile ? s.headY + 2.25 : s.headY) + breathLift;
@@ -289,93 +376,90 @@ function PersistentPatientScene({
       isMobile ? s.headScale * 0.56 : s.headScale
     );
 
-    // Smooth Quaternion Orientation (gimbal-lock free 180° donor turn + calm posture + pointer tilt)
+    // Quaternion orientation (smooth gimbal-lock-free 180° rotation + subtle posture + pointer tilt)
     targetEuler.set(
-      s.headRotX + microNod - ptrY * 0.048,
-      s.headRotY + microNeckSway + ptrX * 0.115,
-      s.headRotZ + Math.sin(elapsed * 0.42) * 0.008,
+      s.headRotX + microNod - ptrY * 0.045,
+      s.headRotY + microNeckSway + ptrX * 0.11,
+      s.headRotZ + Math.sin(elapsed * 0.38) * 0.006,
       "YXZ"
     );
     targetQuat.setFromEuler(targetEuler);
     headGroupRef.current.quaternion.copy(targetQuat);
 
-    // 3. Natural Eye Blinking + Living Saccadic Eye Movement + 6 glTF 2.0 Facial Morph Targets
+    // 3. Natural Irregular Synchronized Eye Blinking (drives real opened upper eyelids cleanly to 1.0 & back!)
     const bt = blinkTimerRef.current;
     let blinkWeight = 0;
     if (bt.blinkProgress >= 0) {
-      bt.blinkProgress += dt / 0.21;
+      bt.blinkProgress += dt / bt.duration;
       if (bt.blinkProgress >= 1) {
         bt.blinkProgress = -1;
-        bt.nextBlinkAt =
-          elapsed + 3.1 + (Math.sin(elapsed * 11.3) * 0.5 + 0.5) * 1.9;
+        // Organic irregular human blink intervals (2.9s to 5.4s) & slight duration variation
+        const r = Math.sin(elapsed * 11.73 + 1.3) * 0.5 + 0.5;
+        bt.nextBlinkAt = elapsed + 2.9 + r * 2.5;
+        bt.duration = 0.18 + r * 0.06;
       } else {
-        blinkWeight = Math.sin(bt.blinkProgress * Math.PI);
+        // Slightly faster close than reopen (authentic human blink kinematics)
+        const p = bt.blinkProgress;
+        blinkWeight =
+          p < 0.42
+            ? Math.sin((p / 0.42) * (Math.PI / 2))
+            : Math.cos(((p - 0.42) / 0.58) * (Math.PI / 2));
       }
     } else if (elapsed >= bt.nextBlinkAt) {
       bt.blinkProgress = 0;
     }
 
-    // Subtle organic eye micro-saccades + calm pointer awareness
+    // Controlled, synchronized calm forward gaze + subtle micro-saccades (never cross-eyed!)
     const gz = gazeRef.current;
     if (elapsed >= gz.nextSaccadeAt) {
       gz.nextSaccadeAt =
-        elapsed + 1.8 + (Math.sin(elapsed * 7.1) * 0.5 + 0.5) * 2.2;
-      gz.targetX = Math.sin(elapsed * 5.3) * 0.055;
-      gz.targetY = Math.cos(elapsed * 4.1) * 0.028;
+        elapsed + 2.1 + (Math.sin(elapsed * 7.3) * 0.5 + 0.5) * 2.4;
+      gz.targetX = Math.sin(elapsed * 4.7) * 0.04;
+      gz.targetY = Math.cos(elapsed * 3.9) * 0.022;
     }
-    const gazeEase = 1 - Math.exp(-9.0 * dt);
-    gz.x += (gz.targetX + ptrX * 0.095 - gz.x) * gazeEase;
-    gz.y += (gz.targetY + ptrY * 0.045 - gz.y) * gazeEase;
+    const gazeEase = 1 - Math.exp(-8.5 * dt);
+    const desiredGazeX = THREE.MathUtils.clamp(gz.targetX + ptrX * 0.065, -0.11, 0.11);
+    const desiredGazeY = THREE.MathUtils.clamp(gz.targetY + ptrY * 0.035, -0.06, 0.06);
+    gz.x += (desiredGazeX - gz.x) * gazeEase;
+    gz.y += (desiredGazeY - gz.y) * gazeEase;
 
     if (eyeLeftRef.current && eyeRightRef.current) {
       eyeLeftRef.current.rotation.set(-gz.y, gz.x, 0);
       eyeRightRef.current.rotation.set(-gz.y, gz.x, 0);
     }
 
-    // Real curved upper eyelids close smoothly over eyeballs inside almond aperture on blink
-    const upperOpenAngle = -0.62 + s.morphBrowConcern * 0.04;
-    const upperClosedAngle = 0.22;
-    const currentUpperAngle = THREE.MathUtils.lerp(
-      upperOpenAngle,
-      upperClosedAngle,
-      blinkWeight
-    );
-    const currentLowerAngle = 0.56 - s.morphCheekSquint * 0.1 - blinkWeight * 0.06;
-
-    if (upperLidLeftRef.current && upperLidRightRef.current) {
-      upperLidLeftRef.current.rotation.x = currentUpperAngle;
-      upperLidRightRef.current.rotation.x = currentUpperAngle;
-    }
-    if (lowerLidLeftRef.current && lowerLidRightRef.current) {
-      lowerLidLeftRef.current.rotation.x = currentLowerAngle;
-      lowerLidRightRef.current.rotation.x = currentLowerAngle;
-    }
-
-    // Drive all 6 baked glTF 2.0 facial morph targets on the head mesh
+    // Apply all 9 ARKit-standard glTF 2.0 facial morph targets smoothly
     const headMesh = headMeshRef.current;
     if (headMesh?.morphTargetInfluences && morphTargetDictionary) {
-      const influences = headMesh.morphTargetInfluences;
-      if (morphTargetDictionary.eyeBlinkLeft !== undefined) {
-        influences[morphTargetDictionary.eyeBlinkLeft] = blinkWeight;
-      }
-      if (morphTargetDictionary.eyeBlinkRight !== undefined) {
-        influences[morphTargetDictionary.eyeBlinkRight] = blinkWeight;
-      }
-      if (morphTargetDictionary.browConcern !== undefined) {
-        influences[morphTargetDictionary.browConcern] = s.morphBrowConcern;
-      }
-      if (morphTargetDictionary.browLift !== undefined) {
-        influences[morphTargetDictionary.browLift] = s.morphBrowLift;
-      }
-      if (morphTargetDictionary.mouthSmile !== undefined) {
-        influences[morphTargetDictionary.mouthSmile] = s.morphMouthSmile;
-      }
-      if (morphTargetDictionary.cheekSquint !== undefined) {
-        influences[morphTargetDictionary.cheekSquint] = s.morphCheekSquint;
+      const inf = headMesh.morphTargetInfluences;
+      const setMorph = (name, val) => {
+        const idx = morphTargetDictionary[name];
+        if (idx !== undefined) inf[idx] = val;
+      };
+      // Subtle organic micro-brow breath modulation
+      const browMicro = Math.sin(elapsed * 0.72) * 0.03;
+      setMorph("eyeBlinkLeft", blinkWeight);
+      setMorph("eyeBlinkRight", blinkWeight);
+      setMorph("browInnerUp", Math.max(0, (s.morphBrowInnerUp || 0) + browMicro));
+      setMorph("browDownLeft", s.morphBrowDown || 0);
+      setMorph("browDownRight", s.morphBrowDown || 0);
+      setMorph("mouthSmileLeft", s.morphMouthSmile || 0);
+      setMorph("mouthSmileRight", s.morphMouthSmile || 0);
+      setMorph("cheekSquintLeft", s.morphCheekSquint || 0);
+      setMorph("cheekSquintRight", s.morphCheekSquint || 0);
+    }
+
+    // 4. Subtle Scalp Assessment Micro-Ring (Ch 01–02)
+    const ringVis = s.assessmentRingVis || 0;
+    if (assessmentRingRef.current) {
+      assessmentRingRef.current.visible = ringVis > 0.03;
+      assessmentRingRef.current.rotation.z = elapsed * 0.22;
+      if (assessmentRingRef.current.material) {
+        assessmentRingRef.current.material.opacity = ringVis * 0.26;
       }
     }
 
-    // 4. GLSL Shader #1 — Directional Hairline Laser & Reference Contour Reveal
+    // 5. GLSL Shader #1 — Directional Hairline Laser & Reference Contour Reveal
     const hlDraw = s.hairlineDraw;
     if (hairlineMeshRef.current) {
       hairlineMeshRef.current.visible = hlDraw > 0.01;
@@ -394,12 +478,12 @@ function PersistentPatientScene({
       }
     }
 
-    // 5. Donor Extraction Highlight Markers (Ch 03)
+    // 6. Donor Extraction Highlight Markers (Ch 03)
     if (donorGroupRef.current) {
       donorGroupRef.current.visible = s.donorHighlight > 0.02;
     }
 
-    // 6. Chapter 03 — 3D FUE Harvesting Punch & Magnified Follicular Unit
+    // 7. Chapter 03 — 3D FUE Harvesting Punch & Magnified Follicular Unit
     const fueVis = s.fueVis;
     if (fueRef.current) {
       fueRef.current.visible = fueVis > 0.02;
@@ -426,7 +510,7 @@ function PersistentPatientScene({
       follicleRef.current.scale.setScalar((isMobile ? 0.54 : 0.76) * fueVis);
     }
 
-    // 7. Chapter 04 — 3D Choi Implanter Pen + animated thumb plunger (zero PRP in Ch 04)
+    // 8. Chapter 04 — 3D Choi Implanter Pen + animated thumb plunger
     const choiVis = s.choiVis;
     if (choiRef.current) {
       choiRef.current.visible = choiVis > 0.02;
@@ -443,7 +527,7 @@ function PersistentPatientScene({
       }
     }
 
-    // 8. Chapters 05–06 — 3D Golden-Amber PRP Centrifuge Vial
+    // 9. Chapters 05–06 — 3D Golden-Amber PRP Centrifuge Vial
     const prpVis = s.prpVis;
     if (prpRef.current) {
       prpRef.current.visible = prpVis > 0.02;
@@ -456,7 +540,7 @@ function PersistentPatientScene({
       prpRef.current.scale.setScalar((isMobile ? 0.62 : 0.86) * prpVis);
     }
 
-    // 9. Progressive Hair Transformation (GLSL Shader #2 + Instanced Grafts & Restored Strands)
+    // 10. Progressive Hair Transformation (GLSL Shader #2 + Instanced Strands)
     const graftVis = s.graftVis;
     if (
       graftMeshRef.current &&
@@ -518,7 +602,7 @@ function PersistentPatientScene({
       );
     }
 
-    // 10. GSAP-Driven Warm Daylight Studio Lighting & Interactive Pointer Fill
+    // 11. GSAP-Driven Warm Daylight Studio Lighting & Interactive Pointer Fill
     if (keyLightRef.current) {
       keyLightRef.current.intensity = s.keyIntensity;
     }
@@ -527,24 +611,22 @@ function PersistentPatientScene({
       rimLightRef.current.intensity = s.rimIntensity;
     }
     if (pointerLightRef.current) {
-      pointerLightRef.current.position.set(
-        ptrX * 4.0,
-        2.0 + ptrY * 2.0,
-        6.2
-      );
+      pointerLightRef.current.position.set(ptrX * 4.0, 2.0 + ptrY * 2.0, 6.2);
     }
 
-    // 11. Empirical Performance & Facial Behavior Telemetry
+    // 12. Empirical Performance & Facial Behavior Telemetry
     if (typeof window !== "undefined") {
+      if (window.__JOURNEY_3D_PERF__) {
+        window.__JOURNEY_3D_PERF__.liveBlinkWeight = Number(blinkWeight.toFixed(3));
+      }
       const samples = perfSamplesRef.current;
       samples.push(delta * 1000);
       if (samples.length > 180) samples.shift();
 
-      if (elapsed - perfPublishRef.current > 0.25 && samples.length > 4) {
+      if (elapsed - perfPublishRef.current > 0.12 && samples.length > 2) {
         perfPublishRef.current = elapsed;
         const sorted = [...samples].sort((a, b) => a - b);
-        const avgMs =
-          samples.reduce((sum, v) => sum + v, 0) / samples.length;
+        const avgMs = samples.reduce((sum, v) => sum + v, 0) / samples.length;
         const p95Ms =
           sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.95))];
         window.__JOURNEY_3D_PERF__ = {
@@ -557,7 +639,8 @@ function PersistentPatientScene({
           triangles: gl.info.render.triangles,
           geometries: gl.info.memory.geometries,
           textures: gl.info.memory.textures,
-          livingEyesActive: Boolean(eyeLeftRef.current && upperLidLeftRef.current),
+          particleCount: isMobile ? 84 : 210,
+          anatomicalOpenSockets: true,
           eyeGaze: { x: Number(gz.x.toFixed(3)), y: Number(gz.y.toFixed(3)) },
           morphTargets: morphTargetDictionary
             ? Object.keys(morphTargetDictionary)
@@ -574,7 +657,7 @@ function PersistentPatientScene({
             "LightStudioCycloramaShader",
             "HairlineLaserRevealShader",
             "FeatheredScalpHairAndPrpShader",
-            "VolumetricPlasmaParticlesShader",
+            "MultiDepthInteractiveParticlesShader",
           ],
           quaternionRotation: true,
         };
@@ -595,7 +678,7 @@ function PersistentPatientScene({
         pointerRef={pointerRef}
       />
 
-      {/* Warm Daylight Medical-Editorial Studio Lighting (Soft, Non-Plastic, High Sculptural Separation) */}
+      {/* Warm Daylight Medical-Editorial Studio Lighting */}
       <hemisphereLight
         skyColor="#FFFDF9"
         groundColor="#D6CCC2"
@@ -628,7 +711,7 @@ function PersistentPatientScene({
         color="#FFF8F0"
       />
 
-      {/* Persistent Central 3D Male Patient Head (Matte Human Skin + Living 3D Eyes + Morphs + GLSL Hair) */}
+      {/* Persistent Central 3D Male Patient Head (Real Opened Eye Sockets + 9 ARKit Morphs) */}
       <group ref={headGroupRef}>
         <mesh
           ref={headMeshRef}
@@ -651,22 +734,35 @@ function PersistentPatientScene({
           />
         </mesh>
 
-        {/* Living 3D Human Eyes + Sculpted Moving Eyelids (Open Gaze, Natural Blinking, Smile Softness) */}
-        <LivingHumanEyes
+        {/* Real 3D Eyeballs nestled inside the opened skull orbits */}
+        <AnatomicalHumanEyes
           eyeLeftRef={eyeLeftRef}
           eyeRightRef={eyeRightRef}
-          upperLidLeftRef={upperLidLeftRef}
-          upperLidRightRef={upperLidRightRef}
-          lowerLidLeftRef={lowerLidLeftRef}
-          lowerLidRightRef={lowerLidRightRef}
         />
+
+        {/* Subtle Scalp-Aligned Scientific Assessment Ring (Ch 01–02) */}
+        <mesh
+          ref={assessmentRingRef}
+          position={[-0.1, 3.25, 0.35]}
+          rotation={[Math.PI / 2.25, 0, 0]}
+          visible={false}
+        >
+          <ringGeometry args={[1.62, 1.65, 64]} />
+          <meshBasicMaterial
+            color="#D80915"
+            transparent
+            opacity={0.22}
+            side={THREE.DoubleSide}
+            depthWrite={false}
+          />
+        </mesh>
 
         {/* Permanent Conformal Donor Hair Volume Cap (GLSL Shader #2) */}
         <mesh ref={donorCapRef} geometry={scalpData.donorCapGeom}>
           <primitive object={shaderMaterials.donorCap} attach="material" />
         </mesh>
 
-        {/* Progressive Conformal Recipient Hair Volume Cap (GLSL Shader #2 + PRP Shimmer) */}
+        {/* Progressive Conformal Recipient Hair Volume Cap (GLSL Shader #2) */}
         <mesh
           ref={recipientCapRef}
           geometry={scalpData.recipientCapGeom}
@@ -753,14 +849,14 @@ function PersistentPatientScene({
       <ChoiImplanterPen groupRef={choiRef} plungerRef={choiPlungerRef} />
       <PrpVialModel groupRef={prpRef} />
 
-      {/* GPU Volumetric Studio & Golden PRP Plasma Motes (GLSL Shader #3) */}
-      <VolumetricStudioParticles
+      {/* Premium Multi-Depth Interactive 3D Particle Environment (GLSL Shader #3) */}
+      <PremiumMultiDepthParticles
         isMobile={isMobile}
         journeyStateRef={journeyStateRef}
         pointerRef={pointerRef}
       />
 
-      {/* Soft Baked Studio Grounding Shadow (positioned below bottom viewport edge for zero slab seam) */}
+      {/* Soft Baked Studio Grounding Shadow */}
       {!isMobile && (
         <ContactShadows
           frames={1}
@@ -784,10 +880,22 @@ export default function Journey3DCanvas({
   isInView,
   onSceneReady,
 }) {
+  const [isTabVisible, setIsTabVisible] = useState(true);
+
+  // Pause rendering when browser tab is hidden for GPU efficiency
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    const onVisibility = () => {
+      setIsTabVisible(document.visibilityState !== "hidden");
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
   return (
     <Canvas
       dpr={isMobile ? [1, 1.35] : [1, 1.75]}
-      frameloop={isInView ? "always" : "demand"}
+      frameloop={isInView && isTabVisible ? "always" : "demand"}
       camera={{ position: [0, 0.92, 10.6], fov: 35, near: 0.1, far: 80 }}
       gl={{
         antialias: true,

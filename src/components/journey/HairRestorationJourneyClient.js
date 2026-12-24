@@ -774,11 +774,11 @@ export default function HairRestorationJourneyClient() {
       <section
         id="clinical-journey-reference"
         aria-labelledby="clinical-reference-heading"
-        className="relative border-t border-[#141416]/10 bg-[#FAF8F5] py-16 text-[#141416] md:py-20"
+        className="relative scroll-mt-24 border-t border-[#141416]/10 bg-[#FAF8F5] py-16 text-[#141416] md:py-24"
       >
         <div className="rc-container">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-            <div className="lg:col-span-5">
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:sticky lg:top-28 lg:col-span-5">
               <div className="inline-flex items-center gap-3">
                 <span aria-hidden="true" className="h-[2px] w-8 bg-[#E30A17]" />
                 <span className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#E30A17]">

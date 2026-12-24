@@ -7,10 +7,10 @@ import { NATIONAL_SECTIONS, NATIONAL_LINKS } from "@/data/nationalHomeData";
 import { Reveal, Eyebrow, RedLine } from "@/components/motion/Reveal";
 
 const CITY_LINKS = [
-  { label: "Hair Transplant in Delhi", href: NATIONAL_LINKS.delhi, img: "/images/branches/delhi.webp" },
-  { label: "Hair Transplant in Mumbai", href: NATIONAL_LINKS.mumbai, img: "/images/branches/mumbai.webp" },
-  { label: "Hair Transplant in Hyderabad", href: NATIONAL_LINKS.hyderabad, img: "/images/branches/hyderabad.webp" },
-  { label: "Hair Transplant in Gurgaon", href: NATIONAL_LINKS.gurgaon, img: "/images/branches/delhi.webp" },
+  { label: "Hair Transplant in Delhi", alt: "Ryan Clinic Delhi branch", href: NATIONAL_LINKS.delhi, img: "/images/branches/delhi.webp", illustrative: false },
+  { label: "Hair Transplant in Mumbai", alt: "Ryan Clinic Mumbai branch", href: NATIONAL_LINKS.mumbai, img: "/images/branches/mumbai.webp", illustrative: false },
+  { label: "Hair Transplant in Hyderabad", alt: "Ryan Clinic Hyderabad branch", href: NATIONAL_LINKS.hyderabad, img: "/images/branches/hyderabad.webp", illustrative: false },
+  { label: "Hair Transplant in Gurgaon", alt: "Illustrative clinic image for Gurgaon consultation guide", href: NATIONAL_LINKS.gurgaon, img: "/images/branches/delhi.webp", illustrative: true },
 ];
 
 export default function NationalSafetyAndTravel() {
@@ -96,7 +96,7 @@ export default function NationalSafetyAndTravel() {
                   >
                     <Image
                       src={city.img}
-                      alt={city.label}
+                      alt={city.alt || city.label}
                       fill
                       sizes="(max-width: 640px) 45vw, 160px"
                       className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
@@ -105,6 +105,11 @@ export default function NationalSafetyAndTravel() {
                       aria-hidden="true"
                       className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"
                     />
+                    {city.illustrative && (
+                      <span className="absolute left-2.5 top-2.5 rounded-full bg-black/70 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-white/90 backdrop-blur-xs">
+                        Illustrative photo
+                      </span>
+                    )}
                     <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-1 p-3">
                       <span className="text-[11px] font-bold leading-tight text-white sm:text-xs">
                         {city.label}
@@ -130,6 +135,13 @@ export default function NationalSafetyAndTravel() {
                   className="inline-flex items-center gap-2 rounded-full border border-[#171717]/15 bg-white px-6 py-3 text-sm font-semibold text-[#171717] transition-colors hover:border-[#E30A17] hover:text-[#E30A17]"
                 >
                   {anotherCity.secondaryCta.label}
+                </Link>
+                <Link
+                  href={NATIONAL_LINKS.noida}
+                  className="inline-flex items-center gap-2 rounded-full border border-[#171717]/15 bg-[#FAF6F4] px-5 py-3 text-sm font-semibold text-[#171717] transition-colors hover:border-[#E30A17] hover:text-[#E30A17]"
+                >
+                  <MapPin aria-hidden="true" className="h-4 w-4 text-[#E30A17]" />
+                  Hair Transplant in Noida
                 </Link>
               </div>
             </Reveal>

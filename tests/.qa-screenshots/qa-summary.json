@@ -1,0 +1,410 @@
+{
+  "discoveredRoutes": [
+    "/",
+    "/fue-hair-transplant",
+    "/sapphire-fue-hair-transplant",
+    "/male-hair-transplant",
+    "/female-hair-transplant",
+    "/doctors",
+    "/hair-transplant-results",
+    "/gallery",
+    "/hair-transplant-cost",
+    "/hair-restoration-journey",
+    "/about-us",
+    "/contact-us",
+    "/blog",
+    "/hair-transplant-in-delhi",
+    "/hair-transplant-in-mumbai",
+    "/hair-transplant-in-hyderabad",
+    "/hair-transplant-in-gurgaon",
+    "/hair-transplant-in-noida",
+    "/blog/how-many-hair-grafts-do-you-need",
+    "/blog/how-many-grafts-needed-for-hairline-restoration",
+    "/blog/medical-tests-before-hair-transplant-surgery",
+    "/blog/doctor-led-vs-technician-hair-transplant",
+    "/blog/curly-coarse-hair-transplant-india",
+    "/blog/hair-transplant-blood-tests-india"
+  ],
+  "routeResults": [
+    {
+      "route": "/",
+      "status": 200,
+      "overflow": false,
+      "interactiveCount": 186,
+      "brokenImgs": [],
+      "badTel": [],
+      "badWa": [],
+      "legacyLinks": [],
+      "consoleErrorCount": 0,
+      "networkErrorCount": 0,
+      "result": "PASS"
+    },
+    {
+      "route": "/fue-hair-transplant",
+      "status": 200,
+      "overflow": false,
+      "interactiveCount": 96,
+      "brokenImgs": [],
+      "badTel": [],
+      "badWa": [],
+      "legacyLinks": [],
+      "consoleErrorCount": 0,
+      "networkErrorCount": 0,
+      "result": "PASS"
+    },
+    {
+      "route": "/sapphire-fue-hair-transplant",
+      "status": 200,
+      "overflow": false,
+      "interactiveCount": 96,
+      "brokenImgs": [],
+      "badTel": [],
+      "badWa": [],
+      "legacyLinks": [],
+      "consoleErrorCount": 0,
+      "networkErrorCount": 0,
+      "result": "PASS"
+    },
+    {
+      "route": "/male-hair-transplant",
+      "status": 200,
+      "overflow": false,
+      "interactiveCount": 97,
+      "brokenImgs": [],
+      "badTel": [],
+      "badWa": [],
+      "legacyLinks": [],
+      "consoleErrorCount": 0,
+      "networkErrorCount": 0,
+      "result": "PASS"
+    },
+    {
+      "route": "/female-hair-transplant",
+      "status": 200,
+      "overflow": false,
+      "interactiveCount": 97,
+      "brokenImgs": [],
+      "badTel": [],
+      "badWa": [],
+      "legacyLinks": [],
+      "consoleErrorCount": 0,
+      "networkErrorCount": 0,
+      "result": "PASS"
+    },
+    {
+      "route": "/doctors",
+      "status": 200,
+      "overflow": false,
+      "interactiveCount": 104,
+      "brokenImgs": [],
+      "badTel": [],
+      "badWa": [],
+      "legacyLinks": [],
+      "consoleErrorCount": 0,
+      "networkErrorCount": 0,
+      "result": "PASS"
+    },
+    {
+      "route": "/hair-transplant-results",
+      "status": 200,
+      "overflow": false,
+      "interactiveCount": 84,
+      "brokenImgs": [],
+      "badTel": [],
+      "badWa": [],
+      "legacyLinks": [],
+      "consoleErrorCount": 0,
+      "networkErrorCount": 0,
+      "result": "PASS"
+    },
+    {
+      "route": "/gallery",
+      "status": 200,
+      "overflow": false,
+      "interactiveCount": 82,
+      "brokenImgs": [],
+      "badTel": [],
+      "badWa": [],
+      "legacyLinks": [],
+      "consoleErrorCount": 0,
+      "networkErrorCount": 0,
+      "result": "PASS"
+    },
+    {
+      "route": "/hair-transplant-cost",
+      "status": 200,
+      "overflow": false,
+      "interactiveCount": 96,
+      "brokenImgs": [],
+      "badTel": [],
+      "badWa": [],
+      "legacyLinks": [],
+      "consoleErrorCount": 0,
+      "networkErrorCount": 0,
+      "result": "PASS"
+    },
+    {
+      "route": "/hair-restoration-journey",
+      "status": 200,
+      "overflow": false,
+      "interactiveCount": 82,
+      "brokenImgs": [],
+      "badTel": [],
+      "badWa": [],
+      "legacyLinks": [],
+      "consoleErrorCount": 0,
+      "networkErrorCount": 0,
+      "result": "PASS"
+    },
+    {
+      "route": "/about-us",
+      "status": 200,
+      "overflow": false,
+      "interactiveCount": 85,
+      "brokenImgs": [],
+      "badTel": [],
+      "badWa": [],
+      "legacyLinks": [],
+      "consoleErrorCount": 0,
+      "networkErrorCount": 0,
+      "result": "PASS"
+    },
+    {
+      "route": "/contact-us",
+      "status": 200,
+      "overflow": false,
+      "interactiveCount": 78,
+      "brokenImgs": [],
+      "badTel": [],
+      "badWa": [],
+      "legacyLinks": [],
+      "consoleErrorCount": 0,
+      "networkErrorCount": 0,
+      "result": "PASS"
+    },
+    {
+      "route": "/blog",
+      "status": 200,
+      "overflow": false,
+      "interactiveCount": 78,
+      "brokenImgs": [],
+      "badTel": [],
+      "badWa": [],
+      "legacyLinks": [],
+      "consoleErrorCount": 0,
+      "networkErrorCount": 0,
+      "result": "PASS"
+    },
+    {
+      "route": "/hair-transplant-in-delhi",
+      "status": 200,
+      "overflow": false,
+      "interactiveCount": 96,
+      "brokenImgs": [],
+      "badTel": [],
+      "badWa": [],
+      "legacyLinks": [],
+      "consoleErrorCount": 0,
+      "networkErrorCount": 0,
+      "result": "PASS"
+    },
+    {
+      "route": "/hair-transplant-in-mumbai",
+      "status": 200,
+      "overflow": false,
+      "interactiveCount": 98,
+      "brokenImgs": [],
+      "badTel": [],
+      "badWa": [],
+      "legacyLinks": [],
+      "consoleErrorCount": 0,
+      "networkErrorCount": 0,
+      "result": "PASS"
+    },
+    {
+      "route": "/hair-transplant-in-hyderabad",
+      "status": 200,
+      "overflow": false,
+      "interactiveCount": 99,
+      "brokenImgs": [],
+      "badTel": [],
+      "badWa": [],
+      "legacyLinks": [],
+      "consoleErrorCount": 0,
+      "networkErrorCount": 0,
+      "result": "PASS"
+    },
+    {
+      "route": "/hair-transplant-in-gurgaon",
+      "status": 200,
+      "overflow": false,
+      "interactiveCount": 99,
+      "brokenImgs": [],
+      "badTel": [],
+      "badWa": [],
+      "legacyLinks": [],
+      "consoleErrorCount": 0,
+      "networkErrorCount": 0,
+      "result": "PASS"
+    },
+    {
+      "route": "/hair-transplant-in-noida",
+      "status": 200,
+      "overflow": false,
+      "interactiveCount": 99,
+      "brokenImgs": [],
+      "badTel": [],
+      "badWa": [],
+      "legacyLinks": [],
+      "consoleErrorCount": 0,
+      "networkErrorCount": 0,
+      "result": "PASS"
+    },
+    {
+      "route": "/blog/how-many-hair-grafts-do-you-need",
+      "status": 200,
+      "overflow": false,
+      "interactiveCount": 67,
+      "brokenImgs": [],
+      "badTel": [],
+      "badWa": [],
+      "legacyLinks": [],
+      "consoleErrorCount": 0,
+      "networkErrorCount": 0,
+      "result": "PASS"
+    },
+    {
+      "route": "/blog/how-many-grafts-needed-for-hairline-restoration",
+      "status": 200,
+      "overflow": false,
+      "interactiveCount": 67,
+      "brokenImgs": [],
+      "badTel": [],
+      "badWa": [],
+      "legacyLinks": [],
+      "consoleErrorCount": 0,
+      "networkErrorCount": 0,
+      "result": "PASS"
+    },
+    {
+      "route": "/blog/medical-tests-before-hair-transplant-surgery",
+      "status": 200,
+      "overflow": false,
+      "interactiveCount": 67,
+      "brokenImgs": [],
+      "badTel": [],
+      "badWa": [],
+      "legacyLinks": [],
+      "consoleErrorCount": 0,
+      "networkErrorCount": 0,
+      "result": "PASS"
+    },
+    {
+      "route": "/blog/doctor-led-vs-technician-hair-transplant",
+      "status": 200,
+      "overflow": false,
+      "interactiveCount": 67,
+      "brokenImgs": [],
+      "badTel": [],
+      "badWa": [],
+      "legacyLinks": [],
+      "consoleErrorCount": 0,
+      "networkErrorCount": 0,
+      "result": "PASS"
+    },
+    {
+      "route": "/blog/curly-coarse-hair-transplant-india",
+      "status": 200,
+      "overflow": false,
+      "interactiveCount": 67,
+      "brokenImgs": [],
+      "badTel": [],
+      "badWa": [],
+      "legacyLinks": [],
+      "consoleErrorCount": 0,
+      "networkErrorCount": 0,
+      "result": "PASS"
+    },
+    {
+      "route": "/blog/hair-transplant-blood-tests-india",
+      "status": 200,
+      "overflow": false,
+      "interactiveCount": 67,
+      "brokenImgs": [],
+      "badTel": [],
+      "badWa": [],
+      "legacyLinks": [],
+      "consoleErrorCount": 0,
+      "networkErrorCount": 0,
+      "result": "PASS"
+    }
+  ],
+  "viewportResults": [
+    {
+      "viewport": "desktop-1440 (1440x900)",
+      "result": "PASS",
+      "issues": []
+    },
+    {
+      "viewport": "laptop-1280 (1280x800)",
+      "result": "PASS",
+      "issues": []
+    },
+    {
+      "viewport": "tablet-768 (768x1024)",
+      "result": "PASS",
+      "issues": []
+    },
+    {
+      "viewport": "mobile-390 (390x844)",
+      "result": "PASS",
+      "issues": []
+    },
+    {
+      "viewport": "small-mobile-375 (375x642)",
+      "result": "PASS",
+      "issues": []
+    }
+  ],
+  "functionalChecks": [
+    {
+      "name": "Auto consultation popup (3s delay + Escape close)",
+      "result": "PASS",
+      "detail": "Opened in 3696ms and closed via Escape"
+    },
+    {
+      "name": "Auto popup excluded on /contact-us",
+      "result": "PASS",
+      "detail": "Correctly suppressed"
+    },
+    {
+      "name": "Contact Us form -> POST /api/leads -> Mock CRM",
+      "result": "PASS",
+      "detail": "HTTP 200, deliveryStatus=crm_only_success, tag=Google Leads"
+    },
+    {
+      "name": "Contact Us CRM 500 -> unknown_delivery (no false success)",
+      "result": "PASS",
+      "detail": "HTTP 502, deliveryStatus=unknown_delivery"
+    },
+    {
+      "name": "CTA tracker in crm-only mode (non-blocking, trackingDisabled: true)",
+      "result": "PASS",
+      "detail": "{\"ok\":true,\"persisted\":false,\"trackingDisabled\":true}"
+    },
+    {
+      "name": "Mobile navigation hamburger menu toggle (390x844)",
+      "result": "PASS",
+      "detail": "aria-expanded=true"
+    }
+  ],
+  "totalInteractiveDiscovered": 2154,
+  "totalInteractiveTested": 8,
+  "consoleErrors": [],
+  "networkErrors": [],
+  "screenshots": [
+    "C:\\Users\\patwa\\Desktop\\RyanClinic\\ryanclinicweb\\tests\\.qa-screenshots\\home-desktop-1440.png",
+    "C:\\Users\\patwa\\Desktop\\RyanClinic\\ryanclinicweb\\tests\\.qa-screenshots\\home-mobile-390.png"
+  ],
+  "crmMockCapturedCount": 2
+}

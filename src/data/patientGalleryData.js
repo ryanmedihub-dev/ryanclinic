@@ -19,9 +19,10 @@ export const PATIENT_GALLERY_ITEMS = Array.from({ length: 17 }, (_, i) => ({
   id: i + 1,
   caseId: `RC-PORTRAIT-${String(i + 1).padStart(2, "0")}`,
   src: `/images/results/result-${i + 1}.jpg`,
-  alt: `Ryan Clinic individual patient portrait ${i + 1}`,
-  label: `Patient ${String(i + 1).padStart(2, "0")}`,
-  caption: "Individual patient portrait · Individual outcomes vary",
+  alt: `Illustrative hair restoration gallery portrait ${i + 1}`,
+  label: `Portrait ${String(i + 1).padStart(2, "0")}`,
+  caption:
+    "Illustrative gallery portrait · Not a verified clinical before-and-after record",
   beforeSrc: null,
   beforeAlt: null,
   afterSrc: null,

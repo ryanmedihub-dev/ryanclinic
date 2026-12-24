@@ -213,7 +213,7 @@ export default function Hero() {
                   src="/images/clinic/dr-pranendra-singh.jpg"
                   alt="Ryan Clinic hair restoration clinician"
                   fill
-                  priority
+                  loading="lazy"
                   sizes="(max-width: 1024px) 42vw, 22vw"
                   className="object-cover object-top"
                 />

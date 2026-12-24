@@ -15,8 +15,9 @@ const QUICK_TOPIC_LINKS = [
   { label: "Our Doctors", href: "/doctors" },
 ];
 
-export default function NationalFaqsAndNextStep() {
+export default function NationalFaqsAndNextStep({ extraFaqs = [] }) {
   const { faqs } = NATIONAL_SECTIONS;
+  const faqItems = extraFaqs.length > 0 ? [...faqs.items, ...extraFaqs] : faqs.items;
 
   return (
     <section
@@ -123,7 +124,7 @@ export default function NationalFaqsAndNextStep() {
           <div className="lg:col-span-7">
             <FaqAccordion
               variant="editorial"
-              items={faqs.items}
+              items={faqItems}
               idPrefix="national"
               defaultOpenIndex={0}
               containerClassName="border-[#171717]/20"

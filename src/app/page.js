@@ -21,6 +21,11 @@ import {
   NATIONAL_JSON_LD_SCHEMAS,
   NATIONAL_SECTIONS,
 } from "@/data/nationalHomeData";
+import {
+  PHASE_B_APPROVED_CONTENT,
+  getPhaseBApprovalFlags,
+} from "@/data/phaseBApprovalConfig";
+import { DOCTOR_PLACEHOLDER_PREVIEW_PROFILES } from "@/data/doctorProfiles";
 import { getPublishedArticles } from "@/lib/content/blogs/service";
 
 async function HomepageArticlesSection() {
@@ -37,11 +42,32 @@ async function HomepageArticlesSection() {
 }
 
 export default function Home() {
-  const { nextStep } = NATIONAL_SECTIONS;
+  const { nextStep, faqs } = NATIONAL_SECTIONS;
+  const flags = getPhaseBApprovalFlags();
+
+  const activeExtraFaqs = flags.b08Enabled
+    ? PHASE_B_APPROVED_CONTENT.b08AdditionalFaqs
+    : [];
+  const activeFaqs = [...faqs.items, ...activeExtraFaqs];
+
+  const jsonLdSchemas = NATIONAL_JSON_LD_SCHEMAS.map((schema) => {
+    if (schema["@type"] !== "FAQPage") return schema;
+    return {
+      ...schema,
+      mainEntity: activeFaqs.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.a,
+        },
+      })),
+    };
+  });
 
   return (
     <MotionProvider>
-      {NATIONAL_JSON_LD_SCHEMAS.map((schema, index) => (
+      {jsonLdSchemas.map((schema, index) => (
         <script
           key={index}
           type="application/ld+json"
@@ -55,9 +81,36 @@ export default function Home() {
           <Hero />
           <NationalApproachAndWhy />
           <NationalServicesAndEducation />
-          <NationalCostAndDoctors />
+          <NationalCostAndDoctors
+            b03IllustrativeHeading={
+              flags.b03Enabled
+                ? PHASE_B_APPROVED_CONTENT.b03IllustrativeHeading
+                : null
+            }
+            b03IllustrativeNote={
+              flags.b03Enabled
+                ? PHASE_B_APPROVED_CONTENT.b03IllustrativePricingNote
+                : null
+            }
+            b06PreviewProfiles={
+              flags.b06DevPreviewEnabled
+                ? DOCTOR_PLACEHOLDER_PREVIEW_PROFILES
+                : null
+            }
+          />
           <NationalProcedureAndSuitability />
-          <NationalResultsAndRecovery />
+          <NationalResultsAndRecovery
+            b07Heading={
+              flags.b07Enabled
+                ? PHASE_B_APPROVED_CONTENT.b07ResultsHeading
+                : null
+            }
+            b07Disclaimer={
+              flags.b07Enabled
+                ? PHASE_B_APPROVED_CONTENT.b07ResultsDisclaimer
+                : null
+            }
+          />
           <PatientReviewsSection />
           <NationalSafetyAndTravel />
           <HairRestorationJourneyTeaser />
@@ -76,7 +129,7 @@ export default function Home() {
           >
             <HomepageArticlesSection />
           </Suspense>
-          <NationalFaqsAndNextStep />
+          <NationalFaqsAndNextStep extraFaqs={activeExtraFaqs} />
           <PremiumConsultationCta
             eyebrow="Ryan Clinic · Personal Consultation"
             heading={nextStep.h2}

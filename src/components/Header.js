@@ -169,6 +169,7 @@ export default function Header() {
               alt="Ryan Clinic — Hair Transplant in India"
               width={434}
               height={188}
+              sizes="(max-width: 640px) 120px, 160px"
               priority
               style={{ width: "auto" }}
               className="h-[48px] w-auto object-contain sm:h-[54px] xl:h-[62px]"
@@ -491,6 +492,7 @@ export default function Header() {
                     alt="Ryan Clinic"
                     width={434}
                     height={188}
+                    sizes="120px"
                     style={{ width: "auto" }}
                     className="h-9 w-auto object-contain"
                   />

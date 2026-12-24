@@ -4,9 +4,9 @@ export const MALE_TREATMENT_DATA = {
   eyebrow: "Ryan Clinic · Treatment Guide",
   seo: {
     primaryKeyword: "Male Hair Transplant in India",
-    title: "Ryan Clinic: Male Hair Transplant in India",
+    title: "Male Hair Transplant in India: Cost & Options | Ryan Clinic",
     description:
-      "Explore male hair transplant in India at Ryan Clinic. Understand male pattern baldness, hairline restoration, FUE, graft costs and recovery. Book a consultation.",
+      "Explore male hair transplant in India at Ryan Clinic. Learn about male pattern baldness, hairline and crown restoration, FUE, graft costs, risks and recovery.",
     canonicalUrl: "https://www.ryanclinic.com/male-hair-transplant",
     ogImageAlt: "Ryan Clinic male hair restoration guide",
   },
@@ -15,27 +15,32 @@ export const MALE_TREATMENT_DATA = {
     procedureName: "Male scalp hair transplant",
     procedureDescription:
       "Surgical redistribution of hair-bearing follicular units to areas of permanent scalp hair loss in suitable men.",
+    condition: {
+      name: "Androgenetic alopecia",
+      alternateName: "Male pattern hair loss",
+    },
   },
   hero: {
     h1: "Male Hair Transplant in India",
     subhead: "A hairline designed for you, with your future in mind.",
-    body: "Considering male hair transplant in India? Ryan Clinic helps you explore surgical hair restoration for a receding hairline, thinning mid-scalp or bald crown. Start with a clinical assessment of your hair loss, donor hair and realistic coverage goals before choosing a treatment.",
+    body: "Male hair transplant in India is a surgical option for suitable men with permanent scalp hair loss. Hair-bearing follicular units are moved from donor areas to thinning or bald regions, such as the frontal hairline, mid-scalp or crown. Ryan Clinic begins with an assessment of your hair-loss pattern, donor supply and long-term coverage goals before recommending a treatment plan.",
     primaryCta: { label: "Book a Consultation", href: "/contact-us" },
     secondaryCta: {
-      label: "Request a Cost Estimate",
-      href: "/hair-transplant-cost",
+      label: "Request a Written Cost Estimate",
+      href: "/hair-transplant-cost#budget-calculator",
     },
   },
   definition: {
     eyebrow: "Overview",
-    h2: "What Is Male Hair Transplant in India?",
+    h2: "What Is a Hair Transplant for Men?",
     paragraphs: [
-      "A male hair transplant is a surgical procedure that redistributes hair-bearing follicular units from suitable donor areas to parts of the scalp affected by permanent hair loss. It does not create new follicles or cure the underlying cause of pattern baldness. The aim is to improve coverage while respecting the limits of your donor supply.",
+      "A hair transplant for men is not a standard graft package. It is a surgical procedure that redistributes hair-bearing follicular units from suitable donor areas to parts of the scalp affected by permanent hair loss. It does not create new follicles or stop further thinning in untreated native hair.",
+      "The frontal hairline frames the face, while the crown often needs careful planning around the natural hair whorl and a larger area of thinning. A clinician should consider future hair loss, existing native hair and how much donor hair can be safely used over time.",
     ],
   },
   whyConsider: {
     eyebrow: "Clinical Approach",
-    h2: "Why Consider Ryan Clinic for Male Hair Transplant in India?",
+    h2: "Long-Term Priorities for Male Hair Restoration",
     items: [
       {
         h3: "Diagnosis before surgery",
@@ -73,32 +78,32 @@ export const MALE_TREATMENT_DATA = {
   },
   scaleTable: {
     eyebrow: "Pattern Classification",
-    h2: "Norwood Scale and Male Hair Transplant in India",
+    h2: "Norwood Scale and Long-Term Hair Restoration",
     intro:
-      "The Hamilton–Norwood scale describes common patterns of male hair loss. It is a useful discussion tool, not a prescription for a fixed graft count.",
-    headers: ["Pattern / stage", "Planning consideration"],
+      "The Hamilton–Norwood scale describes common patterns of male hair loss. It is a clinical communication tool, not a diagnosis or a prescription for a fixed graft count; donor characteristics and ongoing progression determine suitability.",
+    headers: ["Pattern / stage", "Clinical planning consideration"],
     rows: [
       [
         "I–II: early recession",
-        "Assess progression and whether non-surgical management is appropriate.",
+        "Early hair loss assessment: evaluate progression and conservative or non-surgical options; early recession alone is not an indication for surgery.",
       ],
       [
         "III: deeper temple recession",
-        "Consider a conservative frontal design if suitable.",
+        "Frontal restoration priorities: plan a conservative, age-appropriate hairline shape while preserving donor reserve for potential future thinning.",
       ],
       [
         "IV–V: frontal and/or crown loss",
-        "Prioritise coverage according to safe donor capacity.",
+        "Crown coverage & donor balance: prioritise frontal framing versus crown whorl coverage according to limited donor supply rather than fixed graft packages.",
       ],
       [
         "VI–VII: extensive loss",
-        "Full coverage may not be feasible; discuss staged or limited restoration.",
+        "Staged or limited restoration: extensive baldness can exceed safe donor supply; full density may be unrealistic, so discuss staged coverage honestly.",
       ],
     ],
   },
   areasBlock: {
     eyebrow: "Treatment Areas",
-    h2: "Areas Treated by Male Hair Transplant in India",
+    h2: "Receding Hairline, Temple and Crown Restoration",
     items: [
       {
         h3: "Receding hairline and temples",
@@ -117,7 +122,7 @@ export const MALE_TREATMENT_DATA = {
   },
   comparison: {
     eyebrow: "Surgical Techniques",
-    h2: "Techniques for Male Hair Transplant in India",
+    h2: "FUE, Sapphire FUE and FUT Compared",
     intro:
       "The harvesting method and the way grafts are implanted are separate clinical decisions. Discuss which methods are appropriate and actually available at your treating location.",
     headers: ["Technique", "How it works"],
@@ -144,16 +149,16 @@ export const MALE_TREATMENT_DATA = {
   shavingNote: null,
   suitability: {
     eyebrow: "Candidacy",
-    h2: "Who Is Suitable for Male Hair Transplant in India?",
+    h2: "Who Is Suitable for Male Hair Transplant?",
     paragraphs: [
       "Potential candidates include adults with a diagnosed pattern of permanent hair loss, adequate donor hair, acceptable surgical health and realistic expectations. Suitability depends on a medical examination, not age or Norwood stage alone.",
-      "Male hair transplant in India may be inappropriate when hair loss is unstable, donor hair is insufficient or scalp disease is active. Medical care or postponing surgery may be the better option.",
+      "Male hair transplant may be inappropriate when hair loss is unstable, donor hair is insufficient or scalp disease is active. Medical care or postponing surgery may be the better option.",
     ],
     unsuitableBlock: null,
   },
   steps: {
     eyebrow: "Procedure Stages",
-    h2: "How Does Male Hair Transplant in India Work?",
+    h2: "How Male Hair Transplant Works",
     items: [
       {
         h3: "1. Consultation and diagnosis",
@@ -175,22 +180,22 @@ export const MALE_TREATMENT_DATA = {
   },
   cost: {
     eyebrow: "Cost Guidance",
-    h2: "Cost of Male Hair Transplant in India",
+    h2: "Male Hair Transplant Cost in India",
     paragraphs: [
-      "The cost of male hair transplant in India depends on graft requirements, donor characteristics, technique, clinician involvement, location and the care included. Ask for a written quotation that specifies tests, medicines, follow-up and applicable taxes.",
+      "Male hair transplant cost in India depends on safe graft requirements, technique, surgical complexity and the services included. Request a written quotation that states whether billing is per graft, per hair or per package and includes applicable taxes, tests, medicines and follow-up. Treatment planning should determine the graft count; a budget alone cannot determine suitability.",
     ],
-    headers: ["Illustrative graft count", "Example at Rs 50 per graft"],
+    headers: ["Illustrative graft count", "Illustration at ₹50 per graft"],
     rows: [
-      ["1,000", "Rs 50,000"],
-      ["2,000", "Rs 1,00,000"],
-      ["3,000", "Rs 1,50,000"],
+      ["1,000", "₹50,000 (arithmetic only)"],
+      ["2,000", "₹1,00,000 (arithmetic only)"],
+      ["3,000", "₹1,50,000 (arithmetic only)"],
     ],
     disclaimer:
       "These are arithmetic examples only, excluding other charges. They are not Ryan Clinic rates or graft recommendations. A graft can contain several hairs; confirm the billing unit.",
     ctas: [
       {
-        label: "View Hair Transplant Cost in India",
-        href: "/hair-transplant-cost",
+        label: "View Hair Transplant Cost Calculator",
+        href: "/hair-transplant-cost#budget-calculator",
         primary: true,
       },
       {
@@ -202,13 +207,13 @@ export const MALE_TREATMENT_DATA = {
   },
   results: {
     eyebrow: "Patient Outcomes",
-    h2: "Male Hair Transplant in India: Before and After",
-    body: "When reviewing results, compare patients with similar initial hair loss and donor characteristics. Look for documented graft counts, dates and consistent photographs rather than selected images alone. No result guarantees the outcome of another patient.",
+    h2: "Male Hair Transplant Results and Expectations",
+    body: "When reviewing results for frontal, crown, or advanced-pattern restoration, compare patients with similar initial hair loss and donor characteristics. Look for documented graft counts, dates and consistent photographs rather than selected images alone. No result guarantees the outcome of another patient.",
     cta: { label: "View Patient Results", href: "/hair-transplant-results" },
   },
   recovery: {
     eyebrow: "Healing & Timeline",
-    h2: "Recovery After Male Hair Transplant in India",
+    h2: "Recovery and Hair Growth Timeline",
     intro: null,
     headers: ["Time after surgery", "Possible experience"],
     rows: [
@@ -221,71 +226,109 @@ export const MALE_TREATMENT_DATA = {
   },
   risks: {
     eyebrow: "Safety & Alternatives",
-    h2: "Risks and Alternatives to Male Hair Transplant in India",
+    h2: "Risks and Non-Surgical Alternatives",
     paragraphs: [
       "Surgery carries risks including infection, bleeding, scarring, anaesthetic reactions, poor graft growth and donor depletion. Native hair may continue thinning. Discuss appropriate medical treatment, observation or cosmetic options before deciding. Do not start or stop prescription medicines without your treating clinician’s advice.",
     ],
   },
   extraSections: [],
+  clinicalGovernance: {
+    medicalAuthor: null,
+    medicalReviewer: null,
+    qualifications: null,
+    registrationAuthority: null,
+    registrationNumber: null,
+    reviewedDate: null,
+    documentedCases: [],
+  },
+  clinicalDrafts: {
+    references: [
+      {
+        label: "AAD — Male Pattern Hair Loss Treatment",
+        url: "https://www.aad.org/public/diseases/hair-loss/treatment/male-pattern-hair-loss-treatment",
+      },
+      {
+        label: "AAD — Hair Transplantation Candidacy",
+        url: "https://www.aad.org/public/diseases/hair-loss/treatment/transplant",
+      },
+      {
+        label: "NHS — Hair Transplant: Procedure, Risks & Timeline",
+        url: "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/hair-transplant/",
+      },
+    ],
+    extraFaqs: [
+      {
+        question: "What is the difference between a graft and a hair?",
+        answer:
+          "A follicular-unit graft may contain one or several hairs. Confirm whether the clinic charges by hair, graft or package.",
+      },
+      {
+        question: "Is ₹2 lakh enough for a male hair transplant?",
+        answer:
+          "It depends on the treatment plan and written total estimate. A quote should specify the billing unit, tests, medicines, taxes and aftercare so you can compare accurately.",
+      },
+      {
+        question: "Can a crown hair transplant improve baldness?",
+        answer:
+          "It may improve coverage in suitable candidates. The crown’s area, natural hair whorl and finite donor supply influence the treatment plan.",
+      },
+    ],
+  },
   faqs: {
     h2: "Frequently Asked Questions",
     items: [
       {
-        question: "Is male hair transplant in India permanent?",
+        question: "How long do male hair transplants last?",
         answer:
           "Surviving grafts may provide durable growth, but future native hair loss and individual graft survival affect long-term coverage.",
       },
       {
-        question: "What is the right age for male hair transplant in India?",
+        question: "What is the right age for a male hair transplant?",
         answer:
           "There is no single ideal age. The clinician should assess hair-loss progression, donor supply, health and long-term goals.",
       },
       {
-        question: "How much does male hair transplant in India cost?",
+        question: "What is the cost of male hair transplant in India?",
         answer:
           "The total varies with graft count, method and included care. Request a written quotation after medical assessment.",
       },
       {
-        question:
-          "Is male hair transplant in India suitable for Norwood grade 7?",
+        question: "Can men with Norwood grade 6 or 7 have a transplant?",
         answer:
-          "Some men may be suitable for limited restoration. Extensive baldness can exceed the safe donor supply, making full coverage unrealistic.",
+          "Some men may be suitable for limited or staged restoration. Extensive baldness can exceed the safe donor supply, making full coverage unrealistic.",
       },
       {
-        question: "Is male hair transplant in India painful?",
+        question: "Is a male hair transplant painful?",
         answer:
           "Local anaesthesia is generally used. Some discomfort during administration and soreness during healing may occur.",
       },
       {
-        question:
-          "Can male hair transplant in India restore a receding hairline?",
+        question: "Can hair transplant restore a receding hairline?",
         answer:
           "Suitable candidates may achieve improved frontal coverage. Hairline height and shape should account for donor hair and future recession.",
       },
       {
-        question: "Can male hair transplant in India be done without shaving?",
+        question: "Can I have a male hair transplant without shaving?",
         answer:
           "Some procedures may allow partial or no shaving. Feasibility depends on the surgical plan and available options.",
       },
       {
-        question: "How many grafts are needed for male hair transplant in India?",
+        question: "How many grafts do I need for a male hair transplant?",
         answer:
           "The count depends on safe donor capacity, hair characteristics, thinning area and agreed coverage. Norwood grade alone cannot determine it.",
       },
       {
-        question:
-          "When will results appear after male hair transplant in India?",
+        question: "When will new hair start growing after male transplant?",
         answer:
           "Growth develops gradually over months; maturation may take a year or longer. Individual timelines vary.",
       },
       {
-        question: "Will male hair transplant in India stop future baldness?",
+        question: "Does surgery stop future male pattern baldness?",
         answer:
           "No. Surgery redistributes follicles but does not stop the progression of pattern hair loss in native hair.",
       },
       {
-        question:
-          "How can I book male hair transplant in India at Ryan Clinic?",
+        question: "How can I book a male hair transplant consultation at Ryan Clinic?",
         answer:
           "Contact the clinic to arrange an assessment, confirm the treating location and discuss suitability, technique and costs.",
       },

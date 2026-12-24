@@ -1,5 +1,7 @@
 "use client";
 
+import { FormPrivacyNotice } from "@/components/shared/PrivacyPolicyContext";
+
 import { useState } from "react";
 import {
   ArrowRight,
@@ -511,6 +513,7 @@ export default function ContactConsultationForm() {
                 Submitted securely to Ryan Clinic&rsquo;s consultation desk · Our
                 team will contact you shortly.
               </p>
+              <FormPrivacyNotice className="mt-1.5 text-center" />
             </div>
           </form>
         )}

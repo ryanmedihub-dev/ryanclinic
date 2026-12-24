@@ -43,11 +43,72 @@ export const DOCTOR_PROFILES = [
 ];
 
 export const DOCTOR_FIELD_LABELS = [
+  ["designation", "Designation"],
   ["qualifications", "Qualifications"],
+  ["certifications", "Certifications"],
   ["registration", "Medical registration"],
   ["specialization", "Specialization"],
   ["experience", "Clinical experience"],
   ["branch", "Clinic branch"],
   ["expertise", "Clinical focus"],
   ["responsibilities", "Role in your procedure"],
+];
+
+/**
+ * Development-only replaceable doctor placeholder records (B06).
+ * Preserves each card's exact existing image path; never published as verified
+ * clinicians, never emits Physician/Person JSON-LD, never added to sitemap.
+ */
+export const DOCTOR_PLACEHOLDER_PREVIEW_PROFILES = [
+  {
+    id: "doctor-placeholder-01",
+    isPlaceholder: true,
+    isVerified: false,
+    publicationStatus: "draft",
+    portrait: "/images/clinic/team-gallery.jpg",
+    portraitAlt: "Illustrative clinical team image (Doctor Profile 01 placeholder)",
+    name: "Doctor Profile 01 (Pending Verification)",
+    designation: "Hair Restoration Clinician (Placeholder)",
+    qualifications: "Pending verification",
+    certifications: "Pending verification",
+    registrationAuthority: "Pending verification",
+    registration: "Pending verification",
+    specialization: "FUE & Sapphire FUE Hair Restoration (Placeholder)",
+    experience: "Pending verification",
+    branch: "Clinic association pending verification",
+  },
+  {
+    id: "doctor-placeholder-02",
+    isPlaceholder: true,
+    isVerified: false,
+    publicationStatus: "draft",
+    portrait: "/images/clinic/turkey-2.jpeg",
+    portraitAlt: "Illustrative procedure image (Doctor Profile 02 placeholder)",
+    name: "Doctor Profile 02 (Pending Verification)",
+    designation: "Surgical Hair Restoration Specialist (Placeholder)",
+    qualifications: "Pending verification",
+    certifications: "Pending verification",
+    registrationAuthority: "Pending verification",
+    registration: "Pending verification",
+    specialization: "Follicular Unit Extraction & Implantation (Placeholder)",
+    experience: "Pending verification",
+    branch: "Clinic association pending verification",
+  },
+  {
+    id: "doctor-placeholder-03",
+    isPlaceholder: true,
+    isVerified: false,
+    publicationStatus: "draft",
+    portrait: "/images/clinic/service-1.jpg",
+    portraitAlt: "Illustrative consultation image (Doctor Profile 03 placeholder)",
+    name: "Doctor Profile 03 (Pending Verification)",
+    designation: "Hair Restoration & Aftercare Clinician (Placeholder)",
+    qualifications: "Pending verification",
+    certifications: "Pending verification",
+    registrationAuthority: "Pending verification",
+    registration: "Pending verification",
+    specialization: "Scalp Assessment & Post-Procedure Care (Placeholder)",
+    experience: "Pending verification",
+    branch: "Clinic association pending verification",
+  },
 ];

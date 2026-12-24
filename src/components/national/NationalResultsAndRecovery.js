@@ -66,7 +66,10 @@ const MOSAIC_LAYOUT = [
   { left: "74.5%", top: "45%", width: "16.5%", height: "44%", z: 15 },
 ];
 
-export default function NationalResultsAndRecovery() {
+export default function NationalResultsAndRecovery({
+  b07Heading = null,
+  b07Disclaimer = null,
+}) {
   const { results, recovery } = NATIONAL_SECTIONS;
   const [selected, setSelected] = useState(0);
   const [hoveredIdx, setHoveredIdx] = useState(null);
@@ -94,28 +97,40 @@ export default function NationalResultsAndRecovery() {
             <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#E30A17]">
               {PATIENT_GALLERY_ITEMS.some(isApprovedBeforeAfterCase)
                 ? "Documented Patient Cases"
-                : "Patient Gallery · Standalone Portraits"}
+                : "Gallery · Illustrative Portraits"}
             </p>
             <h2
               id="results-india-heading"
               className="mt-2 font-display text-2xl font-extrabold leading-[1.12] tracking-tight text-[#171717] sm:text-3xl lg:text-[36px]"
             >
-              {results.h2}
+              {b07Heading || results.h2}
             </h2>
             <p className="mt-2.5 text-xs leading-relaxed text-[#525252] sm:text-sm">
               {results.body}{" "}
               <Link
-                href="/gallery"
+                href={results.galleryCta?.href || "/gallery"}
                 className="font-bold text-[#E30A17] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17]"
               >
-                View full gallery.
+                {results.galleryCta?.label || "View Gallery"}
+              </Link>
+              {" · "}
+              <Link
+                href={results.cta.href}
+                className="font-bold text-[#171717] underline-offset-4 hover:text-[#E30A17] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E30A17]"
+              >
+                {results.cta.label}
               </Link>
             </p>
+            {b07Disclaimer && b07Disclaimer !== results.body && (
+              <p className="mt-2 text-xs leading-relaxed text-[#525252] sm:text-sm">
+                {b07Disclaimer}
+              </p>
+            )}
           </Reveal>
 
           {/* Desktop Staggered / Overlapping 17-Portrait Mosaic (>= 1024px) — Wider, Same Compact Height */}
           <div
-            aria-label="Ryan Clinic patient results portrait mosaic"
+            aria-label="Ryan Clinic patient gallery portrait mosaic"
             className="relative mx-auto mt-6 hidden h-[400px] w-full max-w-[1420px] xl:h-[420px] lg:block"
           >
             {PATIENT_GALLERY_ITEMS.map((item, idx) => {
@@ -217,8 +232,8 @@ export default function NationalResultsAndRecovery() {
             onClose={() => setLightboxOpen(false)}
             item={active}
             title={`${active.alt} (${selected + 1} / ${total})`}
-            ariaLabel={`Patient portrait ${selected + 1} of ${total}`}
-            footerNote="Individual portrait · Individual outcomes vary."
+            ariaLabel={`Gallery portrait ${selected + 1} of ${total}`}
+            footerNote="Illustrative portrait · Not a verified before-and-after record. Individual outcomes vary."
             ctaLabel={results.cta.label}
             ctaHref={results.cta.href}
             onPrev={() => setSelected((p) => (p - 1 + total) % total)}

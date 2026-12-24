@@ -24,6 +24,7 @@ export function Reveal({ as = "div", delay = 0, className, children, ...rest }) 
   const Tag = TAGS[as] || motion.div;
   return (
     <Tag
+      data-reveal="1"
       className={className}
       variants={fadeUp}
       custom={delay}
@@ -42,6 +43,7 @@ export function Stagger({ as = "div", gap = 0.08, delay = 0, className, children
   const Tag = TAGS[as] || motion.div;
   return (
     <Tag
+      data-reveal="1"
       className={className}
       variants={stagger(gap, delay)}
       initial="hidden"
@@ -67,6 +69,7 @@ export function Item({ as = "div", className, children, ...rest }) {
 export function MaskReveal({ delay = 0, className, children }) {
   return (
     <motion.div
+      data-reveal="1"
       className={className}
       variants={maskReveal}
       custom={delay}

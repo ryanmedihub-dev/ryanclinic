@@ -4,9 +4,9 @@ export const FEMALE_TREATMENT_DATA = {
   eyebrow: "Ryan Clinic · Treatment Guide",
   seo: {
     primaryKeyword: "Female Hair Transplant in India",
-    title: "Ryan Clinic: Female Hair Transplant in India",
+    title: "Female Hair Transplant in India: Cost & Options | Ryan Clinic",
     description:
-      "Explore female hair transplant in India at Ryan Clinic. Learn about women’s hair loss, donor assessment, FUE, treatment costs and recovery. Book a consultation.",
+      "Explore female hair transplant in India at Ryan Clinic. Learn about hair loss in women, no-shave options, donor assessment, costs and recovery.",
     canonicalUrl: "https://www.ryanclinic.com/female-hair-transplant",
     ogImageAlt: "Ryan Clinic female hair restoration guide",
   },
@@ -15,27 +15,35 @@ export const FEMALE_TREATMENT_DATA = {
     procedureName: "Female scalp hair transplant",
     procedureDescription:
       "Surgical redistribution of suitable hair-bearing follicular units to areas of permanent scalp hair loss in selected women.",
+    condition: {
+      name: "Androgenetic alopecia",
+      alternateName: "Female pattern hair loss",
+    },
   },
   hero: {
     h1: "Female Hair Transplant in India",
     subhead: "Personalised hair restoration, with your individual needs in mind.",
-    body: "Considering female hair transplant in India? Ryan Clinic invites you to explore treatment options for thinning hair, a widening parting or a receding hairline. Begin with an individual clinical assessment to understand the cause of hair loss, donor hair quality and whether surgery is appropriate.",
-    primaryCta: { label: "Book a Consultation", href: "/contact-us" },
+    body: "Female hair transplant in India is a surgical option for selected women with permanent, stable hair loss and sufficient donor hair. Ryan Clinic helps patients explore restoration for a widening parting, thinning at the top of the scalp and hairline loss. The starting point is a personalised scalp assessment to understand the cause, donor stability and realistic coverage. Surgery may not be appropriate when hair loss is temporary or affects the donor area.",
+    primaryCta: {
+      label: "Book a Female Hair Loss Assessment",
+      href: "/contact-us",
+    },
     secondaryCta: {
-      label: "Request a Cost Estimate",
-      href: "/hair-transplant-cost",
+      label: "Request a Personalised Cost Estimate",
+      href: "/hair-transplant-cost#budget-calculator",
     },
   },
   definition: {
     eyebrow: "Overview",
-    h2: "What Is Female Hair Transplant in India?",
+    h2: "What Is a Hair Transplant for Women?",
     paragraphs: [
-      "A female hair transplant is surgery that moves suitable hair-bearing follicular units to an area of permanent hair loss. It redistributes existing follicles rather than creating new ones. In women, thinning can also affect potential donor areas, so an assessment of the entire scalp is essential.",
+      "A hair transplant for women is a surgical procedure that moves suitable hair-bearing follicular units from a stable donor area to a region of permanent scalp hair loss. It redistributes existing follicles rather than creating new ones, and it does not stop every cause of future hair loss.",
+      "Hair loss in women can have several causes. Female pattern hair loss may present as a widening central parting; temporary shedding, traction from hairstyles and inflammatory scalp disorders may require different care. A clinician evaluates the pattern, medical history and donor hair before discussing surgical or non-surgical options. Tests are selected only when the clinical assessment indicates a need.",
     ],
   },
   whyConsider: {
     eyebrow: "Clinical Approach",
-    h2: "Why Consider Ryan Clinic for Female Hair Transplant in India?",
+    h2: "What Makes Assessment Different for Women?",
     items: [
       {
         h3: "Diagnosis before treatment",
@@ -77,41 +85,41 @@ export const FEMALE_TREATMENT_DATA = {
   },
   scaleTable: {
     eyebrow: "Pattern Classification",
-    h2: "Ludwig Scale and Female Hair Transplant in India",
+    h2: "Ludwig Scale and Donor Hair Assessment",
     intro:
-      "The Ludwig scale describes common patterns of female pattern hair loss. It is a visual classification, not a formula for how many grafts are needed.",
+      "The Ludwig scale describes common patterns of female pattern hair loss. It is a visual classification, not an automatic surgical prescription or a formula for how many grafts are needed.",
     headers: ["Pattern", "Clinical planning consideration"],
     rows: [
       [
-        "Ludwig I: mild thinning",
-        "Assess progression and consider non-surgical options first.",
+        "Ludwig I: mild central thinning",
+        "Surgery is not automatic; assess progression and consider non-surgical management when appropriate.",
       ],
       [
-        "Ludwig II: more noticeable thinning",
-        "Assess donor stability and whether additional coverage is feasible.",
+        "Ludwig II: widening parting or crown thinning",
+        "Evaluate diagnosis, donor stability and whether safe additional coverage is feasible.",
       ],
       [
         "Ludwig III: extensive thinning",
-        "Carefully evaluate donor capacity and realistic achievable density.",
+        "Extensive loss may restrict safe restoration; counsel honestly on achievable coverage without assigning graft counts from grade alone.",
       ],
     ],
   },
   areasBlock: null,
   suitability: {
     eyebrow: "Candidacy",
-    h2: "Who Is Suitable for Female Hair Transplant in India?",
+    h2: "Who Is Suitable for Female Hair Restoration?",
     paragraphs: [
       "Selected women with stable, permanent hair loss, sufficient donor hair and realistic expectations may be candidates. Some cases of longstanding traction-related loss or stable scars may be considered after specialist evaluation.",
     ],
     unsuitableBlock: {
-      h3: "When female hair transplant in India may not be suitable",
-      body: "Diffuse thinning involving donor areas, active scalp disease, temporary shedding or rapidly progressing hair loss may make surgery inappropriate. Medical treatment or observation may be recommended instead.",
-      cta: { label: "Arrange an Individual Scalp Assessment", href: "/contact-us" },
+      h3: "When female hair transplant may not be suitable",
+      body: "Diffuse thinning involving donor areas, active scalp inflammation, temporary or postpartum shedding, or rapidly progressing hair loss may make surgery inappropriate. Medical treatment or observation may be recommended instead.",
+      cta: { label: "Book a Female Hair Loss Assessment", href: "/contact-us" },
     },
   },
   comparison: {
     eyebrow: "Surgical Techniques",
-    h2: "Techniques for Female Hair Transplant in India",
+    h2: "FUE, Sapphire FUE and No-Shave Options for Women",
     intro:
       "The method of harvesting follicles and the method of implantation should be selected according to the diagnosis, donor hair and styling preferences. Ask which options are available at your treating clinic.",
     headers: ["Technique", "What to know"],
@@ -137,12 +145,12 @@ export const FEMALE_TREATMENT_DATA = {
   },
   shavingNote: {
     eyebrow: "Styling & Privacy",
-    h2: "Can Female Hair Transplant in India Be Done Without Shaving?",
-    body: "Some surgical plans may allow concealed trimming, partial shaving or an unshaven approach. These options depend on graft count, donor characteristics and clinician experience. Confirm availability; no-shave surgery is not suitable for everyone.",
+    h2: "Discreet Treatment Planning and No-Shave Options",
+    body: "Many women want to understand whether hair needs to be trimmed, how the donor area may look during healing and when they can return to normal styling. Ask the clinical team about the trim approach suitable for your graft plan. Concealed or limited trimming may be possible in selected cases, but a completely unshaven procedure cannot be promised for every patient.",
   },
   steps: {
     eyebrow: "Procedure Stages",
-    h2: "How Does Female Hair Transplant in India Work?",
+    h2: "How Female Hair Transplant Works",
     items: [
       {
         h3: "1. Consultation and assessment",
@@ -164,26 +172,26 @@ export const FEMALE_TREATMENT_DATA = {
   },
   cost: {
     eyebrow: "Cost Guidance",
-    h2: "Cost of Female Hair Transplant in India",
+    h2: "Female Hair Transplant Cost in India",
     paragraphs: [
-      "The cost of female hair transplant in India varies with planned graft count, method, clinical complexity, shaving requirements and included care. Request a written quote specifying tests, prescribed medicines, follow-up, additional charges and applicable taxes.",
+      "The cost of female hair transplant in India varies with planned graft count, method, clinical complexity, trimming requirements and included care. Request a written quote specifying tests, prescribed medicines, follow-up, additional charges and applicable taxes.",
     ],
-    headers: ["Illustrative graft count", "Example at Rs 50 per graft"],
+    headers: ["Illustrative graft count", "Illustration at ₹50 per graft"],
     rows: [
-      ["1,000", "Rs 50,000"],
-      ["2,000", "Rs 1,00,000"],
-      ["3,000", "Rs 1,50,000"],
+      ["1,000", "₹50,000 (arithmetic only)"],
+      ["2,000", "₹1,00,000 (arithmetic only)"],
+      ["3,000", "₹1,50,000 (arithmetic only)"],
     ],
     disclaimer:
       "These are arithmetic examples, not Ryan Clinic prices or medical graft recommendations. One graft can contain multiple hairs. Confirm how the clinic calculates its charges.",
     ctas: [
       {
-        label: "View Hair Transplant Cost in India",
-        href: "/hair-transplant-cost",
+        label: "Request a Personalised Cost Estimate",
+        href: "/hair-transplant-cost#budget-calculator",
         primary: true,
       },
       {
-        label: "Request a Personalised Estimate",
+        label: "Book a Female Hair Loss Assessment",
         href: "/contact-us",
         primary: false,
       },
@@ -191,13 +199,13 @@ export const FEMALE_TREATMENT_DATA = {
   },
   results: {
     eyebrow: "Patient Outcomes",
-    h2: "Female Hair Transplant in India: Before and After",
-    body: "Compare documented cases with a similar diagnosis, donor quality and degree of thinning. Photographs should show comparable lighting, styling, dates and graft details where available. Individual outcomes vary.",
+    h2: "Female Hair Transplant Results and Expectations",
+    body: "Review documented outcomes from patients with similar hair-loss patterns and donor characteristics. Photographs should show comparable lighting, styling, dates and graft details where available. Results, scar appearance, density and growth timelines vary.",
     cta: { label: "View Patient Results", href: "/hair-transplant-results" },
   },
   recovery: {
     eyebrow: "Healing & Timeline",
-    h2: "Recovery After Female Hair Transplant in India",
+    h2: "Recovery and Hair Growth Timeline",
     intro: null,
     headers: ["Period", "Possible experience"],
     rows: [
@@ -213,87 +221,131 @@ export const FEMALE_TREATMENT_DATA = {
   },
   risks: {
     eyebrow: "Safety & Alternatives",
-    h2: "Risks and Alternatives to Female Hair Transplant in India",
+    h2: "Recovery, Risks and Non-Surgical Alternatives",
     paragraphs: [
       "Potential complications include bleeding, infection, scarring, poor growth and temporary or lasting loss of surrounding hair. Appropriate medical therapy may help some patients manage their underlying condition. Discuss non-surgical options and pregnancy or breastfeeding plans with your clinician; do not self-medicate.",
     ],
   },
   extraSections: [],
+  clinicalGovernance: {
+    medicalAuthor: null,
+    medicalReviewer: null,
+    qualifications: null,
+    registrationAuthority: null,
+    registrationNumber: null,
+    reviewedDate: null,
+    documentedCases: [],
+  },
+  clinicalDrafts: {
+    references: [
+      {
+        label: "ISHRS — Hair Transplantation for Women",
+        url: "https://ishrs.org/hair-transplant-for-women/",
+      },
+      {
+        label: "ASPS — Hair Transplant for Women",
+        url: "https://www.plasticsurgery.org/cosmetic-procedures/hair-transplantation-and-restoration/women",
+      },
+      {
+        label: "AAD — Female Pattern Hair Loss & Diagnosis",
+        url: "https://www.aad.org/public/diseases/hair-loss/types/female-pattern",
+      },
+      {
+        label: "NHS — Hair Transplant Overview, Recovery & Risks",
+        url: "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/hair-transplant/",
+      },
+    ],
+    extraFaqs: [
+      {
+        question: "Can women with diffuse thinning get a transplant?",
+        answer:
+          "It depends on the diagnosis and donor stability. When the potential donor zone is also affected, there may be insufficient safe hair to redistribute. A specialist must evaluate the entire scalp.",
+      },
+      {
+        question: "Can postpartum shedding be treated with a transplant?",
+        answer:
+          "Postpartum shedding can be temporary. It is important to diagnose the cause, allow appropriate assessment and discuss timing rather than assuming surgery is necessary.",
+      },
+      {
+        question: "What is shock loss?",
+        answer:
+          "Temporary shedding can affect transplanted shafts or nearby native hair after surgery; some loss may persist. Ask the treating clinician what to expect and when to seek review.",
+      },
+    ],
+  },
   faqs: {
     h2: "Frequently Asked Questions",
     items: [
       {
-        question: "Is female hair transplant in India suitable for every woman?",
+        question: "Is female hair transplantation suitable for everyone?",
         answer:
           "No. A diagnosis, sufficient stable donor hair and a realistic coverage plan are essential. Some women are better suited to medical or non-surgical care.",
       },
       {
         question: "How much does female hair transplant in India cost?",
         answer:
-          "Pricing depends on graft count, technique, shaving requirements and included care. Request a personalised written quotation.",
+          "Pricing depends on graft count, technique, trimming requirements and included care. Request a personalised written quotation.",
       },
       {
-        question: "Is female hair transplant in India permanent?",
+        question: "Will female hair transplant results last forever?",
         answer:
           "Surviving transplanted follicles may provide lasting growth, but graft survival varies and existing hair may continue to thin.",
       },
       {
-        question:
-          "Can female hair transplant in India treat a widening parting?",
+        question: "Can a female hair transplant treat a widening parting?",
         answer:
           "It may improve coverage in selected patients with stable loss and sufficient donor hair. The underlying cause must be assessed first.",
       },
       {
-        question: "Is female hair transplant in India painful?",
+        question: "Does a female hair transplant hurt?",
         answer:
           "Local anaesthesia is typically used. Discomfort during administration and tenderness during healing may occur.",
       },
       {
-        question:
-          "Can I get female hair transplant in India without shaving my head?",
+        question: "Can female hair transplant be done without shaving?",
         answer:
           "Partial or concealed trimming and selected unshaven approaches may be possible, depending on the procedure and clinic availability.",
       },
       {
-        question:
-          "How many grafts are needed for female hair transplant in India?",
+        question: "How many grafts does a woman need?",
         answer:
           "The count depends on donor quality, the treatment area and safe coverage goals. A Ludwig stage alone cannot determine graft requirements.",
       },
       {
-        question:
-          "When will I see results after female hair transplant in India?",
+        question: "When will new growth appear after female hair transplant?",
         answer:
           "New growth may appear after several months, with maturation continuing for a year or longer. Timelines vary.",
       },
       {
-        question: "Does female hair transplant in India leave scars?",
+        question: "Will a female hair transplant leave scars?",
         answer:
           "Yes. FUE may leave small extraction scars and FUT typically leaves a linear scar. Neither method is completely scar-free.",
       },
       {
-        question: "Can female hair transplant in India stop ongoing hair loss?",
+        question: "Can female hair transplant stop ongoing hair loss?",
         answer:
           "No. Surgery moves follicles and does not treat every underlying cause. Continued medical management may be appropriate.",
       },
       {
-        question:
-          "How can I book female hair transplant in India at Ryan Clinic?",
+        question: "How can I book a female hair loss assessment at Ryan Clinic?",
         answer:
-          "Contact the clinic to confirm the treating location, arrange an assessment and discuss suitability, costs and available treatment options.",
+          "Contact the clinic to confirm the treating location, arrange a private assessment and discuss suitability, costs and available treatment options.",
       },
     ],
   },
   finalCta: {
     eyebrow: "Ryan Clinic · Female Hair Restoration",
     heading: "Plan Your Hair Restoration Journey",
-    body: "Explore female hair transplant in India with a qualified clinician. Discuss whether surgery is appropriate and what coverage is realistic for your individual hair loss.",
-    primaryCta: { label: "Book a Consultation", href: "/contact-us" },
+    body: "During consultation, discuss your diagnosis, suitable procedure, the role of the treating clinician, expected recovery and an itemised quotation. Confirm the actual treatment location and planned follow-up before booking.",
+    primaryCta: {
+      label: "Book a Female Hair Loss Assessment",
+      href: "/contact-us",
+    },
     secondaryCta: {
-      label: "View National Cost Guide",
-      href: "/hair-transplant-cost",
+      label: "Request a Personalised Cost Estimate",
+      href: "/hair-transplant-cost#budget-calculator",
     },
     disclaimer:
-      "Medical disclaimer: This information is educational and does not replace individual medical advice. Suitability, recovery and results vary.",
+      "Medical disclaimer: This information is educational and does not replace individual medical advice. Suitability, recovery and outcomes vary.",
   },
 };

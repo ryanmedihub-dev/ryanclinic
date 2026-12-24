@@ -8,6 +8,7 @@ import PremiumConsultationCta from "@/components/national/PremiumConsultationCta
 import { MotionProvider, Eyebrow, RedLine } from "@/components/motion/Reveal";
 import CityFaqAccordion from "@/components/cities/CityFaqAccordion";
 import { ACTIVE_BRANCHES } from "@/data/siteConfig";
+import { isServiceClinicalDraftEnabled } from "@/data/phaseBApprovalConfig";
 
 const EDITORIAL_VISUALS = {
   "fue-hair-transplant": {
@@ -190,6 +191,16 @@ export default function EditorialTreatmentPage({ data, jsonLdSchemas }) {
       </div>
     </section>
   );
+
+  const serviceDraftsEnabled = isServiceClinicalDraftEnabled(data.slug);
+  const resolvedFaqItems =
+    serviceDraftsEnabled && data.clinicalDrafts?.extraFaqs?.length
+      ? [...data.faqs.items, ...data.clinicalDrafts.extraFaqs]
+      : data.faqs.items;
+  const resolvedReferences =
+    serviceDraftsEnabled && data.clinicalDrafts?.references?.length
+      ? data.clinicalDrafts.references
+      : [];
 
   return (
     <MotionProvider>
@@ -765,6 +776,27 @@ export default function EditorialTreatmentPage({ data, jsonLdSchemas }) {
                       )}
                     </div>
                   ))}
+                  {resolvedReferences.length > 0 && (
+                    <div className="border-t border-[#EAEAEA] pt-6">
+                      <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#E30A17]">
+                        Medical References (Educational)
+                      </p>
+                      <ul className="mt-3 space-y-2 text-xs leading-relaxed text-[#525252]">
+                        {resolvedReferences.map((ref) => (
+                          <li key={ref.url}>
+                            <a
+                              href={ref.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="underline decoration-[#EAEAEA] underline-offset-4 transition-colors hover:text-[#E30A17] hover:decoration-[#E30A17]"
+                            >
+                              {ref.label}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -892,10 +924,10 @@ export default function EditorialTreatmentPage({ data, jsonLdSchemas }) {
             </div>
           </section>
 
-          {/* 9. All 11 Verbatim FAQs */}
+          {/* 9. Resolved FAQs (synced with FAQPage JSON-LD) */}
           <CityFaqAccordion
             eyebrow="Patient Questions"
-            groups={[{ h2: data.faqs.h2, items: data.faqs.items }]}
+            groups={[{ h2: data.faqs.h2, items: resolvedFaqItems }]}
             citySlug={data.slug}
           />
 

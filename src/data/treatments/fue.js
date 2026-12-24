@@ -4,40 +4,42 @@ export const FUE_TREATMENT_DATA = {
   eyebrow: "Ryan Clinic · Treatment Guide",
   seo: {
     primaryKeyword: "FUE Hair Transplant in India",
-    title: "Ryan Clinic: FUE Hair Transplant in India",
+    title: "FUE Hair Transplant in India: Cost & Procedure | Ryan Clinic",
     description:
-      "Explore FUE hair transplant in India at Ryan Clinic. Understand graft extraction, treatment cost, donor planning, recovery and risks. Book a consultation.",
+      "Explore FUE hair transplant in India at Ryan Clinic. Learn about graft costs, procedure, recovery, risks and donor assessment. Book a consultation.",
     canonicalUrl: "https://www.ryanclinic.com/fue-hair-transplant",
     ogImageAlt: "Ryan Clinic FUE treatment guide",
   },
   schema: {
-    serviceType: "FUE hair restoration",
+    serviceType: "Follicular unit extraction hair restoration",
     procedureName: "Follicular unit extraction hair transplant",
+    alternateName: "Follicular unit excision",
     procedureDescription:
-      "Surgical transfer of individually harvested follicular units from a suitable donor area to areas of hair loss.",
+      "Surgical relocation of individually harvested follicular units from a suitable donor area to areas of hair loss.",
   },
   hero: {
     h1: "FUE Hair Transplant in India",
     subhead:
       "Individual follicular units. Thoughtful donor planning. A hairline designed around you.",
-    body: "Considering FUE hair transplant in India? At Ryan Clinic, explore a personalised approach to hair restoration that starts with understanding your hair loss and available donor hair. Discuss what coverage is realistic, how the procedure works and what recovery may involve before deciding on surgery.",
-    primaryCta: { label: "Book a Consultation", href: "/contact-us" },
+    body: "FUE (follicular unit extraction, also called follicular unit excision) is a hair restoration surgery that moves individual groups of hair follicles from a suitable donor area to areas of permanent thinning. It does not create new follicles. At your Ryan Clinic consultation, discuss whether FUE is appropriate, expected coverage, donor preservation, recovery and a written cost estimate. Outcomes vary with your hair-loss pattern, donor supply and healing.",
+    primaryCta: { label: "Book an FUE Consultation", href: "/contact-us" },
     secondaryCta: {
-      label: "Request a Cost Estimate",
-      href: "/hair-transplant-cost",
+      label: "View FUE Cost Estimate",
+      href: "/hair-transplant-cost#budget-calculator",
     },
   },
   definition: {
     eyebrow: "Overview",
-    h2: "What Is FUE Hair Transplant in India?",
+    h2: "What Is a FUE Hair Transplant?",
     paragraphs: [
       "Follicular unit extraction, also called follicular unit excision, is a surgical harvesting technique. Individual follicular units are removed from a suitable donor area and transplanted into regions of permanent thinning. FUE redistributes existing hair rather than creating new follicles. It avoids a long strip incision but leaves small extraction scars.",
-      "A graft may contain one or several hairs. When comparing FUE hair transplant in India, ask whether a quote is based on grafts or individual hairs.",
+      "Quick facts: Harvesting method: individual follicular units. Donor scar: small extraction marks may remain. Anaesthesia: usually local, as determined by the clinician. Treatment area and graft count: individualized. Results: gradual regrowth over several months; final appearance varies. Suitability: permanent and stable loss, sufficient donor supply and medical fitness.",
+      "A graft may contain one or several hairs. When comparing FUE hair transplant quotes, ask whether pricing is based on grafts, individual hairs, or a package.",
     ],
   },
   whyConsider: {
     eyebrow: "Clinical Approach",
-    h2: "Why Consider FUE Hair Transplant in India at Ryan Clinic?",
+    h2: "Your FUE Treatment Plan at Ryan Clinic",
     items: [
       {
         h3: "Plan the donor area before the hairline",
@@ -70,7 +72,7 @@ export const FUE_TREATMENT_DATA = {
   areasBlock: null,
   steps: {
     eyebrow: "Procedure Stages",
-    h2: "How Does FUE Hair Transplant in India Work?",
+    h2: "How Does FUE Hair Transplant Work?",
     items: [
       {
         h3: "1. Clinical assessment",
@@ -96,32 +98,41 @@ export const FUE_TREATMENT_DATA = {
   },
   comparison: {
     eyebrow: "Technique Comparison",
-    h2: "FUE Hair Transplant in India vs FUT and Sapphire FUE",
+    h2: "FUE vs FUT, Sapphire FUE, DHI and DHT",
     intro:
-      "FUE and FUT describe different donor harvesting methods. Sapphire FUE refers to the recipient-site blade used in an FUE procedure. Implanter-based methods describe how grafts may be placed.",
-    headers: ["Method", "How it differs", "Important consideration"],
+      "FUE avoids a single linear donor incision and permits selective harvesting, though it cannot guarantee invisible scars, eliminate future native hair loss, or provide unlimited density. Compare how harvesting and placement methods differ below; listing a method for comparison does not imply Ryan Clinic offers every branded approach.",
+    headers: ["Method", "Harvesting / placement distinction", "Decision point"],
     rows: [
       [
         "FUE",
-        "Individual follicular units harvested",
-        "Small scars; donor depletion risk",
+        "Individual follicular units are harvested.",
+        "Small extraction scars and finite donor reserve.",
       ],
-      ["FUT", "Strip of donor scalp harvested", "Linear scar; donor closure"],
+      [
+        "FUT",
+        "A strip of donor scalp is removed to prepare grafts.",
+        "Linear donor scar; different surgical planning.",
+      ],
       [
         "Sapphire FUE",
-        "FUE with sapphire recipient blades",
-        "Blade alone does not determine results",
+        "FUE harvesting; sapphire blade used for recipient channels.",
+        "Blade choice alone cannot determine outcome.",
       ],
       [
-        "Implanter-based placement",
-        "Graft placement using an implanter",
-        "Technique and surgical roles vary",
+        "DHI / implanter placement",
+        "Implanter-based placement can follow FUE harvesting.",
+        "Ask who performs each step and how grafts are managed.",
+      ],
+      [
+        "DHT",
+        "A published modification of FUE involving prompt placement after harvesting.",
+        "Technique and suitability differ by clinical assessment; no universal superiority.",
       ],
     ],
-    note: "For FUE hair transplant in India, the most appropriate method depends on individual assessment, not a universal ranking of techniques.",
+    note: "For FUE hair transplant in India, the most appropriate method depends on individual clinical assessment, not a universal ranking of techniques.",
     ctas: [
       {
-        label: "Explore Sapphire FUE",
+        label: "Compare Sapphire FUE with FUE",
         href: "/sapphire-fue-hair-transplant",
       },
     ],
@@ -129,7 +140,7 @@ export const FUE_TREATMENT_DATA = {
   shavingNote: null,
   suitability: {
     eyebrow: "Candidacy",
-    h2: "Who Is Suitable for FUE Hair Transplant in India?",
+    h2: "Who Is a Suitable Candidate for FUE?",
     paragraphs: [
       "Adults with stable permanent hair loss, sufficient donor hair and realistic goals may be candidates. The treatment may address frontal recession, mid-scalp thinning or crown baldness. Some women with permanent hair loss may also be suitable after diagnosis.",
       "FUE hair transplant in India may not be suitable for active scalp disease, unstable shedding, inadequate donor supply or health conditions that make surgery unsafe. Medical treatment or observation may be more appropriate.",
@@ -140,34 +151,33 @@ export const FUE_TREATMENT_DATA = {
     eyebrow: "Cost Guidance",
     h2: "FUE Hair Transplant Cost in India",
     paragraphs: [
-      "The cost of FUE hair transplant in India varies with graft count, donor availability, complexity, clinic location, surgical team and follow-up. Ask whether the quotation includes assessment, investigations, medicines, applicable taxes and aftercare.",
-      "When comparing FUE hair transplant in India, a lower price per graft is not necessarily a lower total cost. Compare inclusions and the proposed surgical plan.",
+      "The total FUE cost depends on the number of grafts planned, complexity, treating clinic and included care. A graft is not the same as one hair. Ask for the unit used in the quote and a written breakdown covering assessment, tests, surgery, anaesthesia, medicines, follow-up and applicable charges. A cheaper unit price can exclude important items.",
     ],
-    headers: ["Illustrative graft count", "Example at Rs 50 per graft"],
+    headers: ["Example graft count", "At ₹50 per graft (arithmetic only)"],
     rows: [
-      ["1,500", "Rs 75,000 + other applicable charges"],
-      ["2,000", "Rs 1,00,000 + other applicable charges"],
-      ["3,000", "Rs 1,50,000 + other applicable charges"],
+      ["1,500", "₹75,000 before other applicable charges"],
+      ["2,000", "₹1,00,000 before other applicable charges"],
+      ["3,000", "₹1,50,000 before other applicable charges"],
     ],
     disclaimer:
-      "These are arithmetic examples only, not Ryan Clinic prices or individual graft recommendations. A written estimate after assessment is needed.",
+      "These are hypothetical calculations, not Ryan Clinic prices, market averages or prescribed graft counts. Confirm a dated written quote after a clinical assessment.",
     ctas: [
       {
-        label: "Request a Personalised Cost Estimate",
-        href: "/hair-transplant-cost",
+        label: "View the Hair Transplant Cost Calculator",
+        href: "/hair-transplant-cost#budget-calculator",
         primary: true,
       },
     ],
   },
   results: {
     eyebrow: "Patient Outcomes",
-    h2: "FUE Hair Transplant in India: Before and After",
-    body: "Compare cases with similar initial hair loss, donor characteristics and treatment areas. Look for dates, graft counts, consistent photography and the duration since surgery. Individual outcomes vary.",
+    h2: "FUE Results and Expectations",
+    body: "FUE outcomes depend on the initial hair-loss pattern, donor reserve, recipient area and individual healing. Ask for comparable cases with documented treatment details. A portrait alone does not demonstrate a before-and-after result.",
     cta: { label: "View Patient Results", href: "/hair-transplant-results" },
   },
   recovery: {
     eyebrow: "Healing & Timeline",
-    h2: "Recovery After FUE Hair Transplant in India",
+    h2: "FUE Recovery and Hair Growth Timeline",
     intro:
       "Healing and new growth take time. Follow the instructions provided by your treating clinician; they may differ depending on treatment extent, your health and the healing response.",
     headers: ["Period", "Typical experience"],
@@ -184,7 +194,7 @@ export const FUE_TREATMENT_DATA = {
   },
   risks: {
     eyebrow: "Safety & Limitations",
-    h2: "Risks and Limitations of FUE Hair Transplant in India",
+    h2: "FUE Risks, Scars and Donor Limitations",
     paragraphs: [
       "Potential complications include bleeding, infection, anaesthetic reactions, small scars, poor growth, altered sensation and unsatisfactory appearance. Excessive extraction may cause visible donor thinning. Non-transplanted hair can continue to thin.",
       "FUE hair transplant in India is not scar-free or risk-free. Discuss future hair loss, possible alternatives and the limits of available donor hair before undergoing surgery.",
@@ -192,29 +202,80 @@ export const FUE_TREATMENT_DATA = {
   },
   extraSections: [
     {
-      h2: "How to Choose a Clinic for FUE Hair Transplant in India",
-      body: "Check medical registration, relevant surgical qualifications, clinician involvement, facility hygiene, comparable patient results, transparent pricing and access to follow-up care. Avoid offers that guarantee density or graft survival.",
+      h2: "How to Choose an FUE Clinic in India",
+      body: "Your consultation should identify the medical professional responsible for your diagnosis, donor-area assessment, hairline plan, surgical care and follow-up. Check medical registration, relevant surgical qualifications, facility hygiene, comparable patient cases, written pricing and access to follow-up care. Avoid offers that guarantee density or graft survival.",
       ctas: [],
     },
     {
-      h2: "Travelling for FUE Hair Transplant in India",
+      h2: "Planning Your FUE Consultation and Travel",
       body: "Confirm the treating location, appointment schedule, travel timing and follow-up arrangements before booking transport or accommodation. Ask whether an initial remote discussion is available.",
       ctas: [
         { label: "Contact Our Team", href: "/contact-us", primary: true },
-        { label: "View All Services", href: "/sapphire-fue-hair-transplant", primary: false },
+        { label: "Compare Sapphire FUE", href: "/sapphire-fue-hair-transplant", primary: false },
       ],
     },
   ],
+  clinicalGovernance: {
+    medicalAuthor: null,
+    medicalReviewer: null,
+    qualifications: null,
+    registrationAuthority: null,
+    registrationNumber: null,
+    reviewedDate: null,
+    documentedCases: [],
+  },
+  clinicalDrafts: {
+    references: [
+      {
+        label: "ISHRS — FUE: What Is It?",
+        url: "https://ishrs.org/fue-what-is-it/",
+      },
+      {
+        label: "NHS — Hair Transplant Overview, Recovery & Risks",
+        url: "https://www.nhs.uk/tests-and-treatments/cosmetic-procedures/cosmetic-surgery/hair-transplant/",
+      },
+      {
+        label: "ASPS — Hair Transplantation Safety",
+        url: "https://www.plasticsurgery.org/cosmetic-procedures/hair-transplantation-and-restoration/safety",
+      },
+      {
+        label: "PubMed Central — Direct Hair Transplantation: A Modified FUE Technique (2013)",
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3764754/",
+      },
+    ],
+    extraFaqs: [
+      {
+        question: "What does FUE stand for?",
+        answer:
+          "FUE is commonly expanded as follicular unit extraction; follicular unit excision is also used in professional terminology. Both refer to the individual follicular-unit harvesting method.",
+      },
+      {
+        question: "Is a graft the same as a hair?",
+        answer:
+          "No. A graft is a transplanted follicular unit that may contain multiple hairs. Ask which unit the clinic counts and quotes before comparing prices.",
+      },
+      {
+        question: "What is the difference between FUE and Sapphire FUE?",
+        answer:
+          "Sapphire FUE generally refers to an FUE-based operation in which sapphire blades create recipient sites. Blade material alone does not establish superior growth or safety.",
+      },
+      {
+        question: "What happens ten years after FUE?",
+        answer:
+          "Surviving transplanted follicles may continue growing long term, but natural hair loss can progress outside treated areas. Long-term appearance varies; discuss ongoing monitoring with a clinician.",
+      },
+    ],
+  },
   faqs: {
     h2: "Frequently Asked Questions",
     items: [
       {
-        question: "Is FUE hair transplant in India permanent?",
+        question: "Is FUE hair transplantation permanent?",
         answer:
           "Surviving transplanted follicles may provide long-term growth. Native hair may continue to thin, and no procedure guarantees lifelong density.",
       },
       {
-        question: "Is FUE hair transplant in India painful?",
+        question: "Is FUE painful?",
         answer:
           "Local anaesthesia is typically used. Discomfort during anaesthetic administration and soreness during recovery may occur.",
       },
@@ -224,43 +285,42 @@ export const FUE_TREATMENT_DATA = {
           "Cost depends on graft count, complexity, surgical team and included care. Request a written estimate after assessment.",
       },
       {
-        question: "Does FUE hair transplant in India leave scars?",
+        question: "Does FUE leave scars?",
         answer:
           "Yes. Individual extraction may leave small scars. Their visibility varies with skin, healing, harvesting and hair length.",
       },
       {
-        question: "How many grafts are needed for FUE hair transplant in India?",
+        question: "How many grafts are needed for FUE?",
         answer:
           "The number depends on the donor supply, thinning area, hair characteristics and achievable coverage. Assessment is essential.",
       },
       {
-        question: "Is FUE hair transplant in India better than FUT?",
+        question: "Is FUE better than FUT?",
         answer:
           "Neither method is best for everyone. FUE uses individual extraction, while FUT uses strip harvesting. Suitability depends on clinical factors.",
       },
       {
-        question: "Can women undergo FUE hair transplant in India?",
+        question: "Can women undergo FUE?",
         answer:
           "Selected women with stable permanent hair loss and adequate donor supply may benefit. Other causes of shedding require evaluation first.",
       },
       {
-        question: "When will results appear after FUE hair transplant in India?",
+        question: "When does new hair start growing after FUE?",
         answer:
           "New growth often becomes visible after several months. Full maturation may take 10–18 months, with individual variation.",
       },
       {
-        question: "Is shaving compulsory for FUE hair transplant in India?",
+        question: "Is shaving compulsory for FUE?",
         answer:
           "Donor trimming is common. Partial or no-shave options may be appropriate for some cases; ask whether they are available and suitable.",
       },
       {
-        question: "Can I return to work after FUE hair transplant in India?",
+        question: "When can I return to work after FUE?",
         answer:
           "Depending on healing and job demands, some people need one to two weeks off. Follow the treating clinician’s guidance.",
       },
       {
-        question:
-          "How do I book FUE hair transplant in India at Ryan Clinic?",
+        question: "How do I book an FUE consultation at Ryan Clinic?",
         answer:
           "Contact the clinic to confirm a consultation, the treating location, assessment requirements and possible next steps.",
       },

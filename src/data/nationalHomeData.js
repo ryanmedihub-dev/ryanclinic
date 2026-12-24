@@ -29,18 +29,19 @@ export const NATIONAL_LINKS = {
   sapphireFue: "/sapphire-fue-hair-transplant",
   hairline: "/fue-hair-transplant",
   crown: "/sapphire-fue-hair-transplant",
-  male: "/male-hair-transplant/",
-  female: "/female-hair-transplant/",
-  cost: "/hair-transplant-cost/",
-  doctors: "/doctors/",
-  results: "/hair-transplant-results/",
+  male: "/male-hair-transplant",
+  female: "/female-hair-transplant",
+  cost: "/hair-transplant-cost",
+  doctors: "/doctors",
+  results: "/hair-transplant-results",
   clinics: "/contact-us",
-  delhi: "/hair-transplant-in-delhi/",
-  mumbai: "/hair-transplant-in-mumbai/",
-  hyderabad: "/hair-transplant-in-hyderabad/",
-  gurgaon: "/hair-transplant-in-gurgaon/",
-  contact: "/contact-us/",
-  about: "/about-us/",
+  delhi: "/hair-transplant-in-delhi",
+  mumbai: "/hair-transplant-in-mumbai",
+  hyderabad: "/hair-transplant-in-hyderabad",
+  gurgaon: "/hair-transplant-in-gurgaon",
+  noida: "/hair-transplant-in-noida",
+  contact: "/contact-us",
+  about: "/about-us",
   international: "/contact-us",
 };
 
@@ -60,6 +61,7 @@ export const NATIONAL_NAV = {
     { label: "Hair Transplant in Mumbai", href: NATIONAL_LINKS.mumbai },
     { label: "Hair Transplant in Hyderabad", href: NATIONAL_LINKS.hyderabad },
     { label: "Hair Transplant in Gurgaon", href: NATIONAL_LINKS.gurgaon },
+    { label: "Hair Transplant in Noida", href: NATIONAL_LINKS.noida },
     { label: "International Patients", href: NATIONAL_LINKS.international },
   ],
 };
@@ -187,20 +189,20 @@ export const NATIONAL_SECTIONS = {
       },
     ],
     cta: {
-      label: "Request a Personalised Cost Estimate",
-      href: NATIONAL_LINKS.cost,
+      label: "Compare Graft-Based Costs & Calculator",
+      href: "/hair-transplant-cost#budget-calculator",
     },
   },
   doctors: {
-    h2: "Meet Your Hair Restoration Doctors",
-    body: "When selecting a clinic for hair transplant in India, verify your treating clinician's medical registration, qualifications, surgical experience and responsibilities during each stage of treatment. Ask who will perform extraction, recipient-site preparation and implantation.",
+    h2: "Meet Your Hair Restoration Team",
+    body: "Find out which clinician will assess your hair loss, explain treatment options and lead each stage of your proposed procedure. Individual qualifications, registration details and clinic schedules must be confirmed before undergoing treatment. Our directory is being updated; contact Ryan Clinic to confirm availability in your preferred city.",
     cta: {
-      label: "Meet Our Doctors",
+      label: "View Doctor Directory",
       href: NATIONAL_LINKS.doctors,
     },
   },
   howPerformed: {
-    h2: "How Is a Hair Transplant in India Performed?",
+    h2: "How Is a Hair Transplant Performed?",
     steps: [
       {
         h3: "1. Clinical assessment",
@@ -225,19 +227,23 @@ export const NATIONAL_SECTIONS = {
     ],
   },
   suitability: {
-    h2: "Who Is Suitable for a Hair Transplant in India?",
+    h2: "Who Is Suitable for a Hair Transplant?",
     body: "Suitable candidates generally have permanent hair loss, adequate donor hair and realistic expectations. Active scalp disease, unstable hair loss or certain medical conditions can require treatment or further evaluation first.",
   },
   results: {
-    h2: "Hair Transplant in India: Before and After Results",
-    body: "When comparing results, look at patients with a similar hair-loss pattern, donor density and treatment area. Photographs should identify the time after surgery and, where available, the graft count and technique. Individual outcomes vary.",
+    h2: "Patient Gallery and Hair Restoration Journey",
+    body: "Explore illustrative gallery portraits. These standalone images are for visual presentation only and should not be interpreted as verified clinical photographs or paired before-and-after evidence. Clinician-verified case records will include comparable photographs, the treatment approach, the graft count where recorded and the follow-up interval. Individual outcomes vary.",
     cta: {
-      label: "View Patient Results",
+      label: "Learn How to Compare Results",
       href: NATIONAL_LINKS.results,
+    },
+    galleryCta: {
+      label: "View Gallery",
+      href: "/gallery",
     },
   },
   recovery: {
-    h2: "Recovery After Hair Transplant in India",
+    h2: "Recovery and Hair Growth Timeline",
     body: "Recovery and regrowth follow a gradual process. Temporary swelling, redness and scabbing may occur initially. Transplanted hair shafts can shed during the early weeks, with new growth often becoming visible in the following months.",
     timelineH3: "Your hair growth timeline",
     timelineBody:
@@ -252,13 +258,13 @@ export const NATIONAL_SECTIONS = {
     body: "Compare documented qualifications, surgeon involvement, hygiene practices, donor planning, realistic results and written pricing. Avoid promises of guaranteed density, zero scarring or universal suitability.",
   },
   anotherCity: {
-    h2: "Planning Your Hair Transplant in India from Another City",
+    h2: "Planning Your Consultation from Another City",
     body: "Before travelling, confirm the clinic location, consultation arrangements, expected procedure duration and follow-up requirements. Ask whether remote assessment is available and what must be checked in person.",
     primaryCta: { label: "Find a Clinic", href: NATIONAL_LINKS.clinics },
     secondaryCta: { label: "Contact Our Team", href: NATIONAL_LINKS.contact },
   },
   overseas: {
-    h2: "Planning Your Hair Transplant in India from Overseas",
+    h2: "Planning Your Visit from Overseas",
     body: "International patients should clarify appointment availability, travel timing, local stay requirements and follow-up arrangements before booking flights. Obtain individual medical advice on when it is appropriate to travel after surgery.",
     cta: { label: "Discuss Your Visit", href: NATIONAL_LINKS.international },
   },

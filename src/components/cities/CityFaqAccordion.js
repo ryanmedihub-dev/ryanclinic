@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowRight, Phone } from "lucide-react";
 import { SITE_CONTACT } from "@/data/siteConfig";
 import { Reveal, Eyebrow, RedLine } from "@/components/motion/Reveal";
@@ -24,9 +25,16 @@ export default function CityFaqAccordion({
   groups = [],
   citySlug = "clinic",
 }) {
+  const pathname = usePathname();
   const safeGroups = Array.isArray(groups) ? groups : [];
   const primaryHeading =
     safeGroups[0]?.h2 || "Frequently Asked Questions";
+  const quickTopicLinks = QUICK_TOPIC_LINKS.map((topic) =>
+    topic.href === "/fue-hair-transplant" &&
+    (pathname === "/fue-hair-transplant" || citySlug === "fue-hair-transplant")
+      ? { label: "Sapphire FUE Guide", href: "/sapphire-fue-hair-transplant" }
+      : topic
+  );
 
   return (
     <section
@@ -112,7 +120,7 @@ export default function CityFaqAccordion({
                 Explore Related Guides
               </p>
               <div className="mt-2 flex flex-wrap gap-1.5">
-                {QUICK_TOPIC_LINKS.map((topic) => (
+                {quickTopicLinks.map((topic) => (
                   <Link
                     key={topic.href}
                     href={topic.href}

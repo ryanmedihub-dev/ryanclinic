@@ -36,23 +36,27 @@ export default function OriginalHeroBanner() {
       aria-label="Ryan Clinic — The Turkey Specialist Hair Transplant"
       className="w-full overflow-hidden border-b border-[#EAEAEA] bg-white"
     >
-      <picture className="block w-full">
+      <picture className="block w-full aspect-[2450/2800] md:aspect-[4634/2093]">
         <source
           media="(min-width: 768px)"
           srcSet={desktopSrcSet}
           sizes="100vw"
+          width={4634}
+          height={2093}
         />
         <source
           media="(max-width: 767px)"
           srcSet={mobileSrcSet}
           sizes="100vw"
+          width={2450}
+          height={2800}
         />
         <img
           {...mobileImgProps}
           alt={common.alt}
           fetchPriority="high"
           decoding="async"
-          className="block h-auto w-full md:-mt-[1%]"
+          className="block h-full w-full object-cover md:-mt-[1%]"
         />
       </picture>
     </section>

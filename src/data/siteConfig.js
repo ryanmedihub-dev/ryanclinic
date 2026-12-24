@@ -5,11 +5,11 @@
  */
 
 import {
-  ARTICLES_DATA,
   BRANCHES,
   SITE_CONTACT,
   buildWhatsAppUrl,
 } from "@/data/homeData";
+import { DISCOVERED_STATIC_PUBLIC_ROUTES } from "@/generated/staticPublicRoutes";
 
 export { SITE_CONTACT, buildWhatsAppUrl };
 
@@ -136,41 +136,7 @@ export const FOOTER_SERVICE_ITEMS = [
   { label: "Hair Restoration Journey", href: "/hair-restoration-journey" },
 ];
 
-// Confirmed public routes for src/app/sitemap.js (preserves exact existing URLs & priorities)
-export const SITEMAP_ROUTES = [
-  { path: "", changeFrequency: "weekly", priority: 1 },
-  { path: "/fue-hair-transplant", changeFrequency: "monthly", priority: 0.9 },
-  {
-    path: "/sapphire-fue-hair-transplant",
-    changeFrequency: "monthly",
-    priority: 0.9,
-  },
-  { path: "/male-hair-transplant", changeFrequency: "monthly", priority: 0.9 },
-  { path: "/female-hair-transplant", changeFrequency: "monthly", priority: 0.9 },
-  { path: "/doctors", changeFrequency: "monthly", priority: 0.9 },
-  {
-    path: "/hair-transplant-results",
-    changeFrequency: "monthly",
-    priority: 0.9,
-  },
-  { path: "/gallery", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/hair-transplant-cost", changeFrequency: "monthly", priority: 0.9 },
-  {
-    path: "/hair-restoration-journey",
-    changeFrequency: "monthly",
-    priority: 0.8,
-  },
-  { path: "/about-us", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/contact-us", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/blog", changeFrequency: "weekly", priority: 0.8 },
-  ...ARTICLES_DATA.items.map((article) => ({
-    path: article.href.replace(/\/+$/, ""),
-    changeFrequency: "monthly",
-    priority: 0.7,
-  })),
-  ...ACTIVE_BRANCHES.map((branch) => ({
-    path: branch.href,
-    changeFrequency: "monthly",
-    priority: 0.9,
-  })),
-];
+// Derived automatically from build-time discovered public routes (no manual URL duplication)
+export const SITEMAP_ROUTES = DISCOVERED_STATIC_PUBLIC_ROUTES.map((route) => ({
+  path: route === "/" ? "" : route,
+}));

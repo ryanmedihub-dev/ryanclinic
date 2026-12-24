@@ -1,8 +1,11 @@
 import localFont from "next/font/local";
 import "./globals.css";
 import { NATIONAL_SITE } from "@/data/nationalHomeData";
-import ConsultationPopupModal from "@/components/shared/ConsultationPopupModal";
+import DeferredConsultationPopup from "@/components/shared/DeferredConsultationPopup";
 import FloatingContactActions from "@/components/shared/FloatingContactActions";
+import GoogleAnalytics from "@/components/shared/GoogleAnalytics";
+import { PrivacyPolicyProvider } from "@/components/shared/PrivacyPolicyContext";
+import { getPhaseBApprovalFlags } from "@/data/phaseBApprovalConfig";
 
 const plusJakartaSans = localFont({
   src: "./fonts/plus-jakarta-sans-latin.woff2",
@@ -74,14 +77,10 @@ export const metadata = {
       },
     ],
   },
-  icons: {
-    icon: "/images/clinic/favicon.png",
-    shortcut: "/images/clinic/favicon.png",
-    apple: "/images/clinic/favicon.png",
-  },
 };
 
 export default function RootLayout({ children }) {
+  const { privacyPolicyEnabled } = getPhaseBApprovalFlags();
   return (
     <html
       lang={NATIONAL_SITE.language}
@@ -92,9 +91,15 @@ export default function RootLayout({ children }) {
         suppressHydrationWarning
         className={`${plusJakartaSans.className} min-h-full flex flex-col bg-white font-sans text-[#171717]`}
       >
-        {children}
-        <ConsultationPopupModal />
-        <FloatingContactActions />
+        <noscript>
+          <style>{`[data-reveal="1"]{opacity:1!important;transform:none!important;clip-path:none!important;}`}</style>
+        </noscript>
+        <PrivacyPolicyProvider enabled={privacyPolicyEnabled}>
+          {children}
+          <GoogleAnalytics />
+          <DeferredConsultationPopup />
+          <FloatingContactActions />
+        </PrivacyPolicyProvider>
       </body>
     </html>
   );

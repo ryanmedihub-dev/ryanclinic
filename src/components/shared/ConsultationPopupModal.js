@@ -17,6 +17,7 @@ import {
   OPEN_CONSULTATION_POPUP_EVENT,
   validateConsultationForm,
 } from "@/lib/whatsappConsultation";
+import { FormPrivacyNotice } from "@/components/shared/PrivacyPolicyContext";
 import { submitLead } from "@/lib/leadSubmission";
 import { trackCta } from "@/lib/ctaTracker";
 
@@ -44,9 +45,12 @@ const INITIAL_VALUES = {
   website: "",
 };
 
-export default function ConsultationPopupModal() {
+export default function ConsultationPopupModal({
+  initialAutoDelayMs = FIRST_VISIT_DELAY_MS,
+} = {}) {
   const pathname = usePathname() || "/";
   const prefersReducedMotion = useReducedMotion();
+  const hasUsedInitialDelayRef = useRef(false);
 
   const [isOpen, setIsOpen] = useState(false);
   const [triggerMode, setTriggerMode] = useState("auto");
@@ -115,10 +119,16 @@ export default function ConsultationPopupModal() {
       setFallbackWhatsappUrl("");
       setErrors({});
       handleOpen("auto", null);
-    }, FIRST_VISIT_DELAY_MS);
+    }, (() => {
+      if (!hasUsedInitialDelayRef.current) {
+        hasUsedInitialDelayRef.current = true;
+        return Math.max(0, Number(initialAutoDelayMs) || 0);
+      }
+      return FIRST_VISIT_DELAY_MS;
+    })());
 
     return () => window.clearTimeout(timer);
-  }, [pathname, handleOpen]);
+  }, [pathname, handleOpen, initialAutoDelayMs]);
 
   // Listen for explicit CTA open events
   useEffect(() => {
@@ -652,6 +662,7 @@ export default function ConsultationPopupModal() {
                       WhatsApp URLs.
                     </span>
                   </p>
+                  <FormPrivacyNotice className="pl-5" />
                 </form>
               )}
             </div>

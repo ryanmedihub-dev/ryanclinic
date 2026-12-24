@@ -133,7 +133,7 @@ export default function PatientReviewsSection() {
                     aria-hidden="true"
                     className="h-1.5 w-1.5 rounded-full bg-[#E30A17]"
                   />
-                  Patient Experience
+                  {activeReview.rating > 0 ? "Patient Experience" : "Experience & Disclosure"}
                 </span>
               </div>
 
@@ -163,21 +163,25 @@ export default function PatientReviewsSection() {
                       {activeReview.name}
                     </p>
                     <div className="mt-0.5 flex items-center gap-2">
-                      <span
-                        className="flex items-center gap-0.5 text-[#D4A937]"
-                        aria-label={`${activeReview.rating} out of 5 stars`}
-                      >
-                        {Array.from({ length: activeReview.rating }).map((_, i) => (
-                          <Star
-                            key={i}
-                            aria-hidden="true"
-                            className="h-3.5 w-3.5 fill-current"
-                          />
-                        ))}
-                      </span>
-                      <span className="text-xs text-[#686868]">
-                        · {activeReview.date}
-                      </span>
+                      {activeReview.rating > 0 && (
+                        <span
+                          className="flex items-center gap-0.5 text-[#D4A937]"
+                          aria-label={`${activeReview.rating} out of 5 stars`}
+                        >
+                          {Array.from({ length: activeReview.rating }).map((_, i) => (
+                            <Star
+                              key={i}
+                              aria-hidden="true"
+                              className="h-3.5 w-3.5 fill-current"
+                            />
+                          ))}
+                        </span>
+                      )}
+                      {activeReview.date && (
+                        <span className="text-xs text-[#686868]">
+                          {activeReview.rating > 0 ? `· ${activeReview.date}` : activeReview.date}
+                        </span>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -242,10 +246,10 @@ export default function PatientReviewsSection() {
             <div className="flex items-center justify-between gap-4">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#E30A17]">
-                  Featured Patient &amp; Visitor Portraits
+                  Featured Clinic Visitors
                 </p>
                 <p className="mt-1 text-xs text-[#686868]">
-                  Public figures and visitors who have visited Ryan Clinic.
+                  Public figures who have visited Ryan Clinic. A visit does not establish that someone underwent treatment or achieved a particular result.
                 </p>
               </div>
               <div className="hidden items-center gap-2 sm:flex">

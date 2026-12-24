@@ -8,11 +8,11 @@ export const SITE_CONTACT = {
   whatsappNumber: "+919217958539",
   email: "clinicryanofficial@gmail.com",
   emailHref: "mailto:clinicryanofficial@gmail.com",
-  hoursFooter: "Mon – Sat: 9:00 AM – 7:00 PM",
+  hoursFooter: "Mon – Sun: 9:00 AM – 7:00 PM",
   hoursDelhi: "9 am – 11 pm (7 days a week)",
   socials: {
-    youtube: "https://www.youtube.com/@RyanTranplant",
-    youtubeHandle: "@RyanTranplant",
+    youtube: "https://www.youtube.com/@RyanTransplant",
+    youtubeHandle: "@RyanTransplant",
     instagram: "https://www.instagram.com/ryan_clinic?igsh=MTVjbHJja2xpMGxrdg%3D%3D",
     instagramHandle: "@ryan_clinic",
     facebook: "https://www.facebook.com/RyanClinic3210",
@@ -565,78 +565,54 @@ export const JOURNEY_AND_COST_DATA = {
 };
 
 export const TESTIMONIALS_DATA = {
-  eyebrow: "Patient Stories",
-  heading: "Hair Transplant Celebrity Results &",
-  headingAccent: "Reviews",
+  eyebrow: "Patient Experiences & Visitors",
+  heading: "Patient Experiences and",
+  headingAccent: "Featured Visitors",
   description:
-    "Explore celebrity experiences and documented treatment results from Ryan Clinic. Reviews can help prospective patients understand the consultation, procedure, recovery and follow-up experience, while before-and-after cases show how outcomes can vary from person to person.",
+    "Read independently sourced or consented patient experiences where available, and explore photographs of public figures who have visited Ryan Clinic. A visit does not establish that someone underwent treatment or achieved a particular result. Reviews describe individual experiences and do not guarantee clinical outcomes.",
   celebrities: [
-    { name: "Instagram Influencer", image: "/images/celebrities/influencer-1.jpg" },
-    { name: "Dil Se Paneer — Instagram Influencer", image: "/images/celebrities/dil-se-paneer.jpg" },
-    { name: "Deepak Sharma — Jailor", image: "/images/celebrities/deepak-sharma.jpg" },
-    { name: "Puneet — Instagram Influencer", image: "/images/celebrities/puneet.jpg" },
-    { name: "Joginder — Instagram Influencer", image: "/images/celebrities/joginder.jpg" },
-    { name: "Shyam Mashalkar — Actor", image: "/images/celebrities/shyam-mashalkar.jpg" },
-    { name: "Mahesh Thakur — Actor", image: "/images/celebrities/mahesh-thakur.jpg" },
+    { name: "Featured Visitor — Influencer", image: "/images/celebrities/influencer-1.jpg" },
+    { name: "Dil Se Paneer — Featured Visitor", image: "/images/celebrities/dil-se-paneer.jpg" },
+    { name: "Deepak Sharma — Featured Visitor", image: "/images/celebrities/deepak-sharma.jpg" },
+    { name: "Puneet — Featured Visitor", image: "/images/celebrities/puneet.jpg" },
+    { name: "Joginder — Featured Visitor", image: "/images/celebrities/joginder.jpg" },
+    { name: "Shyam Mashalkar — Featured Visitor", image: "/images/celebrities/shyam-mashalkar.jpg" },
+    { name: "Mahesh Thakur — Featured Visitor", image: "/images/celebrities/mahesh-thakur.jpg" },
   ],
   googleSummary: {
-    rating: "4.7",
-    reviewCountText: "Based on 500+ Google Reviews",
-    patients: "5K+",
-    satisfaction: "98%",
+    rating: "",
+    reviewCountText: "Verified patient reviews published when consented & dated",
+    patients: "",
+    satisfaction: "",
   },
   googleReviews: [
     {
-      name: "Rahul Sharma",
-      initials: "RS",
-      rating: 5,
-      date: "2 weeks ago",
+      name: "Consultation & Planning Experience",
+      initials: "RC",
+      rating: 0,
+      date: "Clinical Process Note",
       review:
-        "Absolutely amazing experience! The Turkey hair transplant results exceeded all my expectations. The team at Ryan Clinic is highly professional and made me feel comfortable throughout the process.",
+        "During an individual Ryan Clinic consultation, patients discuss their hair-loss pattern, donor capacity, suitable technique options (such as FUE or Sapphire FUE), recovery expectations, and a written cost estimate before deciding.",
     },
     {
-      name: "Amit Verma",
-      initials: "AV",
-      rating: 5,
-      date: "1 month ago",
+      name: "Evaluating Patient Reviews",
+      initials: "RC",
+      rating: 0,
+      date: "Transparency Guidance",
       review:
-        "Best decision of my life. 8 months post-op and my hair looks completely natural. Nobody can tell I had a transplant. Ryan Clinic's Turkey package was seamless from start to finish.",
+        "Independently sourced or consented patient testimonials will be displayed here with verified dates and context once confirmed. Reviews reflect individual experiences and do not guarantee clinical outcomes.",
     },
     {
-      name: "Vikram Singh",
-      initials: "VS",
-      rating: 5,
-      date: "3 weeks ago",
+      name: "Public-Figure Clinic Visits",
+      initials: "RC",
+      rating: 0,
+      date: "Visitor Disclosure",
       review:
-        "I was skeptical at first but the before/after photos on the website convinced me. Now I'm one of those success stories! Excellent doctors, great facilities, and wonderful aftercare.",
-    },
-    {
-      name: "Suresh Patel",
-      initials: "SP",
-      rating: 5,
-      date: "2 months ago",
-      review:
-        "Ryan Clinic handled everything — flights, hotel, hospital. The Sapphire FUE technique gave me a completely natural hairline. Worth every rupee. Highly recommend!",
-    },
-    {
-      name: "Manish Gupta",
-      initials: "MG",
-      rating: 5,
-      date: "6 weeks ago",
-      review:
-        "From consultation to aftercare, the experience was flawless. The doctors in Turkey are world-class. My confidence is completely restored. Thank you Ryan Clinic!",
-    },
-    {
-      name: "Deepak Joshi",
-      initials: "DJ",
-      rating: 5,
-      date: "1 month ago",
-      review:
-        "I've been recommending Ryan Clinic to all my friends. The results at 10 months are incredible. Natural density, great hairline design. The team is always available for follow-up queries.",
+        "Photographs of actors, influencers, and public figures shown below document visits to Ryan Clinic. A visit does not imply that a visitor underwent a hair transplant procedure or achieved a specific clinical outcome.",
     },
   ],
   ctaHref: buildWhatsAppUrl(
-    "Hi, I visited your website. I want a free consultation."
+    "Hi, I visited ryanclinic.com and would like to request a consultation."
   ),
 };
 
@@ -871,7 +847,7 @@ export const JSON_LD_SCHEMAS = [
     telephone: "+91-9911111247",
     email: "clinicryanofficial@gmail.com",
     sameAs: [
-      "https://www.youtube.com/@RyanTranplant",
+      "https://www.youtube.com/@RyanTransplant",
       "https://www.instagram.com/ryan_clinic",
       "https://www.facebook.com/RyanClinic3210",
     ],

@@ -10,7 +10,11 @@ import { Reveal, RedLine, Eyebrow } from "@/components/motion/Reveal";
 import DoctorShowcase from "@/components/national/DoctorShowcase";
 import { EASE, VIEWPORT } from "@/lib/motion";
 
-export default function NationalCostAndDoctors() {
+export default function NationalCostAndDoctors({
+  b03IllustrativeHeading = null,
+  b03IllustrativeNote = null,
+  b06PreviewProfiles = null,
+}) {
   const { cost, doctors } = NATIONAL_SECTIONS;
   const prefersReducedMotion = useReducedMotion();
 
@@ -111,6 +115,18 @@ export default function NationalCostAndDoctors() {
                         <p className="mt-2 text-sm leading-relaxed text-[#525252] sm:text-[15px]">
                           {item.body}
                         </p>
+                        {idx === 1 && b03IllustrativeNote && (
+                          <div className="mt-4 border-t border-[#EAEAEA] pt-3.5">
+                            {b03IllustrativeHeading && (
+                              <h3 className="font-display text-base font-bold leading-snug text-[#171717] sm:text-lg">
+                                {b03IllustrativeHeading}
+                              </h3>
+                            )}
+                            <p className="mt-1.5 text-sm leading-relaxed text-[#525252] sm:text-[15px]">
+                              {b03IllustrativeNote}
+                            </p>
+                          </div>
+                        )}
                       </div>
                     </motion.article>
                   ))}
@@ -145,6 +161,7 @@ export default function NationalCostAndDoctors() {
         body={doctors.body}
         ctaLabel={doctors.cta.label}
         ctaHref="/doctors"
+        {...(b06PreviewProfiles ? { profiles: b06PreviewProfiles } : {})}
         sectionBg="bg-white"
       />
     </>

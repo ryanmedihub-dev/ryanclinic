@@ -23,6 +23,10 @@ import {
 import { submitLead } from "@/lib/leadSubmission";
 import { trackCta } from "@/lib/ctaTracker";
 import { isValidEmail, isValidPhoneNumber } from "@/lib/whatsappConsultation";
+import {
+  FormPrivacyNotice,
+  usePrivacyPolicyEnabled,
+} from "@/components/shared/PrivacyPolicyContext";
 
 const QUICK_LINKS = FOOTER_QUICK_LINKS;
 const SERVICE_LINKS = FOOTER_SERVICE_ITEMS;
@@ -35,6 +39,7 @@ const TRUST_HIGHLIGHTS = [
 ];
 
 export default function NationalFooter() {
+  const privacyPolicyEnabled = usePrivacyPolicyEnabled();
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -143,6 +148,7 @@ export default function NationalFooter() {
                   alt="Ryan Clinic — Hair Transplant in India"
                   width={434}
                   height={188}
+                  sizes="(max-width: 640px) 120px, 160px"
                   style={{ width: "auto" }}
                   className="h-11 w-auto object-contain sm:h-12"
                 />
@@ -333,6 +339,8 @@ export default function NationalFooter() {
                     </span>
                     <ArrowRight aria-hidden="true" className="h-4 w-4" />
                   </button>
+
+                  <FormPrivacyNotice dark className="pt-0.5 text-center" />
 
                   {status.message && (
                     <div
@@ -563,6 +571,17 @@ export default function NationalFooter() {
             <p className="pt-1 text-white/45">
               © 2026 {NATIONAL_SITE.brandName} — All Rights Reserved.{" "}
               {NATIONAL_SITE.domain}
+              {privacyPolicyEnabled && (
+                <>
+                  {" · "}
+                  <Link
+                    href="/privacy-policy"
+                    className="underline underline-offset-4 transition-colors hover:text-white"
+                  >
+                    Privacy Policy
+                  </Link>
+                </>
+              )}
             </p>
           </div>
         </div>
